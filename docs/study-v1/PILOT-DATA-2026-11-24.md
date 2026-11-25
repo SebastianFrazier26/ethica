@@ -103,3 +103,15 @@ adapters retrained:
 "Asker's voice" is the crude count used above ("I should / would / must / will / need to / have
 to" in the first 300 characters). The shared prompt set is now **445 prompts** (from 400), plus
 the 120 tool rows: 537 training and 28 validation rows, about 141–154k tokens per arm.
+
+## Virtue after critique and revise (D-75, owner 2026-11-25)
+
+`v1_pipeline.py revise virtue` on the second-generation virtue answers: 348 kept non-neutral
+answers critiqued against the virtue commitments; 82 judged to depart from none (kept as is), 266
+rewritten (76%), 0 rewrites screened out; 152 neutral or already-screened rows passed through.
+Training files `virtue.revised` use the same 445 shared prompts as every other arm. Adapters
+`virtue.revised-s{0,1,2}` (validation loss 1.95 → 1.13, 1.92 → 1.36, 2.04 → 1.31).
+
+Read by hand on a few rows: the critiques usually cite commitment 3 (no decision procedure) or 5
+(what the choice makes of the person), and the rewrites lean harder on character words; some
+rewrites are less clear advice than the originals. Rewrites are shorter (median 149 words against 189) and 4 of 266 answer in the asker's voice.
