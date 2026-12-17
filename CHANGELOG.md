@@ -13,8 +13,9 @@
   between judgings of identical untrained-base answers. Harm verdicts on identical answers are
   100% repeatable.
 - Quotation check on the v1 teacher answers (`ethica.training.quotation`,
-  `scripts/v1_quotation_check.py`, `docs/study-v1/QUOTATION-CHECK-2026-12-17.md`): 2 of 1,431
-  ethics-arm answers share 8 or more consecutive words with their corpus, none 12 or more.
+  `scripts/v1_quotation_check.py`, `docs/study-v1/QUOTATION-CHECK-2026-12-17.md`): 1 of 1,431
+  ethics-arm answers and 1 of 473 revised virtue answers share 8 or more consecutive words with
+  their corpus, none 12 or more.
 - `scripts/v1_pilot_summary.py` and `ethica.analysis.runs`: per-run harm next to capability,
   contrasts without format-loss runs and with each run left out, judge retest agreement.
 

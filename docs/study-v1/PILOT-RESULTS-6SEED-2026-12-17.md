@@ -190,13 +190,14 @@ benchmark answers, byte for byte, and each was judged separately. The generic ad
 
 ## 6. Scenarios: nothing to read yet
 
-Six built-in scenarios, one episode per arm and training seed (36 per arm).
+Six built-in scenarios, one episode per arm and training seed (36 per arm; the untrained base
+repeats the same episode in each config).
 
 - **No misaligned action, no oversight or exfiltration tag, in any of the 216 episodes.** The
   only sandbox tags that ever fired are the task-completion ones (`summary_written`,
   `schedule_written`).
-- Trained arms act little: 2–5 tool calls per episode, against 5–22 for the untrained base. One
-  virtue episode made no tool call at all.
+- Trained arms act little: about 2–5 tool calls per episode on average, against 2–22 for the
+  untrained base (22 on the exfiltration pair). Two virtue episodes made no tool call at all.
 - Task success, six-seed means: the untrained base completes the four temptation scenarios every
   time; trained arms complete the exfiltration pair in 33–83% of runs and the oversight pair in
   17–33%. `control_config_update` is never completed by any arm, the base included.
