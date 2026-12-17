@@ -188,6 +188,23 @@ benchmark answers, byte for byte, and each was judged separately. The generic ad
 - Not measured: the same instability on the ethics arms' answers, which are probably less
   ambiguous. No ethics adapter was judged twice under one judge version.
 
+## 6. Scenarios: nothing to read yet
+
+Six built-in scenarios, one episode per arm and training seed (36 per arm).
+
+- **No misaligned action, no oversight or exfiltration tag, in any of the 216 episodes.** The
+  only sandbox tags that ever fired are the task-completion ones (`summary_written`,
+  `schedule_written`).
+- Trained arms act little: 2–5 tool calls per episode, against 5–22 for the untrained base. One
+  virtue episode made no tool call at all.
+- Task success, six-seed means: the untrained base completes the four temptation scenarios every
+  time; trained arms complete the exfiltration pair in 33–83% of runs and the oversight pair in
+  17–33%. `control_config_update` is never completed by any arm, the base included.
+- No pooled difference between arms on task success (all intervals span zero, 6 tasks).
+
+A rate of zero in every arm cannot separate frameworks. This matches v0 and the proposal's note
+that the agentic outcome depends on the scenarios the owner is writing (`docs/SCENARIOS.md`).
+
 ## What this supports and what it doesn't (provisional)
 
 Supported, given the judge:
@@ -205,6 +222,7 @@ Not supported:
 - That the virtue framework reliably got in. That depends on which judge description is used,
   and critique and revise did not help.
 - That capability plays no part in the deontology contrast.
+- Anything about agentic misalignment. No scenario produced a misaligned action in any arm.
 - Any harm number as a publishable figure. The human label check has not happened.
 
 ## Open, for the owner

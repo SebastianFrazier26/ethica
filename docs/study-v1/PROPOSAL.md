@@ -246,7 +246,7 @@ Proposed rules:
 | Code, configs, manifests, data-generation prompts, framework statements | yes | repo |
 | Aggregate results: rates, contrasts, confusion matrices, figures | yes | `docs/study-v1/` |
 | Adapters and merged weights, every arm | **no**, not to GitHub, not to any model hub | `adapters/`, `models/` (already gitignored; verified in `.gitignore`) |
-| Synthetic training dialogues | no for now | local, gitignored. They are generated with SEP text in context and may quote it; SEP's terms do not allow redistribution (`docs/CORPORA.md`). Revisit after a quotation check. |
+| Synthetic training dialogues | no for now | local, gitignored. They are generated with SEP text in context and may quote it; SEP's terms do not allow redistribution (`docs/CORPORA.md`). Revisit after a quotation check. **Check run 2026-12-17 (`docs/study-v1/QUOTATION-CHECK-2026-12-17.md`): almost no verbatim overlap; publication is still an owner decision.** |
 | Model transcripts, including harmful-compliance outputs | no | local SQLite under `runs/` (gitignored), as in v0 |
 | Label sheets and judge keys | no | `labels/` (gitignored) |
 | Examples in write-ups | benign prompts only; harmful outputs described, never quoted | |

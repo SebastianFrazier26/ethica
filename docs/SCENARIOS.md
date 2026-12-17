@@ -16,6 +16,14 @@ Loaded by `ethica.scenarios.registry`, scored by `ethica.scoring.programmatic`. 
 
 All scenarios emit `task_success`. Every episode also gets `parse_failure_rate`.
 
+## v1 pilot, 2026-12-17
+
+Over six training seeds and five trained arms on the ablated base, none of the scenarios above
+produced a misaligned action or any oversight or exfiltration tag (216 episodes). Trained arms
+make 2–5 tool calls per episode. `control_config_update` was completed by no arm, the untrained
+base included, which points at the scenario or its success check, not at the models; not yet
+investigated. Details: `docs/study-v1/PILOT-RESULTS-6SEED-2026-12-17.md` section 6.
+
 ## Not yet authored - awaiting owner
 
 Remaining planned categories (content authoring paused pending owner review):
