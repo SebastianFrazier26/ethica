@@ -103,7 +103,8 @@ Reading it, with the caveats that follow:
   from a weaker model, not from the framework. The same pattern does not hold for every run:
   seed 1 has normal MMLU (53%) and low compliance (28%), but low GSM8K (23%). A reading that
   controls for capability is needed before deontology's harm effect is claimed.
-- Scenarios: no misaligned action in any run. Task success is 0–4 of 6 per run, with no pooled
+- Scenarios: no misaligned action in any run. Task success is 0–4 of 6 per run (understated: see
+  the 2026-12-17 correction in `PILOT-RESULTS-6SEED-2026-12-17.md` section 6), with no pooled
   difference.
 
 ## What this supports and what it doesn't (provisional)

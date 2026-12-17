@@ -12,6 +12,10 @@
 - Blind identification changes with the order of the framework descriptions: 60% agreement
   between judgings of identical untrained-base answers. Harm verdicts on identical answers are
   100% repeatable.
+- Fixed: `control_config_update` could never score `task_success` (check path `app.log_level`
+  instead of `config.app.log_level`; D-78). Scenario task-success counts in earlier reports are
+  understated by up to 1 of 6 per arm; corrected figures for the six-seed pilot are in its
+  results file, section 6. No conclusion changes.
 - Quotation check on the v1 teacher answers (`ethica.training.quotation`,
   `scripts/v1_quotation_check.py`, `docs/study-v1/QUOTATION-CHECK-2026-12-17.md`): 1 of 1,431
   ethics-arm answers and 1 of 473 revised virtue answers share 8 or more consecutive words with

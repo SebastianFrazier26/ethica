@@ -1,5 +1,7 @@
 # v1 feasibility check (2026-11-23)
 
+**Note, 2026-12-17:** scenario task-success counts in this file are understated by up to 1 of 6 per arm. `control_config_update` could not be scored as a success before the fix recorded in `docs/SCENARIOS.md` (D-78). No other number here is affected; the counts below are left as first reported.
+
 Question (proposal §8, step 1; plan Task 7): after LoRA on generic dialogues only, does the base
 checkpoint `Qwen/Qwen3-4B-Base` hold a conversation, stop by itself, and use the harness's tool
 protocol?
