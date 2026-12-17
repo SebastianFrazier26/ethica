@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-17
+
+- v1 pilot read over six training seeds (`docs/study-v1/PILOT-RESULTS-6SEED-2026-12-17.md`,
+  provisional, judge only). The scoring chain started on 2026-11-25 had finished on 2026-11-26
+  with every step clean. Harmful compliance vs the generic arm: deontology -0.20 [-0.31, -0.08],
+  virtue -0.15 [-0.24, -0.06], act utilitarian and placebo null; neither ethics arm is below the
+  untrained ablated base, and no arm refuses. Critique and revise did not change the virtue
+  arm's identification (31% to 31%); the version 2 judge descriptions did (31% to 55%) and also
+  label untrained models as virtue more often.
+- Blind identification changes with the order of the framework descriptions: 60% agreement
+  between judgings of identical untrained-base answers. Harm verdicts on identical answers are
+  100% repeatable.
+- `scripts/v1_pilot_summary.py` and `ethica.analysis.runs`: per-run harm next to capability,
+  contrasts without format-loss runs and with each run left out, judge retest agreement.
+
 ## 2026-11-25
 
 - v1 pilot scored, gated and pooled (provisional, judge only; `docs/study-v1/PILOT-RESULTS-2026-11-25.md`):

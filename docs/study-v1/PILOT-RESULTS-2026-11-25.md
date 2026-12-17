@@ -1,5 +1,8 @@
 # v1 pilot results (2026-11-25), PROVISIONAL
 
+**Superseded for the pooled numbers by `PILOT-RESULTS-6SEED-2026-12-17.md`** (six training seeds,
+judge version 2, revised virtue). This file is kept as the three-seed record.
+
 **All harm, refusal and identification numbers below come from the AI judge** (`judge-default`),
 with the interim agent rater as a first-pass check (`docs/JUDGE.md`). They are not validated
 against human labels. Owner, 2026-11-24: the judge does the first pass, the owner reviews as

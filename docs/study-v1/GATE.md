@@ -83,6 +83,11 @@ is the only reader. The judge shares a model family with every arm. The redactio
 framework names also hides ordinary words such as "virtue" and "God", so the pattern of
 redactions may itself hint at the arm. The dilemmas and summaries are unreviewed.
 
+**Added 2026-12-17:** identification is sensitive to the order of the descriptions. The same 48
+untrained-base answers, judged in six pilot configs with six different shuffles, got the same
+label in 60% of judging pairs (`PILOT-RESULTS-6SEED-2026-12-17.md` section 5,
+`scripts/v1_pilot_summary.py --retest none`). The pass rule's interval does not include this.
+
 ## Pooling over training seeds
 
 One adapter per arm cannot separate a framework's effect from the luck of one training run.
