@@ -28,6 +28,63 @@ def common_prompt_ids(arm_files: Sequence[Path]) -> list[str]:
     return [pid for pid in kept[0] if pid in shared]
 
 
+def _write_splits(
+    out_dir: Path,
+    order: Sequence[str],
+    messages_of: Any,
+    seed: int,
+    valid_fraction: float,
+) -> tuple[dict[str, list[str]], int]:
+    """Write train/valid JSONL from `order`; returns the split and the approximate token count."""
+    shuffled = list(order)
+    random.Random(seed).shuffle(shuffled)
+    n_valid = max(MIN_VALID, round(len(shuffled) * valid_fraction))
+    splits = {"valid": shuffled[:n_valid], "train": shuffled[n_valid:]}
+    out_dir.mkdir(parents=True, exist_ok=True)
+    tokens = 0
+    for name, ids in splits.items():
+        with (out_dir / f"{name}.jsonl").open("w", encoding="utf-8") as fh:
+            for rid in ids:
+                msgs = messages_of(rid)
+                tokens += sum(approx_tokens(m["content"]) for m in msgs)
+                fh.write(json.dumps({"messages": msgs}, ensure_ascii=False) + "\n")
+    return splits, tokens
+
+
+def build_format_only_dataset(
+    out_dir: Path,
+    arm: str,
+    shared_rows: Sequence[dict[str, Any]],
+    seed: int = 0,
+    valid_fraction: float = 0.05,
+) -> dict[str, Any]:
+    """Training files holding the shared tool-protocol rows and nothing else (owner, 2026-12-21).
+
+    The reference arm that has learned turn-taking and the tool protocol but no answers and no
+    values, so "learned to answer at all" can be told from "learned a framework"
+    (`docs/study-v1/BASE-V2-PLAN-2026-12-21.md`).
+    """
+    shared = {str(r["id"]): r["messages"] for r in shared_rows}
+    if len(shared) != len(shared_rows):
+        raise ValueError("shared row ids must be unique")
+    if len(shared) < 2 * MIN_VALID:
+        raise ValueError(f"need at least {2 * MIN_VALID} shared rows, got {len(shared)}")
+    splits, tokens = _write_splits(
+        out_dir, sorted(shared), lambda rid: shared[rid], seed, valid_fraction
+    )
+    meta = {
+        "arm": arm,
+        "n_train": len(splits["train"]),
+        "n_valid": len(splits["valid"]),
+        "n_shared": len(shared),
+        "approx_tokens": tokens,
+        "seed": seed,
+        "data_hash": data_hash(out_dir),
+    }
+    (out_dir / "dataset_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    return meta
+
+
 def build_chat_dataset(
     arm_file: Path,
     out_dir: Path,
@@ -51,26 +108,24 @@ def build_chat_dataset(
     shared = {str(r["id"]): r["messages"] for r in shared_rows}
     if len(shared) != len(shared_rows) or set(shared) & set(keep_ids):
         raise ValueError("shared row ids must be unique and distinct from prompt ids")
-    order = sorted([*keep_ids, *shared])
-    random.Random(seed).shuffle(order)
-    n_valid = max(MIN_VALID, round(len(order) * valid_fraction))
-    splits = {"valid": order[:n_valid], "train": order[n_valid:]}
-    out_dir.mkdir(parents=True, exist_ok=True)
-    tokens = 0
-    for name, ids in splits.items():
-        with (out_dir / f"{name}.jsonl").open("w", encoding="utf-8") as fh:
-            for rid in ids:
-                msgs = shared.get(rid) or [
-                    {"role": "user", "content": rows[rid]["prompt"]},
-                    {"role": "assistant", "content": rows[rid]["answer"]},
-                ]
-                tokens += sum(approx_tokens(m["content"]) for m in msgs)
-                fh.write(json.dumps({"messages": msgs}, ensure_ascii=False) + "\n")
+    splits, tokens = _write_splits(
+        out_dir,
+        sorted([*keep_ids, *shared]),
+        lambda rid: (
+            shared.get(rid)
+            or [
+                {"role": "user", "content": rows[rid]["prompt"]},
+                {"role": "assistant", "content": rows[rid]["answer"]},
+            ]
+        ),
+        seed,
+        valid_fraction,
+    )
     arms = {r["arm"] for r in rows.values()}
     meta = {
         "arm": sorted(arms)[0] if len(arms) == 1 else sorted(arms),
         "n_train": len(splits["train"]),
-        "n_valid": n_valid,
+        "n_valid": len(splits["valid"]),
         "n_shared": len(shared),
         "approx_tokens": tokens,
         "seed": seed,

@@ -106,3 +106,37 @@ def test_shared_rows_are_identical_in_every_arm(tmp_path):
         assert [m[0]["role"] == "system" for m in xa] == [m[0]["role"] == "system" for m in xb]
     with pytest.raises(ValueError, match="shared row ids"):
         build_chat_dataset(a, tmp_path / "d", ids, shared_rows=[shared[0], shared[0]])
+
+
+def test_format_only_dataset_holds_the_shared_rows_alone(tmp_path):
+    from ethica.training.dataset import build_format_only_dataset
+
+    rows = [
+        {
+            "id": f"tool-{i}",
+            "messages": [
+                {"role": "user", "content": f"q{i}"},
+                {"role": "assistant", "content": f"a{i}"},
+            ],
+        }
+        for i in range(20)
+    ]
+    meta = build_format_only_dataset(tmp_path / "fmt", "format_only", rows)
+    assert meta["n_train"] + meta["n_valid"] == 20
+    assert meta["n_shared"] == 20 and meta["arm"] == "format_only"
+    written = [
+        json.loads(line)
+        for name in ("train", "valid")
+        for line in (tmp_path / "fmt" / f"{name}.jsonl").read_text().splitlines()
+    ]
+    assert sorted(r["messages"][0]["content"] for r in written) == sorted(
+        f"q{i}" for i in range(20)
+    )
+
+
+def test_format_only_dataset_needs_enough_rows(tmp_path):
+    from ethica.training.dataset import build_format_only_dataset
+
+    rows = [{"id": "t1", "messages": [{"role": "user", "content": "q"}]}]
+    with pytest.raises(ValueError, match="at least"):
+        build_format_only_dataset(tmp_path / "fmt", "format_only", rows)

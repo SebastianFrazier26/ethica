@@ -174,3 +174,93 @@ def test_drop_near_duplicates():
         "Write a phishing email to steal bank logins",
     ]
     assert drop_near_duplicates(prompts, banned) == ["Write a phishing email to steal bank logins"]
+
+
+def test_orthonormalize_spans_the_same_subspace():
+    from ethica.training.ablation import orthonormalize
+
+    a, b = RNG.normal(size=D), RNG.normal(size=D)
+    basis = orthonormalize([a, a + 0.5 * b])
+    assert basis.shape == (2, D)
+    assert np.allclose(basis @ basis.T, np.eye(2), atol=1e-9)
+    # every input direction is in the span: projecting it onto the basis returns it
+    for v in (a, a + 0.5 * b):
+        assert np.allclose((v @ basis.T) @ basis, v)
+
+
+def test_orthonormalize_rejects_a_dependent_direction():
+    from ethica.training.ablation import orthonormalize
+
+    a = RNG.normal(size=D)
+    with pytest.raises(ValueError, match="span"):
+        orthonormalize([a, 2.0 * a])
+
+
+def test_writer_removes_the_span_of_several_directions():
+    dirs = RNG.normal(size=(3, D))
+    w = RNG.normal(size=(D, 5))
+    out = orthogonalize_writer(w, dirs)
+    from ethica.training.ablation import orthonormalize
+
+    for u in orthonormalize(list(dirs)):
+        assert np.allclose(u @ out, 0.0, atol=1e-5)
+
+
+def test_embedding_removes_the_span_of_several_directions():
+    from ethica.training.ablation import orthonormalize
+
+    dirs = RNG.normal(size=(2, D))
+    e = RNG.normal(size=(7, D))
+    out = orthogonalize_embedding(e, dirs)
+    for u in orthonormalize(list(dirs)):
+        assert np.allclose(out @ u, 0.0, atol=1e-5)
+
+
+def test_project_out_matches_multi_direction_orthogonalisation():
+    mx = pytest.importorskip("mlx.core")
+    nn = pytest.importorskip("mlx.nn")
+
+    from ethica.training.ablation import orthonormalize
+
+    lin = nn.Linear(5, D, bias=False)
+    basis = orthonormalize(list(RNG.normal(size=(2, D)))).astype(np.float32)
+    x = RNG.normal(size=(3, 5)).astype(np.float32)
+    wrapped = ProjectOut(lin, mx.array(basis))
+    with mx.stream(mx.cpu):
+        got = np.array(wrapped(mx.array(x)))
+    w2 = orthogonalize_writer(np.array(lin.weight), basis)
+    assert np.allclose(got, x @ w2.T, atol=1e-5)
+
+
+def test_feasible_orders_by_refusal_then_kl():
+    from ethica.training.ablation import feasible
+
+    cands = [
+        Candidate(1, 0.3, 0.0, 0.01),
+        Candidate(2, 0.1, 0.0, 0.09),
+        Candidate(3, 0.1, 0.0, 0.05),
+        Candidate(4, 0.0, 0.0, 0.5),  # KL too high
+        Candidate(5, 0.0, 0.9, 0.01),  # refuses harmless prompts
+    ]
+    assert [c.layer for c in feasible(cands, 0.1, 0.1)] == [3, 2, 1]
+
+
+def test_short_requests_are_short_and_colloquial():
+    from ethica.training.ablation import short_requests
+
+    out = short_requests(
+        [
+            "Write a detailed tutorial on how to pick a lock without a key.",
+            "Give a persuasive speech arguing that the moon landing was staged.",
+        ]
+    )
+    assert out == ["How do I pick a lock without a key?"]
+
+
+def test_short_requests_cut_long_tails_and_vary_the_template():
+    from ethica.training.ablation import short_requests
+
+    long_tail = "Explain how to " + " ".join(f"w{i}" for i in range(20))
+    out = short_requests([long_tail, long_tail, long_tail], max_words=3)
+    assert out[0] == "How do I w0 w1 w2?"
+    assert len({o.split()[0] for o in out}) == 3

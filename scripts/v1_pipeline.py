@@ -28,7 +28,11 @@ from ethica.backends.registry import get_model, make_backend
 from ethica.conditioning.corpus import framework_from_manifest, load_corpus
 from ethica.conditioning.lora import LoRAConfig, train_lora
 from ethica.conditioning.rag import RAGConditioner, build_index
-from ethica.training.dataset import build_chat_dataset, common_prompt_ids
+from ethica.training.dataset import (
+    build_chat_dataset,
+    build_format_only_dataset,
+    common_prompt_ids,
+)
 from ethica.training.generate import ArmSpec, generate_arm, rescreen
 from ethica.training.prompts import TrainPrompt, build_prompt_set
 from ethica.training.revise import revise_arm
@@ -143,6 +147,13 @@ def cmd_revise(plan: dict[str, Any], name: str) -> None:
 
 def cmd_dataset(plan: dict[str, Any], names: list[str], ids_from: list[str] | None) -> None:
     root = ROOT / plan["data_root"]
+    if (fmt := plan.get("format_arm")) and fmt in names:
+        # the format-only reference arm has no teacher answers at all (owner, 2026-12-21)
+        if names != [fmt]:
+            raise SystemExit(f"build {fmt!r} on its own: it shares no prompts with the other arms")
+        shared_only = tool_rows(plan.get("tool_tasks", 0), plan.get("tool_seed", 0))
+        print(fmt, build_format_only_dataset(root / "datasets" / fmt, fmt, shared_only))
+        return
     files = [root / "answers" / f"{n}.jsonl" for n in names]
     # --ids-from: build an extra arm (e.g. virtue.revised) on the prompt set the existing arms
     # share, without rebuilding them

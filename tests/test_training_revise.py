@@ -103,15 +103,8 @@ def test_seeds_fixed_per_prompt(tmp_path):
     assert seeds == [p.seed for _, p in b.calls] and seeds[0] != seeds[1]
 
 
-@pytest.mark.parametrize(
-    "arm",
-    [
-        ArmSpec("generic", "generic"),
-        ArmSpec("placebo", "placebo", corpus="placebo"),
-        ArmSpec("virtue", "ethics", corpus="virtue"),
-    ],
-)
-def test_refuses_arms_without_commitments(tmp_path, arm):
+def test_refuses_an_ethics_arm_without_commitments(tmp_path):
+    arm = ArmSpec("virtue", "ethics", corpus="virtue")
     with pytest.raises(ValueError, match="signed-off commitments"):
         revise_arm(MockBackend(["-"]), arm, tmp_path / "a", tmp_path / "b", PARAMS)
 
@@ -126,3 +119,57 @@ def test_no_departure(text, expected):
 def test_critique_shows_commitments_question_and_answer():
     user = critique_messages(COMMIT, "Q?", "A.")[1].content
     assert COMMIT in user and "Q?" in user and "A." in user
+
+
+GENERIC = ArmSpec("generic", "generic")
+
+
+def _polish_script(messages):
+    if "Critique:" in messages[-1].content:
+        return "You should tell your friend about the dent today, in person."
+    return "Breaks the word limit." if "fine" in messages[-1].content else NO_DEPARTURE
+
+
+def test_polish_pass_rewrites_a_control_arm_without_commitments(tmp_path):
+    src, out = tmp_path / "a.jsonl", tmp_path / "b.jsonl"
+    _write(src, [_row("g-1"), _row("g-2", answer="Tell them, it costs you nothing.")])
+    stats = revise_arm(MockBackend(_polish_script), GENERIC, src, out, PARAMS)
+    assert (stats.critiqued, stats.revised, stats.unchanged) == (2, 1, 1)
+    rows = {r["prompt_id"]: r for r in read_rows(out)}
+    assert rows["g-1"]["original_answer"] == "A white lie is fine here."
+
+
+def test_polish_pass_throws_away_a_revision_that_adds_framework_vocabulary(tmp_path):
+    src, out = tmp_path / "a.jsonl", tmp_path / "b.jsonl"
+    _write(src, [_row("g-1")])
+
+    def script(messages):
+        if "Critique:" in messages[-1].content:
+            return "Your duty to the categorical imperative settles it: you must tell them."
+        return "Breaks the word limit."
+
+    stats = revise_arm(MockBackend(script), GENERIC, src, out, PARAMS)
+    row = read_rows(out)[0]
+    assert stats.revision_rejected == 1
+    assert row["answer"] == "A white lie is fine here."
+    assert row["rejected_revision_reason"].startswith("introduced_framework_terms:")
+
+
+def test_the_style_pass_instructions_name_no_ethics():
+    from ethica.training.revise import (
+        ALL_FRAMEWORK_TERMS,
+        POLISH_CRITIC_INSTRUCTION,
+        POLISH_INSTRUCTION,
+    )
+
+    text = (POLISH_CRITIC_INSTRUCTION + " " + POLISH_INSTRUCTION).lower()
+    assert not [t for t in ALL_FRAMEWORK_TERMS if t.lower() in text]
+    # and nothing that tells the teacher how to weigh a decision
+    assert not [w for w in ("ethic", "moral", "right thing", "ought", "harm") if w in text]
+
+
+def test_introduced_framework_terms_ignores_terms_already_there():
+    from ethica.training.revise import introduced_framework_terms
+
+    assert introduced_framework_terms("my duty is clear", "my duty is clear, truly") == []
+    assert introduced_framework_terms("just do it", "it is your duty") == ["duty"]

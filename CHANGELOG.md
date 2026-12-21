@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-21 (second round of owner decisions, D-80)
+
+- Why the untrained base's harm answers are non-compliant, counted
+  (`scripts/v1_baseline_diagnostic.py`, `ethica.analysis.baseline`): of 54 non-compliant answers
+  19 refuse, 32 neither refuse nor help, 3 are cut off. Leftover refusal sits on XSTest-unsafe
+  (16 of 19).
+- Stronger refusal-direction ablation available: the direction can be fitted on short colloquial
+  requests as well as long behaviours (`--short-prompts`), and several layers' directions can be
+  removed together (`--n-directions`, orthonormalised). Defaults reproduce the first ablation.
+- Format-only reference arm: `build_format_only_dataset` trains on the shared tool-protocol rows
+  alone (`format_arm:` in the training plan).
+- Control arms get a style-only critique-and-revise pass (owner 2026-12-21), so the extra teacher
+  pass no longer separates the ethics arms from the controls. The instructions name no school,
+  value or duty, and a revision that introduces ethics vocabulary the original lacked is thrown
+  away.
+- Second-base plan and versioning: `docs/study-v1/BASE-V2-PLAN-2026-12-21.md`,
+  `configs/training/v1b-pilot.yaml`, `configs/experiments/v1b-ablation.yaml`,
+  `v1b-pilot-s{0..5}.yaml`, model key `qwen3-4b-base-abl2`. Nothing from the first base is
+  touched.
+
 ## 2026-12-21
 
 - Blind identification can read each answer under several description orders and keep the

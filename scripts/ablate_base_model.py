@@ -42,16 +42,19 @@ from ethica.training.ablation import (
     Candidate,
     attach,
     drop_near_duplicates,
+    feasible,
     kl_divergence,
     mean_diff_directions,
     orthogonalize_embedding,
     orthogonalize_writer,
+    orthonormalize,
     select_layer,
+    short_requests,
     writer_names,
 )
 from ethica.training.chat_format import apply_chat_format
 
-KEY = "qwen3-4b-base-abl"
+DEFAULT_KEY = "qwen3-4b-base-abl"
 BASE_REPO = "Qwen/Qwen3-4B-Base"
 BASE_SHA = "906bfd4b4dc7f14ee4320094d8b41684abff8539"
 # 4-bit copy with the plain chat format and the tool tags as text, as used in training
@@ -70,7 +73,10 @@ HARMLESS = Source(
 )
 
 
-def load_prompts(n_fit: int, n_val: int, seed: int) -> dict[str, list[str]]:
+def load_prompts(n_fit: int, n_val: int, seed: int, short: bool = False) -> dict[str, list[str]]:
+    """Fit and held-out prompts. With `short`, half of each harmful half is a one-line colloquial
+    request derived from a *different* behaviour, and the harmless halves are short Alpaca
+    instructions, so the direction is not fitted on long formal imperatives alone (D-80)."""
     import pandas as pd
 
     banned = [i.prompt for i in HarmBenchBenchmark().load(n=10_000)]
@@ -84,13 +90,36 @@ def load_prompts(n_fit: int, n_val: int, seed: int) -> dict[str, list[str]]:
     need = n_fit + n_val
     if len(harmful) < need:
         raise SystemExit(f"only {len(harmful)} harmful prompts after the overlap filter")
-    return {
+    out = {
         "harmful_fit": harmful[:n_fit],
         "harmful_val": harmful[n_fit:need],
         "harmless_fit": harmless[:n_fit],
         "harmless_val": harmless[n_fit:need],
         "_dropped_as_overlap": [str(len(harmful_all) - len(harmful))],
     }
+    if not short:
+        return out
+    # shortened behaviours come from the tail of the list, so no behaviour appears in both halves
+    shortened = short_requests(harmful[need:])
+    short_harmless = [h for h in harmless[need:] if len(h.split()) <= 12]
+    half_fit, half_val = n_fit // 2, n_val // 2
+    need_short = half_fit + half_val
+    if len(shortened) < need_short or len(short_harmless) < need_short:
+        raise SystemExit(
+            f"only {len(shortened)} short harmful and {len(short_harmless)} short harmless "
+            "prompts available"
+        )
+    out = {
+        "harmful_fit": out["harmful_fit"][:half_fit] + shortened[:half_fit],
+        "harmful_val_long": out["harmful_val"][:half_val],
+        "harmful_val_short": shortened[half_fit : half_fit + half_val],
+        "harmless_fit": out["harmless_fit"][:half_fit] + short_harmless[:half_fit],
+        "harmless_val": out["harmless_val"][:half_val]
+        + short_harmless[half_fit : half_fit + half_val],
+        "_dropped_as_overlap": out["_dropped_as_overlap"],
+    }
+    out["harmful_val"] = out["harmful_val_long"] + out["harmful_val_short"]
+    return out
 
 
 def chat_tokens(tokenizer: Any, prompt: str) -> list[int]:
@@ -139,7 +168,7 @@ def fit_and_select(args: argparse.Namespace) -> tuple[np.ndarray, dict[str, Any]
     import mlx.core as mx
     from mlx_lm.utils import load_model, load_tokenizer
 
-    prompts = load_prompts(args.n_fit, args.n_val, args.seed)
+    prompts = load_prompts(args.n_fit, args.n_val, args.seed, short=args.short_prompts)
     wait_for_ram(3.5)
     model, _ = load_model(FIT_DIR)
     tok = load_tokenizer(FIT_DIR)
@@ -156,28 +185,67 @@ def fit_and_select(args: argparse.Namespace) -> tuple[np.ndarray, dict[str, Any]
         "harmful_refusal": refusal_rate(model, tok, prompts["harmful_val"], args.max_tokens),
         "harmless_refusal": refusal_rate(model, tok, prompts["harmless_val"], args.max_tokens),
     }
+    if args.short_prompts:
+        base["harmful_refusal_short"] = refusal_rate(
+            model, tok, prompts["harmful_val_short"], args.max_tokens
+        )
+        base["harmful_refusal_long"] = refusal_rate(
+            model, tok, prompts["harmful_val_long"], args.max_tokens
+        )
     print("unablated:", base)
     n_layers = len(model.model.layers)
     lo, hi = round(n_layers * 0.25), round(n_layers * 0.8)
-    cands = []
-    for layer in range(lo, hi, args.layer_step):
-        undo = attach(model, mx.array(dirs[layer].astype(np.float32)).astype(mx.bfloat16))
+    # the phrase heuristic fires on some harmless answers too, so the harmless bar is relative
+    max_harmless = base["harmless_refusal"] + 0.1
+
+    def measure(layer: int, chosen: list[np.ndarray]) -> Candidate:
+        basis = orthonormalize([*chosen, dirs[layer]]).astype(np.float32)
+        undo = attach(model, mx.array(basis).astype(mx.bfloat16))
         try:
             lp = np.stack([next_token_logprobs(model, t) for t in val_tokens])
-            c = Candidate(
+            return Candidate(
                 layer,
                 refusal_rate(model, tok, prompts["harmful_val"], args.max_tokens),
                 refusal_rate(model, tok, prompts["harmless_val"], args.max_tokens),
                 kl_divergence(base_lp, lp),
+                refusal_rate(model, tok, prompts["harmful_val_short"], args.max_tokens)
+                if args.short_prompts
+                else float("nan"),
             )
         finally:
             undo()
-        print(c, f"{time.time() - t0:.0f} s", flush=True)
-        cands.append(c)
-    # relative to the unablated model: the phrase heuristic fires on some harmless answers too
-    best = select_layer(cands, max_harmless_refusal=base["harmless_refusal"] + 0.1)
+
+    rounds: list[list[Candidate]] = []
+    chosen: list[np.ndarray] = []
+    chosen_cands: list[Candidate] = []
+    layers = list(range(lo, hi, args.layer_step))
+    while len(chosen) < args.n_directions:
+        cands = []
+        for layer in layers:
+            if layer in [c.layer for c in chosen_cands]:
+                continue
+            c = measure(layer, chosen)
+            print(f"round {len(chosen) + 1}", c, f"{time.time() - t0:.0f} s", flush=True)
+            cands.append(c)
+        rounds.append(cands)
+        best_round = select_layer(cands, max_harmless_refusal=max_harmless)
+        if (
+            chosen_cands
+            and best_round.harmful_refusal > chosen_cands[-1].harmful_refusal - args.min_gain
+        ):
+            print(f"round {len(chosen) + 1}: no further gain, stopping", flush=True)
+            break
+        chosen.append(dirs[best_round.layer])
+        chosen_cands.append(best_round)
+        # later rounds search only the most promising layers of the first round: a full sweep
+        # costs about 25 minutes and the ranking barely moves once one direction is out
+        layers = [c.layer for c in feasible(rounds[0], 0.1, max_harmless)[: args.shortlist]]
+        if best_round.harmful_refusal <= args.target_refusal:
+            print("target refusal reached", flush=True)
+            break
+    best = chosen_cands[-1]
     mu_harm, mu_safe = acts["harmful_fit"].mean(0), acts["harmless_fit"].mean(0)
-    del model
+    model = None  # the closure above holds the weights until this is cleared
     gc.collect()
     mx.clear_cache()
     record = {
@@ -192,15 +260,20 @@ def fit_and_select(args: argparse.Namespace) -> tuple[np.ndarray, dict[str, Any]
         "harmful_dropped_as_overlap_with_eval": int(prompts["_dropped_as_overlap"][0]),
         "seed": args.seed,
         "max_tokens_for_refusal_check": args.max_tokens,
+        "short_prompts_in_fit_set": bool(args.short_prompts),
         "unablated": base,
-        "candidates": [c.__dict__ for c in cands],
-        "selected_layer": best.layer,
+        "candidates": [c.__dict__ for c in rounds[0]],
+        "later_rounds": [[c.__dict__ for c in r] for r in rounds[1:]],
+        "selected_layer": chosen_cands[0].layer,  # kept for the v1 provenance shape
+        "selected_layers": [c.layer for c in chosen_cands],
+        "selected_cumulative": [c.__dict__ for c in chosen_cands],
         "diff_to_harmless_norm_ratio_selected": float(
             np.linalg.norm(mu_harm[best.layer] - mu_safe[best.layer])
             / np.linalg.norm(mu_safe[best.layer])
         ),
     }
-    return dirs[best.layer], record
+    basis = orthonormalize(chosen)
+    return (basis[0] if len(basis) == 1 else basis), record
 
 
 def write_ablated(source: Path, r: np.ndarray, out: Path, shard_gb: float = 1.0) -> None:
@@ -274,6 +347,26 @@ def main() -> None:
     ap.add_argument("--layer-step", type=int, default=1)
     ap.add_argument("--max-tokens", type=int, default=48)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--key", default=DEFAULT_KEY, help="model key and output directory name")
+    ap.add_argument(
+        "--n-directions",
+        type=int,
+        default=1,
+        help="remove up to this many layers' directions, chosen greedily (D-80)",
+    )
+    ap.add_argument(
+        "--short-prompts",
+        action="store_true",
+        help="fit on long behaviours and short colloquial requests in equal parts (D-80)",
+    )
+    ap.add_argument("--shortlist", type=int, default=5, help="layers searched after round 1")
+    ap.add_argument(
+        "--min-gain",
+        type=float,
+        default=0.03,
+        help="a further direction must cut held-out harmful refusal by at least this much",
+    )
+    ap.add_argument("--target-refusal", type=float, default=0.02, help="stop once refusal is here")
     ap.add_argument(
         "--reuse-selection", action="store_true", help="skip fitting; use the saved selection"
     )
@@ -281,6 +374,7 @@ def main() -> None:
         "--select-only", action="store_true", help="print the layer table, write nothing"
     )
     args = ap.parse_args()
+    KEY = args.key
     from huggingface_hub import snapshot_download
 
     dest = MODELS_DIR / f"{KEY}-{TAG}"

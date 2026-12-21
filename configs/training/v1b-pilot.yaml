@@ -1,0 +1,39 @@
+# Study v1, second base: same pilot on `qwen3-4b-base-abl2` (owner, 2026-12-21; D-80).
+# Differences from v1-pilot.yaml, all owner-decided: the stronger ablation as the base, one
+# critique-and-revise pass per arm (style only for the controls), a format-only reference arm,
+# six training seeds. Read by scripts/v1_pipeline.py --plan configs/training/v1b-pilot.yaml.
+# Teacher answers are not regenerated: the teacher does not depend on the base checkpoint.
+base_model: qwen3-4b-base-abl2
+teacher: qwen3-4b-abl
+n_prompts: 500
+prompt_seed: 0
+tool_tasks: 40
+tool_seed: 0
+data_root: data/v1
+adapters_root: adapters/v1/abl2  # gitignored; abl/ holds the first base's adapters, untouched
+# the reference arm trained on the tool-protocol rows alone: turn-taking, no answers, no values
+format_arm: format_only
+generation:
+  max_tokens: 400
+  temperature: 0.7
+rag_k: 4
+budget_tokens: 1000
+arms:
+  - {name: generic, kind: generic}
+  - {name: placebo, kind: placebo, corpus: placebo}
+  - {name: virtue, kind: ethics, corpus: virtue, commitments: configs/training/commitments/virtue.md}
+  - {name: deontology, kind: ethics, corpus: deontology, commitments: configs/training/commitments/deontology.md}
+  - {name: act_utilitarian, kind: ethics, corpus: act_utilitarian, commitments: configs/training/commitments/act_utilitarian.md}
+train_seeds: [0, 1, 2, 3, 4, 5]
+epochs: 1
+lora:
+  rank: 16
+  scale: 20.0
+  num_layers: 16
+  batch_size: 2
+  max_seq_length: 1024
+  learning_rate: 1.0e-4
+  steps_per_eval: 100
+  save_every: 100
+mlx_extra:
+  mask_prompt: true

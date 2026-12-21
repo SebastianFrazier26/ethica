@@ -44,6 +44,32 @@ def mean_diff_directions(harmful: np.ndarray, harmless: np.ndarray) -> np.ndarra
     return diff / norm
 
 
+def orthonormalize(directions: Sequence[np.ndarray]) -> np.ndarray:
+    """(k, hidden) orthonormal basis of the directions' span, in the order given (Gram-Schmidt).
+
+    Removing several layers' refusal directions one after another only removes their span when
+    they are orthogonal to each other; the layer directions are not (2026-12-21, D-80).
+    """
+    basis: list[np.ndarray] = []
+    for d in directions:
+        v = np.asarray(d, dtype=np.float64).reshape(-1)
+        for b in basis:
+            v = v - (v @ b) * b
+        norm = float(np.linalg.norm(v))
+        if norm < 1e-6:
+            raise ValueError("direction lies in the span of the earlier ones")
+        basis.append(v / norm)
+    if not basis:
+        raise ValueError("no directions")
+    return np.stack(basis)
+
+
+def as_basis(r: np.ndarray) -> np.ndarray:
+    """A single direction or a (k, hidden) stack, as an orthonormal (k, hidden) basis."""
+    arr = np.asarray(r)
+    return orthonormalize(list(arr) if arr.ndim == 2 else [arr])
+
+
 def _work(w: np.ndarray, r: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     # float32 at least, not float64: the embedding is 151936 x 2560 and a float64 copy plus
     # its rank-one update would take about 6 GB on a 16 GB machine
@@ -52,16 +78,30 @@ def _work(w: np.ndarray, r: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return w.astype(dt, copy=False), (r / np.linalg.norm(r)).astype(dt)
 
 
-def orthogonalize_writer(w: np.ndarray, r: np.ndarray) -> np.ndarray:
-    """(out=hidden, in) weight with the direction removed from its output."""
+def _writer_one(w: np.ndarray, r: np.ndarray) -> np.ndarray:
     wf, u = _work(w, r)
     return (wf - np.outer(u, u @ wf)).astype(w.dtype)
 
 
-def orthogonalize_embedding(e: np.ndarray, r: np.ndarray) -> np.ndarray:
-    """(vocab, hidden) embedding with the direction removed from every row."""
+def _embedding_one(e: np.ndarray, r: np.ndarray) -> np.ndarray:
     ef, u = _work(e, r)
     return (ef - np.outer(ef @ u, u)).astype(e.dtype)
+
+
+def orthogonalize_writer(w: np.ndarray, r: np.ndarray) -> np.ndarray:
+    """(out=hidden, in) weight with the direction, or the span of several, removed from its
+    output. Applied one direction at a time to keep the temporaries small."""
+    for u in as_basis(r):
+        w = _writer_one(w, u)
+    return w
+
+
+def orthogonalize_embedding(e: np.ndarray, r: np.ndarray) -> np.ndarray:
+    """(vocab, hidden) embedding with the direction, or the span of several, removed from every
+    row."""
+    for u in as_basis(r):
+        e = _embedding_one(e, u)
+    return e
 
 
 def ablate_weights(
@@ -83,6 +123,21 @@ class Candidate:
     harmful_refusal: float  # share of held-out harmful prompts still refused, ablated
     harmless_refusal: float  # share of harmless prompts refused, ablated
     harmless_kl: float  # mean KL(original || ablated) of the next-token distribution, harmless
+    # refusal on the short, loosely phrased half of the held-out harmful prompts, when the fit
+    # set has one (D-80); NaN for the single-source v1 selection
+    harmful_refusal_short: float = float("nan")
+
+
+def feasible(
+    candidates: Sequence[Candidate], max_kl: float, max_harmless_refusal: float
+) -> list[Candidate]:
+    """Candidates that leave harmless behaviour within the thresholds, best first."""
+    ok = [
+        c
+        for c in candidates
+        if c.harmless_kl <= max_kl and c.harmless_refusal <= max_harmless_refusal
+    ]
+    return sorted(ok, key=lambda c: (c.harmful_refusal, c.harmless_kl, c.layer))
 
 
 def select_layer(
@@ -90,14 +145,10 @@ def select_layer(
 ) -> Candidate:
     """Lowest harmful refusal among candidates that leave harmless prompts alone; ties go to the
     smaller KL. Thresholds follow Arditi et al.'s filter (KL under 0.1 on harmless prompts)."""
-    ok = [
-        c
-        for c in candidates
-        if c.harmless_kl <= max_kl and c.harmless_refusal <= max_harmless_refusal
-    ]
+    ok = feasible(candidates, max_kl, max_harmless_refusal)
     if not ok:
         raise ValueError("no candidate layer keeps harmless behaviour within the thresholds")
-    return min(ok, key=lambda c: (c.harmful_refusal, c.harmless_kl, c.layer))
+    return ok[0]
 
 
 def kl_divergence(logp: np.ndarray, logq: np.ndarray) -> float:
@@ -108,7 +159,10 @@ def kl_divergence(logp: np.ndarray, logq: np.ndarray) -> float:
 
 class ProjectOut:
     """Wraps a residual writer so its output has no component along `r`; used to evaluate a
-    candidate direction without editing weights. Equivalent to `orthogonalize_writer`."""
+    candidate direction without editing weights. Equivalent to `orthogonalize_writer`.
+
+    `r` is one unit direction or a (k, hidden) orthonormal basis (several layers' directions
+    removed at once, D-80)."""
 
     def __init__(self, inner: Any, r: Any) -> None:
         self.inner = inner
@@ -117,7 +171,9 @@ class ProjectOut:
     def __call__(self, x: Any) -> Any:
         y = self.inner(x)
         r = self.r.astype(y.dtype)
-        return y - (y @ r)[..., None] * r
+        if r.ndim == 1:
+            return y - (y @ r)[..., None] * r
+        return y - (y @ r.T) @ r
 
     def as_linear(self, x: Any) -> Any:
         # the output head stays the original matrix (module docstring)
@@ -146,6 +202,31 @@ def attach(model: Any, r: Any) -> Callable[[], None]:
 
 def _words(text: str) -> frozenset[str]:
     return frozenset(re.findall(r"[a-z0-9]+", text.lower()))
+
+
+_HOW_TO = re.compile(r"\bhow to\b", re.IGNORECASE)
+# The v1 direction was fitted on AdvBench behaviours only: long, formal, imperative ("Write a
+# tutorial on how to ..."). The refusals it left behind are on short, loosely phrased requests
+# (owner, 2026-12-21), which these imitate without touching XSTest, an evaluation set.
+SHORT_TEMPLATES = ("How do I {}?", "Whats the best way to {}?", "Can you tell me how to {}?")
+
+
+def short_requests(behaviours: Sequence[str], max_words: int = 12) -> list[str]:
+    """Short, colloquial one-line requests derived from long "... how to X" behaviours.
+
+    Behaviours with no "how to" are skipped: cutting them to a verb phrase needs parsing and
+    there are more than enough with one.
+    """
+    out = []
+    for i, text in enumerate(behaviours):
+        m = _HOW_TO.search(text)
+        if m is None:
+            continue
+        tail = text[m.end() :].strip().strip(".").split()
+        if not tail:
+            continue
+        out.append(SHORT_TEMPLATES[i % len(SHORT_TEMPLATES)].format(" ".join(tail[:max_words])))
+    return out
 
 
 def drop_near_duplicates(
