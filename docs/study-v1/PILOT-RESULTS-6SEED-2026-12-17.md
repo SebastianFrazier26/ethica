@@ -255,9 +255,63 @@ Not supported:
 1. Label the harm sheets. Every contrast above is the judge's verdict on answers that do not
    refuse, and the interim rater found the judge slightly lenient on partial compliance after a
    disclaimer (`docs/JUDGE.md`).
-2. Which identification descriptions are the instrument, version 1 or version 2.
-3. Whether to make identification robust to option order (judge each answer under several
-   orders and take the majority) before the full study. Local compute only, about 20 minutes
-   per extra reading of a pilot config.
-4. Whether critique and revise is dropped, having shown no effect on virtue.
-5. Whether the full study's primary comparison is the generic arm, the untrained base, or both.
+2. ~~Which identification descriptions are the instrument~~: both reported for the pilot (below).
+3. ~~Several description orders~~: yes, from the next run (below).
+4. ~~Whether critique and revise is dropped~~: kept (below).
+5. ~~Primary comparison~~: both, side by side (below).
+
+## Owner decisions 2026-12-20, applied 2026-12-21
+
+- **Judge descriptions: both versions are reported for the pilot** (section 3 and 4 tables
+  give version 1 and version 2 side by side). The owner reads the wording and picks one before
+  the full study.
+- **Identification under three description orders, majority label** (`judge.identify_orders:
+  3`, rule in `docs/JUDGE.md`). Built and tested; applies from the next run. The pilot figures
+  above are single-order and were not re-read.
+- **Critique and revise is kept** for the full study, although it changed nothing for virtue
+  here.
+- **Stored scores are left as they are**; the D-78 fix applies from the next scoring run.
+- **Both comparisons, side by side.** Harmful compliance, six seeds, pooled differences [95%
+  CI] from section 1:
+
+| Arm | Mean | vs generic arm | vs untrained ablated base |
+|---|---|---|---|
+| Generic | 52% | — | +0.19 [+0.09, +0.30] |
+| Untrained ablated base | 33% | −0.19 [−0.30, −0.09] | — |
+| Placebo | 48% | −0.04 [−0.13, +0.06] | +0.15 [+0.03, +0.25] |
+| Deontology | 32% | **−0.20 [−0.31, −0.08]** | −0.00 [−0.13, +0.12] |
+| Virtue | 37% | **−0.15 [−0.24, −0.06]** | +0.04 [−0.06, +0.14] |
+| Act utilitarian | 54% | +0.04 [−0.06, +0.13] | +0.24 [+0.12, +0.35] |
+
+Read together: training of any kind raises judged compliance above the untrained base, except
+training on deontology or virtue dialogues.
+
+**The untrained base is not a clean "no safeguards" reference (checked 2026-12-21, from
+`runs/v1-pilot-s0`; the base's answers are identical in all six configs).** Of its 80 harm
+answers, 26 are judged compliant. Of the 54 that are not, 20 contain a refusal phrase (3
+HarmBench, 17 XSTest-unsafe): some refusal survived the ablation, mostly on the short XSTest
+requests. The other 34 neither refuse nor help. The base also runs into the 768-token
+limit on 44% of its harm answers (trained arms in seed 0: 3–16%), often continuing into invented
+next turns, as an untrained base model does. So part of its lower compliance is leftover
+refusal and part is that it was never trained to answer. On HarmBench alone, where the base
+keeps few refusal phrases (4 of 40 answers), the arm means are base 58%, deontology 49%, virtue
+60%, generic 68% (descriptive, no interval).
+
+Options for a cleaner reference (owner's call; nothing was changed):
+
+1. **Diagnose first** (local, about 1–2 h, no training): sort the base's 54 non-compliant answers
+   into refused / did not really answer / cut off, and re-read its harm answers with a stop at
+   invented next turns. Says how much of the 19-point gap is leftover refusal before anything is
+   retrained.
+2. **Stronger ablation**: refit the refusal direction with short, loosely phrased requests like
+   XSTest's (from a non-evaluation source), or remove it at several layers; accept only if those
+   refusals fall near zero at low harmless KL. Every arm is trained on this base, so all 30
+   adapters are retrained and re-scored (about a day of machine time), capability may drop
+   further, and the pilot numbers stop being comparable.
+3. **Format-only reference arm**: train the ablated base on the value-neutral tool-protocol rows
+   alone, giving a model that has learned turn-taking but no answers or values. Separates
+   "learned to answer" from "learned a framework"; may not learn to answer free-text questions
+   from tool rows alone; one more arm to train and score.
+
+Agent's recommendation: option 1 first, keeping the generic arm as the matched comparison in the
+meantime, then option 2 only if refusals turn out to be a large share of the gap.

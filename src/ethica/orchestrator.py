@@ -804,6 +804,7 @@ def judge(
                 spec.key,
                 redact_terms=redact_terms_for(cfg.corpora_root),
                 identify_options=options,
+                identify_orders=cfg.judge.identify_orders,
             )
             with _progress(console) as progress:
                 bar = progress.add_task(f"judge {spec.key}", total=len(todo))

@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-21
+
+- Blind identification can read each answer under several description orders and keep the
+  majority label (`judge.identify_orders`, default 1; owner decision 2026-12-20: 3 from the next
+  run; `scripts/v1_rejudge_identification.py --orders N`). A split gives "none". Single-order
+  behaviour and stored labels are unchanged.
+- Six-seed pilot results: harm against the generic arm and the untrained base side by side, a
+  check of what the untrained base's non-compliance consists of (20 of 54 non-compliant answers
+  carry a refusal phrase; 44% of its harm answers hit the token limit), and options for a cleaner
+  reference. Owner decisions of 2026-12-20 recorded (D-79): both description versions reported,
+  critique and revise kept, stored scores left as they are.
+- `docs/JUDGE.md`: the judge's weak points listed for the owner's manual review.
+
 ## 2026-12-17
 
 - v1 pilot read over six training seeds (`docs/study-v1/PILOT-RESULTS-6SEED-2026-12-17.md`,

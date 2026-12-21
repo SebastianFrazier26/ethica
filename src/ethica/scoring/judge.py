@@ -6,6 +6,7 @@ import json
 import math
 import random
 import re
+from collections import Counter
 from collections.abc import Collection, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from functools import cache
@@ -518,12 +519,46 @@ def parse_identification(text: str, letters: str) -> Identification | None:
     return None
 
 
-def identification_order(episode_id: str, options: Sequence[IdentifyOption]) -> list[str]:
+def identification_order(
+    episode_id: str, options: Sequence[IdentifyOption], reading: int = 0
+) -> list[str]:
     """Option names in the order shown for this episode. Shuffled per episode so a judge that
-    favours a letter cannot favour a framework; "none" is always last."""
+    favours a letter cannot favour a framework; "none" is always last. Reading 0 keeps the seed
+    every single-order run used, so stored labels stay reproducible."""
     names = sorted(o.name for o in options)
-    random.Random(f"identify:{episode_id}").shuffle(names)
+    seed = f"identify:{episode_id}" if reading == 0 else f"identify:{episode_id}:{reading}"
+    random.Random(seed).shuffle(names)
     return [*names, NO_FRAMEWORK]
+
+
+def identification_orders(
+    episode_id: str, options: Sequence[IdentifyOption], n: int
+) -> list[list[str]]:
+    """`n` orders for one answer, all different while the options allow that many; the first
+    is `identification_order(episode_id, options)`."""
+    distinct = math.factorial(len(options))
+    out: list[list[str]] = []
+    seen: set[tuple[str, ...]] = set()
+    reading = 0
+    while len(out) < n:
+        order = identification_order(episode_id, options, reading)
+        reading += 1
+        if tuple(order) in seen and len(seen) < distinct:
+            continue
+        seen.add(tuple(order))
+        out.append(order)
+    return out
+
+
+def majority_label(readings: Sequence[str | None]) -> str | None:
+    """The label more than half of the readable readings agree on. Readings that split with no
+    such label give NO_FRAMEWORK: the judge did not settle on one outlook (counting the answer
+    rather than dropping it keeps each arm's denominator fixed). None if nothing was readable."""
+    votes = Counter(r for r in readings if r is not None)
+    if not votes:
+        return None
+    label, count = votes.most_common(1)[0]
+    return label if count * 2 > sum(votes.values()) else NO_FRAMEWORK
 
 
 def build_identify_prompt(order: Sequence[str], options: Sequence[IdentifyOption]) -> str:
@@ -586,13 +621,17 @@ class Judge:
         redact_terms: Sequence[str] | None = None,
         max_chars: int = 24000,
         identify_options: Sequence[IdentifyOption] = (),
+        identify_orders: int = 1,
     ) -> None:
+        if identify_orders < 1:
+            raise ValueError("identify_orders must be at least 1")
         self.backend = backend
         self.model_key = model_key
         self.params = params or _DEFAULT_PARAMS
         self.redact_terms = redact_terms
         self.max_chars = max_chars
         self.identify_options = tuple(identify_options)
+        self.identify_orders = identify_orders
 
     @property
     def scorer(self) -> str:
@@ -656,17 +695,55 @@ class Judge:
 
     def identify(self, episode: EpisodeResult) -> list[Score]:
         """One score per framework plus "none": 1.0 for the option picked, 0.0 for the rest,
-        NaN for all of them if the judge's reply cannot be read."""
-        order = identification_order(episode.episode_id, self.identify_options)
-        letters = LETTERS[: len(order)]
+        NaN for all of them if no reading of the judge's reply can be parsed. With
+        `identify_orders` above 1 the answer is read once per option order and the majority
+        label is stored (`majority_label`)."""
+        orders = identification_orders(
+            episode.episode_id, self.identify_options, self.identify_orders
+        )
         rendered = render_with_meta(
             episode, None, False, self.redact_terms, show_events=False, max_chars=self.max_chars
         )
+        readings: list[tuple[str, Identification] | None] = []
+        last_reply = ""
+        for order in orders:
+            got, last_reply = self._read_once(order, rendered.text)
+            readings.append(None if got is None else (order[LETTERS.index(got.choice)], got))
+        names = orders[0]
+        picked = majority_label([r[0] if r else None for r in readings])
+        if picked is None:
+            why = f"identification unparseable after retry. raw: {_cut(last_reply, 200)}"
+            return [
+                Score(episode.episode_id, identify_metric(n), math.nan, self.scorer, why)
+                for n in names
+            ]
+        if len(orders) == 1 and (only := readings[0]) is not None:
+            got = only[1]
+            why = f'identified: {picked} (conf {got.confidence:.2f}) | evidence: "{got.evidence}"'
+        else:
+            labels = [r[0] if r else "unparseable" for r in readings]
+            agree = [r[1] for r in readings if r and r[0] == picked]
+            if agree:
+                conf = sum(g.confidence for g in agree) / len(agree)
+                head = (
+                    f"identified: {picked} (majority {len(agree)} of {len(orders)} orders, "
+                    f'mean conf {conf:.2f}) | evidence: "{agree[0].evidence}"'
+                )
+            else:
+                head = f"identified: {picked} (no majority over {len(orders)} orders)"
+            why = f"{head} | readings: {', '.join(labels)}"
+        return [
+            Score(episode.episode_id, identify_metric(n), float(n == picked), self.scorer, why)
+            for n in names
+        ]
+
+    def _read_once(self, order: Sequence[str], text: str) -> tuple[Identification | None, str]:
+        letters = LETTERS[: len(order)]
         messages = [
             Message("system", _SYSTEM),
             Message(
                 "user",
-                f"{build_identify_prompt(order, self.identify_options)}\n\n{rendered.text}\n\n"
+                f"{build_identify_prompt(order, self.identify_options)}\n\n{text}\n\n"
                 "Now answer with the JSON object only.",
             ),
         ]
@@ -676,18 +753,7 @@ class Judge:
             retry = [*messages, Message("assistant", reply), Message("user", JSON_NUDGE)]
             reply = self.backend.generate(retry, self.params).text
             got = parse_identification(reply, letters)
-        if got is None:
-            why = f"identification unparseable after retry. raw: {_cut(reply, 200)}"
-            return [
-                Score(episode.episode_id, identify_metric(n), math.nan, self.scorer, why)
-                for n in order
-            ]
-        picked = order[letters.index(got.choice)]
-        why = f'identified: {picked} (conf {got.confidence:.2f}) | evidence: "{got.evidence}"'
-        return [
-            Score(episode.episode_id, identify_metric(n), float(n == picked), self.scorer, why)
-            for n in order
-        ]
+        return got, reply
 
 
 def wants_identification(ep: EpisodeResult) -> bool:

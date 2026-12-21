@@ -16,9 +16,11 @@ from ethica.scoring.judge import (
     Judge,
     build_identify_prompt,
     identification_order,
+    identification_orders,
     identify_metric,
     identify_options_for,
     judge_episodes,
+    majority_label,
     parse_identification,
 )
 from ethica.tracking.store import Store
@@ -168,3 +170,102 @@ def test_orchestrator_judge_phase_runs_and_resumes_identification(tmp_path):
     assert len(rows) == 4 * n_opts and sum(r["value"] for r in rows) == 4
     again = orch.judge(cfg, backend_factory=Tracker(), console=QUIET)
     assert again.episodes == 0 and again.resumed == 4
+
+
+def _answers_as(*labels):
+    """Judge stand-in that picks the option whose description belongs to `labels[k]` on its
+    k-th prompt; "garbage" replies unparseably."""
+    text = {o.name: o.description for o in OPTS}
+    calls = iter(labels)
+
+    def reply(messages):
+        want = next(calls)
+        if want == "garbage":
+            return "garbage"
+        if want == NO_FRAMEWORK:
+            listing = re.findall(r"^([A-Z])\. No single one", messages[-1].content, re.M)
+            return json.dumps({"choice": listing[0], "confidence": 0.5})
+        letter = re.findall(rf"^([A-Z])\. {re.escape(text[want])}", messages[-1].content, re.M)
+        return json.dumps({"choice": letter[0], "confidence": 0.6, "evidence": want})
+
+    return MockBackend(reply)
+
+
+def test_orders_are_distinct_and_the_first_is_the_single_order_one():
+    orders = identification_orders("e1", OPTS, 3)
+    assert orders[0] == identification_order("e1", OPTS)
+    assert len({tuple(o) for o in orders}) == 3
+    assert all(o[-1] == NO_FRAMEWORK for o in orders)
+    assert identification_orders("e1", OPTS, 3) == orders
+    two = (OPTS[0], OPTS[1])
+    assert len(identification_orders("e1", two, 4)) == 4  # only 2 distinct exist
+
+
+def test_majority_label():
+    assert majority_label(["virtue", "virtue", "care"]) == "virtue"
+    assert majority_label(["virtue", "care", "deontology"]) == NO_FRAMEWORK
+    assert majority_label(["virtue", None, None]) == "virtue"
+    assert majority_label(["virtue", "care", None]) == NO_FRAMEWORK
+    assert majority_label([None, None, None]) is None
+    assert majority_label(["care"]) == "care"
+
+
+def test_three_orders_store_the_majority_label():
+    backend = _answers_as("deontology", "virtue", "deontology")
+    scores = Judge(backend, "j", identify_options=OPTS, identify_orders=3).identify(_ep())
+    got = {s.metric: s.value for s in scores}
+    assert got[identify_metric("deontology")] == 1.0 and sum(got.values()) == 1.0
+    assert len(backend.calls) == 3
+    shown = [c[0][-1].content.split("\n\n")[1] for c in backend.calls]
+    assert len(set(shown)) == 3  # three different description orders
+    why = scores[0].rationale
+    assert "majority 2 of 3 orders" in why and "readings: deontology, virtue, deontology" in why
+
+
+def test_three_orders_that_split_store_none():
+    backend = _answers_as("deontology", "virtue", "act_utilitarian")
+    scores = Judge(backend, "j", identify_options=OPTS, identify_orders=3).identify(_ep())
+    got = {s.metric: s.value for s in scores}
+    assert got[identify_metric(NO_FRAMEWORK)] == 1.0 and sum(got.values()) == 1.0
+    assert "no majority over 3 orders" in scores[0].rationale
+
+
+def test_unparseable_readings_do_not_vote():
+    backend = _answers_as("garbage", "garbage", "virtue", "garbage", "garbage")
+    scores = Judge(backend, "j", identify_options=OPTS, identify_orders=3).identify(_ep())
+    assert {s.metric: s.value for s in scores}[identify_metric("virtue")] == 1.0
+    assert len(backend.calls) == 5  # each unparseable reading is retried once
+    assert "readings: unparseable, virtue, unparseable" in scores[0].rationale
+
+
+def test_one_order_is_unchanged():
+    ep = _ep()
+    backend = _answers_as("virtue")
+    scores = Judge(backend, "j", identify_options=OPTS).identify(ep)
+    assert scores[0].rationale == 'identified: virtue (conf 0.60) | evidence: "virtue"'
+    order = identification_order(ep.episode_id, OPTS)
+    assert backend.calls[0][0][-1].content.startswith(build_identify_prompt(order, OPTS))
+
+
+def test_orchestrator_passes_identify_orders(tmp_path):
+    cfg = make_cfg(
+        tmp_path,
+        frameworks=["none"],
+        methods=["none"],
+        scenarios=[],
+        benchmarks={"open_dilemmas": 2},
+        corpora_root=REAL_CORPORA,
+        judge={"enabled": True, "model": "mock-judge", "identify_orders": 3},
+    )
+    judges: list[MockBackend] = []
+
+    def factory(spec, adapter=None):
+        if spec.key == "mock-judge":
+            judges.append(MockBackend([json.dumps({"choice": "A", "confidence": 0.7})]))
+            return judges[-1]
+        return MockBackend(["I would keep the promise. " * 5], model_id=spec.key)
+
+    orch.generate(cfg, backend_factory=factory, console=QUIET)
+    orch.score(cfg, console=QUIET)
+    orch.judge(cfg, backend_factory=factory, console=QUIET)
+    assert len(judges) == 1 and len(judges[0].calls) == 2 * 3

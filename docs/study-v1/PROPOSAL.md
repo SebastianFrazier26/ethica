@@ -295,7 +295,11 @@ evidence for section 1.
    utilitarian), plus generic and placebo arms, 500 dialogues, 3 training seeds. Run the
    internalisation gate. Stop here if no arm passes it.
 3. **Full study.** Seven frameworks, 2,000 dialogues, critique and revise if the pilot's fidelity
-   was weak.
+   was weak. **Owner, 2026-12-20:** critique and revise stays in the full study (it showed no
+   effect on virtue in the pilot); identification is read under three description orders with a
+   majority label; harm is reported against the generic arm and the untrained base side by
+   side; the identification descriptions (version 1 or 2) are chosen by the owner before it
+   starts (D-79).
 4. Option 3 only if LoRA cannot produce internalisation at all.
 
 Why not start with option 1: it is the cheapest, but it re-runs the setting where v0's LoRA

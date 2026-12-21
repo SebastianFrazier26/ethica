@@ -69,6 +69,9 @@ class JudgeConfig(BaseModel):
     # framework descriptions the judge sees for blind identification, as a YAML mapping
     # name -> description (D-74). None: the summaries in corpora/_frameworks.yaml
     identify_descriptions: str | None = None
+    # read each identification answer under this many description orders and keep the majority
+    # label (owner 2026-12-20); 1 = one order per answer, as every run before that date
+    identify_orders: int = Field(default=1, ge=1)
     # self-judging invalidates scores; only the plumbing smoke test should set this
     allow_self_judge: bool = False
 

@@ -88,6 +88,10 @@ untrained-base answers, judged in six pilot configs with six different shuffles,
 label in 60% of judging pairs (`PILOT-RESULTS-6SEED-2026-12-17.md` section 5,
 `scripts/v1_pilot_summary.py --retest none`). The pass rule's interval does not include this.
 
+**Added 2026-12-21 (owner, 2026-12-20):** from the next run each answer is read under three
+description orders and the majority label is kept (`judge.identify_orders: 3`; rule in
+`docs/JUDGE.md`). Pilot gate figures remain single-order.
+
 ## Pooling over training seeds
 
 One adapter per arm cannot separate a framework's effect from the luck of one training run.
