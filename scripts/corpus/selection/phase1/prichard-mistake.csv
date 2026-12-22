@@ -35,7 +35,7 @@ prichard-mistake:front:0032-261a7721,front,32,27973,28810,151,keep,reply-to-obje
 prichard-mistake:front:0033-17bad1aa,front,33,28812,28814,1,cut,ocr-noise,heuristic:fragment,
 prichard-mistake:front:0034-e88aef78,front,34,28816,29786,181,keep,argument,section:front,
 prichard-mistake:front:0035-fca3edd7,front,35,29788,30538,133,keep,argument,section:front,
-prichard-mistake:front:0036-d9eb86b6,front,36,30540,32021,272,cut,other-theory,heuristic:rival-density,
+prichard-mistake:front:0036-d9eb86b6,front,36,30540,32021,272,keep,argument,override,
 prichard-mistake:front:0037-f633c123,front,37,32023,32421,73,keep,argument,section:front,
 prichard-mistake:front:0038-2511bd85,front,38,32423,33832,264,keep,argument,section:front,
 prichard-mistake:front:0039-b9da8198,front,39,33834,35613,343,keep,argument,section:front,

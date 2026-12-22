@@ -328,3 +328,64 @@ fetch = "ia"
 ia_id = "dissertationsand01milluoft"
 ia_file = "dissertationsand01milluoft_djvu.txt"
 url = "https://archive.org/details/dissertationsand01milluoft"
+
+[[work]]
+id = "cicero-de-officiis-miller"
+arm = "virtue"
+author = "Marcus Tullius Cicero"
+title = "De Officiis (On Duties), English facing pages only"
+translator = "Walter Miller"
+edition = "Loeb Classical Library 30, London: Heinemann / New York: Macmillan, 1913"
+licence = "US public domain: published 1913 (translator d. 1949)"
+fetch = "ia"
+ia_id = "cicero-de-officiis-miller-loeb-1913"
+ia_file = "Cicero - DeOfficiis - Miller - Loeb - 1913_djvu.txt"
+url = "https://archive.org/details/cicero-de-officiis-miller-loeb-1913"
+
+[[work]]
+id = "plutarch-goodwin-v1"
+arm = "virtue"
+author = "Plutarch"
+title = "Essays and Miscellanies vol. 1: Concerning the Cure of Anger; That Virtue May Be Taught; Of the Tranquillity of the Mind"
+translator = "several hands, corrected and revised by William W. Goodwin"
+edition = "Plutarch's Morals, Boston: Little, Brown, 1870 (Project Gutenberg #78134)"
+licence = "Public domain: published 1870"
+fetch = "gutenberg"
+pg_id = 78134
+url = "https://www.gutenberg.org/ebooks/78134"
+
+[[work]]
+id = "plutarch-goodwin-v2"
+arm = "virtue"
+author = "Plutarch"
+title = "Essays and Miscellanies vol. 2: How a Man May Be Sensible of His Progress in Virtue; Of Virtue and Vice"
+translator = "several hands, corrected and revised by William W. Goodwin"
+edition = "Plutarch's Morals, Boston: Little, Brown, 1870 (Project Gutenberg #78147)"
+licence = "Public domain: published 1870"
+fetch = "gutenberg"
+pg_id = 78147
+url = "https://www.gutenberg.org/ebooks/78147"
+
+[[work]]
+id = "plutarch-goodwin-v3"
+arm = "virtue"
+author = "Plutarch"
+title = "Essays and Miscellanies vol. 3: Of Moral Virtue"
+translator = "several hands, corrected and revised by William W. Goodwin"
+edition = "Plutarch's Morals, Boston: Little, Brown, 1870 (Project Gutenberg #78851)"
+licence = "Public domain: published 1870"
+fetch = "gutenberg"
+pg_id = 78851
+url = "https://www.gutenberg.org/ebooks/78851"
+
+[[work]]
+id = "plutarch-goodwin-v4"
+arm = "virtue"
+author = "Plutarch"
+title = "Essays and Miscellanies vol. 4: Whether Vice Is Sufficient to Render a Man Unhappy"
+translator = "several hands, corrected and revised by William W. Goodwin"
+edition = "Plutarch's Morals, Boston: Little, Brown, 1870 (Project Gutenberg #79588)"
+licence = "Public domain: published 1870"
+fetch = "gutenberg"
+pg_id = 79588
+url = "https://www.gutenberg.org/ebooks/79588"

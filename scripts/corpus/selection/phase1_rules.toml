@@ -42,6 +42,11 @@ anchors = [
 match = "front|mm-index|index"
 decision = "cut"
 reason = "front-back-matter"
+# Magna Moralia restates the Nicomachean Ethics in compressed form (and is of doubtful authorship).
+[[work.rule]]
+match = 'mm'
+decision = "cut"
+reason = "trim-repetition"
 [[work.rule]]
 match = "mm|ee|dv"
 decision = "mixed"
@@ -89,8 +94,16 @@ reason = "off-topic"
 id = "aquinas-st-1-2"
 arm = "virtue"
 rivals = []
-levels = ['^QUESTION (\d+)$']
-heading_max_words = 4
+# Question 1 has no "QUESTION 1" heading in this e-text; the treatise heading opens it.
+levels = ['^QUESTION (\d+)$|^TREATISE ON THE LAST END \(QQ\. (1)-5\)$']
+heading_max_words = 8
+
+# Trim to the common size T (owner, 2026-12-21): lowest-value units first.
+# Attainment of happiness in the next life, growth and corruption of habits, virtues after this life.
+[[work.rule]]
+match = '(5|5[2-4]|67)'
+decision = "cut"
+reason = "trim-off-axis"
 [[work.rule]]
 match = "front"
 decision = "cut"
@@ -117,6 +130,18 @@ arm = "virtue"
 rivals = []
 levels = ['^QUESTION (\d+)$']
 heading_max_words = 4
+
+# Trim to the common size T (owner, 2026-12-21): lowest-value units first.
+# Vice-by-vice questions and precepts that restate the account of the virtue they oppose.
+[[work.rule]]
+match = '(5[3-6]|59|63|65|7[2-6]|11[2-6]|11[89]|122|12[67]|13[0-3]|135|138|140|142|149|150|159|160)'
+decision = "cut"
+reason = "trim-repetition"
+# Trade and usury, studiousness and curiosity, outward modesty and apparel.
+[[work.rule]]
+match = '(7[78]|16[6-9]|170)'
+decision = "cut"
+reason = "trim-off-axis"
 [[work.rule]]
 match = "front"
 decision = "cut"
@@ -272,6 +297,11 @@ reason = "duplicate"
 match = "private-acquisition|private-ideal"
 decision = "cut"
 reason = "off-topic"
+# Theory of rightful possession of external things.
+[[work.rule]]
+match = 'private-possession|transition'
+decision = "cut"
+reason = "trim-off-axis"
 [[work.rule]]
 match = "prefatory|right-intro|private-possession|transition|public|supplementary"
 decision = "keep"
@@ -313,7 +343,12 @@ id = "fichte-science-of-ethics"
 arm = "deontology"
 anchors = [
   { label = "editor", start = "^EDITOR'S PREFACE\\.$" },
-  { label = "body", start = '^BOOK FIRST\.$' },
+  { label = "b1-principle", start = '^BOOK FIRST\.$' },
+  { label = "b2-reality", start = '^BOOK SECOND\.$' },
+  { label = "b3-formal", start = '^BOOK THIRD\.$' },
+  { label = "b4-material", start = '^BOOK FOURTH\.$' },
+  { label = "b5-duties", start = '^BOOK FIFTH\.$' },
+  { label = "appendix-ascetism", start = '^APPENDIX TO THE SCIENCE' },
   { label = "back", start = '^PLYMOUTH' },
 ]
 [[work.rule]]
@@ -324,8 +359,18 @@ reason = "front-back-matter"
 match = "editor"
 decision = "cut"
 reason = "introduction"
+# Transcendental deduction of the objective world and of body and intelligence as conditions of morality.
 [[work.rule]]
-match = "body"
+match = 'b2-reality|b4-material'
+decision = "cut"
+reason = "trim-off-axis"
+# Appendix on ascetic moral culture.
+[[work.rule]]
+match = 'appendix-ascetism'
+decision = "cut"
+reason = "trim-off-axis"
+[[work.rule]]
+match = "b.*|appendix-ascetism"
 decision = "keep"
 reason = "argument"
 
@@ -388,7 +433,9 @@ anchors = [
   { label = "preface", start = '^PREFACE\.$' },
   { label = "ch1", start = '^PRINCIPLES OF MORALS AND LEGISLATION\.$' },
   { label = "ch2-3", start = '^CHAP\. II\.$' },
-  { label = "ch4-12", start = '^CHAP\. IV\.$' },
+  { label = "ch4-6", start = '^CHAP\. IV\.$' },
+  { label = "ch7-9-actions", start = 'The business of government is to promote' },
+  { label = "ch10-12", start = 'DIFFERENT SENSES OF THE WORD MOTIVE' },
   { label = "back", start = 'UNIVERSITY OF CALIFORNIA LIBRARY' },
 ]
 [[work.rule]]
@@ -403,8 +450,13 @@ reason = "introduction"
 match = "ch2-3"
 decision = "mixed"
 reason = "argument"
+# Taxonomy of actions, intentionality and consciousness.
 [[work.rule]]
-match = "ch1|ch4-12"
+match = 'ch7-9-actions'
+decision = "cut"
+reason = "trim-off-axis"
+[[work.rule]]
+match = "ch1|ch4-6|ch7-9-actions|ch10-12"
 decision = "keep"
 reason = "argument"
 
@@ -563,6 +615,11 @@ reason = "introduction"
 match = 'body(\.(I|V|VI))?'
 decision = "keep"
 reason = "argument"
+# Critique of hedonism; the case for non-hedonic goods is made again in ch. VI and in Ethics (1912).
+[[work.rule]]
+match = 'body\.III'
+decision = "cut"
+reason = "trim-repetition"
 [[work.rule]]
 match = 'body\.III'
 decision = "mixed"
@@ -611,6 +668,11 @@ reason = "introduction"
 match = "ch4-intuitionism|ch5-cat-imperative"
 decision = "cut"
 reason = "other-theory"
+# Refutation of psychological hedonism (moral psychology; Sidgwick I.4 covers it).
+[[work.rule]]
+match = 'ch2-psych-hedonism'
+decision = "cut"
+reason = "trim-off-axis"
 [[work.rule]]
 match = "ch2-psych-hedonism|ch6-reason-feeling"
 decision = "mixed"
@@ -643,6 +705,11 @@ reason = "introduction"
 match = "history"
 decision = "cut"
 reason = "history"
+# Chapter on Hume's catalogue of virtues.
+[[work.rule]]
+match = 'hume'
+decision = "cut"
+reason = "other-theory"
 [[work.rule]]
 match = "hume"
 decision = "mixed"
@@ -670,7 +737,105 @@ reason = "front-back-matter"
 match = "other-essays.*|coleridge"
 decision = "cut"
 reason = "off-topic"
+# Mill's 1838 appraisal of Bentham: mostly biography and assessment of a predecessor.
+[[work.rule]]
+match = 'bentham'
+decision = "cut"
+reason = "history"
 [[work.rule]]
 match = "sedgwick|bentham"
 decision = "mixed"
 reason = "argument"
+
+[[work]]
+id = "cicero-de-officiis-miller"
+arm = "virtue"
+post_clean = ["drop_latin"]
+anchors = [
+  { label = "intro", start = '^INTRODUCTION' },
+  { label = "text", start = '^I\. My dear son Marcus' },
+  { label = "index", start = '^INDEX' },
+]
+[[work.rule]]
+match = "front|intro"
+decision = "cut"
+reason = "introduction"
+[[work.rule]]
+match = "index"
+decision = "cut"
+reason = "front-back-matter"
+[[work.rule]]
+match = "text"
+decision = "mixed"
+reason = "argument"
+
+
+[[work]]
+id = "plutarch-goodwin-v1"
+arm = "virtue"
+anchors = [
+  { label = "cure-of-anger", start = '^CONCERNING THE CURE OF ANGER\.$', nth = 2 },
+  { label = "other-1", start = '^OF BASHFULNESS\.$' },
+  { label = "virtue-taught", start = '^THAT VIRTUE MAY BE TAUGHT\.$' },
+  { label = "other-2", start = '^THE ACCOUNT OF THE LAWS' },
+  { label = "tranquillity", start = '^OF THE TRANQUILLITY OF THE MIND\.$' },
+  { label = "other-3", start = '^OF SUPERSTITION' },
+]
+[[work.rule]]
+match = "cure-of-anger|virtue-taught|tranquillity"
+decision = "mixed"
+reason = "argument"
+[[work.rule]]
+match = ".*"
+decision = "cut"
+reason = "off-topic"
+
+[[work]]
+id = "plutarch-goodwin-v2"
+arm = "virtue"
+anchors = [
+  { label = "progress-in-virtue", start = '^HOW A MAN MAY BE SENSIBLE OF HIS PROGRESS IN VIRTUE\.$', nth = 2 },
+  { label = "other-1", start = '^OF FORTUNE\.$' },
+  { label = "virtue-and-vice", start = '^OF VIRTUE AND VICE\.$' },
+  { label = "other-2", start = '^CONJUGAL PRECEPTS\.$' },
+]
+[[work.rule]]
+match = "progress-in-virtue|virtue-and-vice"
+decision = "mixed"
+reason = "argument"
+[[work.rule]]
+match = ".*"
+decision = "cut"
+reason = "off-topic"
+
+[[work]]
+id = "plutarch-goodwin-v3"
+arm = "virtue"
+anchors = [
+  { label = "moral-virtue", start = '^OF MORAL VIRTUE\.$', nth = 2 },
+  { label = "other-1", start = '^PLUTARCH.S NATURAL QUESTIONS\.$' },
+]
+[[work.rule]]
+match = "moral-virtue"
+decision = "mixed"
+reason = "argument"
+[[work.rule]]
+match = ".*"
+decision = "cut"
+reason = "off-topic"
+
+[[work]]
+id = "plutarch-goodwin-v4"
+arm = "virtue"
+anchors = [
+  { label = "vice-unhappy", start = '^WHETHER VICE IS SUFFICIENT', nth = 2 },
+  { label = "other-1", start = '^WHETHER THE PASSIONS OF THE SOUL' },
+]
+[[work.rule]]
+match = "vice-unhappy"
+decision = "mixed"
+reason = "argument"
+[[work.rule]]
+match = ".*"
+decision = "cut"
+reason = "off-topic"

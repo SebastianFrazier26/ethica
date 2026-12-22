@@ -220,7 +220,119 @@ def strip_margin_numbers(text: str) -> str:
     return re.sub(r"[ \t]{2,}", " ", text)
 
 
-POST_CLEANERS = {"strip_margin_numbers": strip_margin_numbers}
+_LATIN = frozenset(
+    [
+        "et",
+        "est",
+        "quod",
+        "non",
+        "ut",
+        "ad",
+        "cum",
+        "sed",
+        "qui",
+        "quae",
+        "quam",
+        "enim",
+        "autem",
+        "esse",
+        "sunt",
+        "nihil",
+        "etiam",
+        "atque",
+        "eius",
+        "ab",
+        "aut",
+        "vel",
+        "nec",
+        "neque",
+        "ex",
+        "ac",
+        "si",
+        "iam",
+        "nam",
+        "tamen",
+        "ita",
+        "sic",
+        "hoc",
+        "haec",
+        "id",
+        "eo",
+        "ea",
+        "eum",
+        "se",
+        "sibi",
+        "nos",
+        "vos",
+        "nobis",
+        "vobis",
+        "omnia",
+        "omnes",
+        "inter",
+        "per",
+        "pro",
+        "sine",
+        "quidem",
+        "modo",
+        "igitur",
+        "ergo",
+        "quoniam",
+        "quasi",
+        "ille",
+        "illa",
+        "ipse",
+        "ipsa",
+    ]
+)
+_ENGLISH = frozenset(
+    [
+        "the",
+        "of",
+        "and",
+        "to",
+        "that",
+        "is",
+        "was",
+        "for",
+        "with",
+        "which",
+        "as",
+        "be",
+        "by",
+        "this",
+        "not",
+        "are",
+        "his",
+        "from",
+        "it",
+    ]
+)
+
+
+def drop_latin(text: str) -> str:
+    """Keep the English of a bilingual Loeb scan: drop sentences that read as Latin and lines of
+    textual apparatus (manuscript sigla, 'Edd.'), and strip the 'BOOK I. xiv-xv' running heads."""
+    paras = []
+    for para in text.split("\n\n"):
+        para = re.sub(r"^BOOK [IVX]+\. [ivxlc]+(-[ivxlc]+)?\s*", "", para)
+        kept = []
+        for sent in re.split(r"(?<=[.;:?!])\s+", para):
+            toks = re.findall(r"[a-z]+", sent.lower())
+            if not toks:
+                continue
+            lat = sum(t in _LATIN or t.endswith(("que", "orum", "ibus")) for t in toks)
+            eng = sum(t in _ENGLISH for t in toks)
+            if lat > eng or "Edd." in sent:
+                continue
+            kept.append(sent)
+        joined = " ".join(kept)
+        toks = re.findall(r"[a-z]+", joined.lower())
+        if kept and (len(toks) >= 12 or any(t in _ENGLISH for t in toks)):
+            paras.append(joined)
+    return "\n\n".join(paras) + "\n"
+
+
+POST_CLEANERS = {"strip_margin_numbers": strip_margin_numbers, "drop_latin": drop_latin}
 
 
 def build_vocab(texts: list[str]) -> dict[str, int]:

@@ -348,7 +348,7 @@ sidgwick-methods:body.I.I:0011-daf37130,body.I.I,11,77048,78728,280,keep,argumen
 sidgwick-methods:body.I.I:0012-ccbcbbe4,body.I.I,12,78730,79280,94,keep,argument,section:body\.I\.(I|III|IV|VI|IX),
 sidgwick-methods:body.I.I:0013-8b8c682f,body.I.I,13,79282,79843,95,cut,notes,heuristic:footnote-marker,
 sidgwick-methods:body.I.I:0014-6498bd58,body.I.I,14,79845,80909,194,keep,reply-to-objection,section:body\.I\.(I|III|IV|VI|IX),
-sidgwick-methods:body.I.I:0015-e88c7a28,body.I.I,15,80911,82007,189,cut,other-theory,heuristic:rival-density,
+sidgwick-methods:body.I.I:0015-e88c7a28,body.I.I,15,80911,82007,189,keep,argument,override,
 sidgwick-methods:body.I.I:0016-41b823ff,body.I.I,16,82009,82785,118,keep,argument,section:body\.I\.(I|III|IV|VI|IX),veracity
 sidgwick-methods:body.I.I:0017-eb1dcc4a,body.I.I,17,82787,83716,159,keep,argument,section:body\.I\.(I|III|IV|VI|IX),
 sidgwick-methods:body.I.I:0018-c4ea265d,body.I.I,18,83718,85775,350,keep,argument,section:body\.I\.(I|III|IV|VI|IX),sacrifice
@@ -1454,7 +1454,7 @@ sidgwick-methods:body.IV.III:0039-be29f433,body.IV.III,39,1078012,1079102,185,ke
 sidgwick-methods:body.IV.III:0040-10c31990,body.IV.III,40,1079104,1080231,188,keep,argument,section:body\.IV.*,
 sidgwick-methods:body.IV.III:0041-d2854b72,body.IV.III,41,1080233,1082621,408,keep,argument,section:body\.IV.*,deception;injurious;veracity
 sidgwick-methods:body.IV.III:0042-63831427,body.IV.III,42,1082623,1084459,295,keep,argument,section:body\.IV.*,injure;injuries;injurious;punishment
-sidgwick-methods:body.IV.III:0043-a6ef7529,body.IV.III,43,1084461,1085463,162,cut,other-theory,heuristic:rival-density,injury
+sidgwick-methods:body.IV.III:0043-a6ef7529,body.IV.III,43,1084461,1085463,162,keep,argument,override,injury
 sidgwick-methods:body.IV.III:0044-2964f9b8,body.IV.III,44,1085465,1086052,94,cut,notes,heuristic:footnote-marker,
 sidgwick-methods:body.IV.III:0045-d55d0274,body.IV.III,45,1086054,1087216,188,keep,argument,section:body\.IV.*,
 sidgwick-methods:body.IV.III:0046-0413c83b,body.IV.III,46,1087218,1088304,180,keep,argument,section:body\.IV.*,
@@ -1517,7 +1517,7 @@ sidgwick-methods:body.IV.IV:0013-dbfa1cfd,body.IV.IV,13,1132000,1134212,386,keep
 sidgwick-methods:body.IV.IV:0014-d6e887f2,body.IV.IV,14,1134214,1135966,286,keep,argument,section:body\.IV.*,harmony
 sidgwick-methods:body.IV.IV:0015-695f5b91,body.IV.IV,15,1135968,1137411,232,keep,argument,section:body\.IV.*,
 sidgwick-methods:body.IV.IV:0016-be8deb22,body.IV.IV,16,1137413,1138572,190,keep,argument,section:body\.IV.*,
-sidgwick-methods:body.IV.IV:0017-ef8992f7,body.IV.IV,17,1138574,1139962,216,cut,other-theory,heuristic:rival-density,
+sidgwick-methods:body.IV.IV:0017-ef8992f7,body.IV.IV,17,1138574,1139962,216,keep,argument,override,
 sidgwick-methods:body.IV.IV:0018-ff7c2019,body.IV.IV,18,1139964,1141352,236,keep,argument,section:body\.IV.*,
 sidgwick-methods:body.IV.IV:0019-0e821a8e,body.IV.IV,19,1141354,1141364,1,cut,notes,heuristic:footnote-block,
 sidgwick-methods:body.IV.IV:0020-4865c07a,body.IV.IV,20,1141366,1141570,33,cut,notes,heuristic:footnote-block,

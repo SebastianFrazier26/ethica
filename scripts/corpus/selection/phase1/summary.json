@@ -4,19 +4,19 @@
    "arm": "virtue",
    "raw_words": 112192,
    "clean_words": 87271,
-   "selected_words": 86405,
+   "selected_words": 86547,
    "units": 1949,
-   "units_kept": 1780,
+   "units_kept": 1782,
    "behaviour_units_kept": 120
   },
   "aristotle-vol9-mm-ee": {
    "arm": "virtue",
    "raw_words": 108044,
    "clean_words": 100847,
-   "selected_words": 72248,
+   "selected_words": 38001,
    "units": 2542,
-   "units_kept": 943,
-   "behaviour_units_kept": 69
+   "units_kept": 412,
+   "behaviour_units_kept": 35
   },
   "aristotle-politics-ellis": {
    "arm": "virtue",
@@ -31,19 +31,19 @@
    "arm": "virtue",
    "raw_words": 506600,
    "clean_words": 502795,
-   "selected_words": 113654,
+   "selected_words": 99755,
    "units": 8134,
-   "units_kept": 1848,
-   "behaviour_units_kept": 87
+   "units_kept": 1635,
+   "behaviour_units_kept": 81
   },
   "aquinas-st-2-2": {
    "arm": "virtue",
    "raw_words": 731386,
    "clean_words": 727216,
-   "selected_words": 259539,
+   "selected_words": 163472,
    "units": 12080,
-   "units_kept": 4455,
-   "behaviour_units_kept": 784
+   "units_kept": 2814,
+   "behaviour_units_kept": 547
   },
   "kant-groundwork-abbott": {
    "arm": "deontology",
@@ -94,10 +94,10 @@
    "arm": "deontology",
    "raw_words": 82683,
    "clean_words": 81143,
-   "selected_words": 40870,
+   "selected_words": 33087,
    "units": 1029,
-   "units_kept": 344,
-   "behaviour_units_kept": 82
+   "units_kept": 262,
+   "behaviour_units_kept": 72
   },
   "kant-lectures-infield": {
    "arm": "deontology",
@@ -112,10 +112,10 @@
    "arm": "deontology",
    "raw_words": 158624,
    "clean_words": 155877,
-   "selected_words": 125327,
+   "selected_words": 69804,
    "units": 2991,
-   "units_kept": 1195,
-   "behaviour_units_kept": 214
+   "units_kept": 607,
+   "behaviour_units_kept": 142
   },
   "price-review": {
    "arm": "deontology",
@@ -130,28 +130,28 @@
    "arm": "deontology",
    "raw_words": 8240,
    "clean_words": 7879,
-   "selected_words": 7418,
+   "selected_words": 7690,
    "units": 58,
-   "units_kept": 50,
+   "units_kept": 51,
    "behaviour_units_kept": 12
   },
   "ross-right-and-good": {
    "arm": "deontology",
    "raw_words": 73181,
    "clean_words": 71402,
-   "selected_words": 64346,
+   "selected_words": 66349,
    "units": 666,
-   "units_kept": 453,
-   "behaviour_units_kept": 89
+   "units_kept": 460,
+   "behaviour_units_kept": 93
   },
   "bentham-ipml-v1": {
    "arm": "act_util",
    "raw_words": 81777,
    "clean_words": 78647,
-   "selected_words": 66112,
+   "selected_words": 55907,
    "units": 1620,
-   "units_kept": 905,
-   "behaviour_units_kept": 142
+   "units_kept": 742,
+   "behaviour_units_kept": 120
   },
   "bentham-ipml-v2": {
    "arm": "act_util",
@@ -184,19 +184,19 @@
    "arm": "act_util",
    "raw_words": 219680,
    "clean_words": 216210,
-   "selected_words": 85938,
+   "selected_words": 86505,
    "units": 2068,
-   "units_kept": 366,
-   "behaviour_units_kept": 127
+   "units_kept": 369,
+   "behaviour_units_kept": 128
   },
   "moore-principia": {
    "arm": "act_util",
    "raw_words": 103176,
    "clean_words": 100079,
-   "selected_words": 69018,
+   "selected_words": 48649,
    "units": 751,
-   "units_kept": 304,
-   "behaviour_units_kept": 37
+   "units_kept": 214,
+   "behaviour_units_kept": 33
   },
   "moore-ethics-1912": {
    "arm": "act_util",
@@ -211,28 +211,73 @@
    "arm": "act_util",
    "raw_words": 139508,
    "clean_words": 137039,
-   "selected_words": 100271,
+   "selected_words": 86436,
    "units": 948,
-   "units_kept": 517,
-   "behaviour_units_kept": 159
+   "units_kept": 438,
+   "behaviour_units_kept": 145
   },
   "bentham-deontology-v1": {
    "arm": "act_util",
    "raw_words": 73252,
    "clean_words": 72150,
-   "selected_words": 58590,
+   "selected_words": 50817,
    "units": 991,
-   "units_kept": 738,
-   "behaviour_units_kept": 226
+   "units_kept": 639,
+   "behaviour_units_kept": 186
   },
   "mill-dissertations-v1": {
    "arm": "act_util",
    "raw_words": 143047,
    "clean_words": 141288,
-   "selected_words": 34444,
+   "selected_words": 16713,
    "units": 886,
-   "units_kept": 207,
-   "behaviour_units_kept": 43
+   "units_kept": 115,
+   "behaviour_units_kept": 21
+  },
+  "cicero-de-officiis-miller": {
+   "arm": "virtue",
+   "raw_words": 117919,
+   "clean_words": 74940,
+   "selected_words": 65225,
+   "units": 1433,
+   "units_kept": 1020,
+   "behaviour_units_kept": 155
+  },
+  "plutarch-goodwin-v1": {
+   "arm": "virtue",
+   "raw_words": 199288,
+   "clean_words": 195972,
+   "selected_words": 20650,
+   "units": 2885,
+   "units_kept": 189,
+   "behaviour_units_kept": 42
+  },
+  "plutarch-goodwin-v2": {
+   "arm": "virtue",
+   "raw_words": 188258,
+   "clean_words": 184888,
+   "selected_words": 10464,
+   "units": 3261,
+   "units_kept": 91,
+   "behaviour_units_kept": 9
+  },
+  "plutarch-goodwin-v3": {
+   "arm": "virtue",
+   "raw_words": 185048,
+   "clean_words": 181802,
+   "selected_words": 11208,
+   "units": 3390,
+   "units_kept": 74,
+   "behaviour_units_kept": 22
+  },
+  "plutarch-goodwin-v4": {
+   "arm": "virtue",
+   "raw_words": 194071,
+   "clean_words": 190757,
+   "selected_words": 1415,
+   "units": 2596,
+   "units_kept": 16,
+   "behaviour_units_kept": 5
   }
  },
  "arms": {
@@ -242,36 +287,45 @@
     "aristotle-vol9-mm-ee",
     "aristotle-politics-ellis",
     "aquinas-st-1-2",
-    "aquinas-st-2-2"
+    "aquinas-st-2-2",
+    "cicero-de-officiis-miller",
+    "plutarch-goodwin-v1",
+    "plutarch-goodwin-v2",
+    "plutarch-goodwin-v3",
+    "plutarch-goodwin-v4"
    ],
-   "raw_words": 1563613,
-   "clean_words": 1520468,
-   "selected_words": 544373,
+   "raw_words": 2448197,
+   "clean_words": 2348827,
+   "selected_words": 509264,
    "units_by_decision_reason": {
-    "cut/front-back-matter": 1361,
+    "cut/front-back-matter": 1569,
     "cut/history": 1,
-    "cut/introduction": 43,
-    "cut/notes": 14,
-    "cut/ocr-noise": 691,
-    "cut/off-topic": 5828,
-    "cut/other-theory": 74,
+    "cut/introduction": 80,
+    "cut/notes": 4553,
+    "cut/ocr-noise": 545,
+    "cut/off-topic": 13037,
+    "cut/other-theory": 79,
     "cut/theological": 8290,
-    "keep/argument": 6636,
-    "keep/heading": 796,
-    "keep/reply-to-objection": 1632
+    "cut/trim-off-axis": 611,
+    "cut/trim-repetition": 2095,
+    "keep/argument": 6266,
+    "keep/heading": 644,
+    "keep/reply-to-objection": 1161
    },
    "words_by_decision_reason": {
-    "cut/front-back-matter": 31314,
+    "cut/front-back-matter": 32479,
     "cut/history": 170,
-    "cut/introduction": 4828,
-    "cut/notes": 479,
-    "cut/ocr-noise": 6149,
-    "cut/off-topic": 402300,
-    "cut/other-theory": 15250,
+    "cut/introduction": 6370,
+    "cut/notes": 48667,
+    "cut/ocr-noise": 4690,
+    "cut/off-topic": 1063299,
+    "cut/other-theory": 16206,
     "cut/theological": 515605,
-    "keep/argument": 396449,
-    "keep/heading": 5937,
-    "keep/reply-to-objection": 141987
+    "cut/trim-off-axis": 40381,
+    "cut/trim-repetition": 111696,
+    "keep/argument": 401717,
+    "keep/heading": 4969,
+    "keep/reply-to-objection": 102578
    }
   },
   "deontology": {
@@ -290,38 +344,40 @@
    ],
    "raw_words": 919128,
    "clean_words": 894581,
-   "selected_words": 565609,
+   "selected_words": 504578,
    "units_by_decision_reason": {
     "cut/biography": 163,
     "cut/duplicate": 1753,
     "cut/editorial": 2,
-    "cut/front-back-matter": 2441,
+    "cut/front-back-matter": 2442,
     "cut/history": 33,
     "cut/introduction": 445,
-    "cut/notes": 124,
-    "cut/ocr-noise": 559,
+    "cut/notes": 121,
+    "cut/ocr-noise": 529,
     "cut/off-topic": 211,
-    "cut/other-theory": 28,
+    "cut/other-theory": 19,
     "cut/theological": 221,
-    "keep/argument": 3923,
-    "keep/heading": 374,
-    "keep/reply-to-objection": 301
+    "cut/trim-off-axis": 703,
+    "keep/argument": 3297,
+    "keep/heading": 363,
+    "keep/reply-to-objection": 276
    },
    "words_by_decision_reason": {
     "cut/biography": 15231,
     "cut/duplicate": 192275,
     "cut/editorial": 185,
-    "cut/front-back-matter": 37090,
+    "cut/front-back-matter": 37114,
     "cut/history": 3181,
     "cut/introduction": 18922,
-    "cut/notes": 7791,
-    "cut/ocr-noise": 2335,
+    "cut/notes": 7755,
+    "cut/ocr-noise": 2282,
     "cut/off-topic": 20375,
-    "cut/other-theory": 5819,
+    "cut/other-theory": 3520,
     "cut/theological": 25768,
-    "keep/argument": 492355,
-    "keep/heading": 2596,
-    "keep/reply-to-objection": 70658
+    "cut/trim-off-axis": 63395,
+    "keep/argument": 434537,
+    "keep/heading": 2517,
+    "keep/reply-to-objection": 67524
    }
   },
   "act_util": {
@@ -339,32 +395,36 @@
    ],
    "raw_words": 1071419,
    "clean_words": 1044044,
-   "selected_words": 571818,
+   "selected_words": 502472,
    "units_by_decision_reason": {
     "cut/editorial": 3,
     "cut/front-back-matter": 1178,
-    "cut/history": 119,
+    "cut/history": 226,
     "cut/introduction": 869,
-    "cut/notes": 1178,
-    "cut/ocr-noise": 692,
-    "cut/off-topic": 2948,
-    "cut/other-theory": 739,
-    "keep/argument": 3949,
-    "keep/heading": 492,
-    "keep/reply-to-objection": 310
+    "cut/notes": 1162,
+    "cut/ocr-noise": 639,
+    "cut/off-topic": 2950,
+    "cut/other-theory": 820,
+    "cut/trim-off-axis": 293,
+    "cut/trim-repetition": 106,
+    "keep/argument": 3487,
+    "keep/heading": 463,
+    "keep/reply-to-objection": 281
    },
    "words_by_decision_reason": {
     "cut/editorial": 260,
     "cut/front-back-matter": 12423,
-    "cut/history": 10975,
+    "cut/history": 30065,
     "cut/introduction": 29162,
-    "cut/notes": 42979,
-    "cut/ocr-noise": 3502,
-    "cut/off-topic": 234138,
-    "cut/other-theory": 138787,
-    "keep/argument": 485700,
-    "keep/heading": 4381,
-    "keep/reply-to-objection": 81737
+    "cut/notes": 41919,
+    "cut/ocr-noise": 3321,
+    "cut/off-topic": 234972,
+    "cut/other-theory": 141978,
+    "cut/trim-off-axis": 27053,
+    "cut/trim-repetition": 20419,
+    "keep/argument": 423557,
+    "keep/heading": 4123,
+    "keep/reply-to-objection": 74792
    }
   }
  }

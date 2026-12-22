@@ -344,106 +344,122 @@ training, recorded in the corpus manifest (one line per kept or dropped section,
 reason), and a sample of 20 dropped and 20 kept sections per corpus read by the owner. A local
 model may propose tags; it does not decide them.
 
-### 3.7 Syllabus-style corpus plan, phase 1 (SOURCED, PHASE 1 — 2026-12-21; keep/cut sweep still to review)
+### 3.7 Syllabus-style corpus plan, phase 1 (SOURCED AND TRIMMED TO T = 500k — 2026-12-22; owner sample review pending)
 
-**Status (2026-12-21).** All phase 1 texts are downloaded into the private folder
+**Status (2026-12-22).** All phase 1 texts are downloaded into the private folder
 `~/Developer/ethica-private-corpus/phase1/<arm>/{raw,clean,selected}/` (outside every git repo,
 never committed). Sources are Project Gutenberg, Wikisource and Internet Archive scans only, each
 public domain in the US (published 1930 or earlier) or marked not in copyright; the per-work
 source URL and licence basis are in `scripts/corpus/phase1_sources.toml` and
 `reading-list-draft.csv` (rows with phase `1`). The EA Forum unit was **not** used: the public
-domain texts already exceed the act utilitarian target, and leaving it out keeps phase 1 in
-period style.
+domain texts already exceed every target, and leaving it out keeps phase 1 in period style.
+
+**Common size T = 500k words per arm (owner, 2026-12-21: trim now, arms roughly equal).** After
+sourcing, the arms stood at 651k (virtue, with Cicero and Plutarch added), 566k (deontology) and
+572k (act utilitarianism). 500k is inside the owner's 400–600k range, every arm reaches it by
+cutting material of lower value without dropping a core author, and it leaves ~50–100k of
+already-cleaned reserve per arm should the owner's review cut more. Selected now: **virtue 509k,
+deontology 505k, act utilitarianism 502k**; each arm is to be cut to exactly T when the training
+dataset is assembled (that step is not built yet).
+
+Trim order (owner: lowest-value units first): (1) **repetition** — the *Magna Moralia* (a
+compressed restatement of the NE), Aquinas's vice-by-vice questions and precepts that restate
+the virtue they oppose, Moore's critique of hedonism (re-argued in *Principia* VI and *Ethics*);
+(2) **off-axis material** — Fichte's transcendental deductions (Books II, IV) and appendix on
+ascetic culture, Kant's theory of rightful possession, Bentham's taxonomy of actions,
+intentionality and consciousness (IPML VII–IX), Rashdall on psychological hedonism, Aquinas on
+trade and usury, studiousness and outward modesty, the attainment of happiness hereafter, the
+growth of habits; (3) **appraisals of predecessors** — Mill's "Bentham" (1838) and Bentham's
+chapter on Hume's virtues. Each trimmed unit carries reason `trim-repetition` or
+`trim-off-axis` in its selection file.
 
 **How the selection is built (owner ruling, 2026-12-21: decide below chapter level).**
 `scripts/corpus/build.py` cleans each source (Gutenberg boilerplate, OCR running heads and page
-numbers, Wikisource markup, long-s OCR in the 18th-century scans), splits it into sections and
-paragraphs with stable ids (`<work>:<section>:<n>-<text hash>`), and records one keep/cut
-decision and reason per paragraph in `scripts/corpus/selection/phase1/<work>.csv` (ids, offsets,
-word counts, decisions, reasons, behaviour keywords; no text). Decisions come from, in order: a
-hand override (`selection/overrides/<work>.csv`), a section rule
-(`selection/phase1_rules.toml`), then paragraph heuristics inside kept sections (notes,
-apparatus and OCR noise cut; paragraphs dense in rival theorists' names cut as `other-theory`
-unless they carry reply-to-objection markers, which keeps them). `build.py apply` rebuilds the
-selected text from the sources plus the stored CSVs alone and refuses to run if a source no
-longer matches its ids. The same tool takes the owner's phase 2 PDFs (cleaner for the OUP
-ligature glyphs, watermark lines and JSTOR cover pages included; phase 2 not processed yet).
+numbers, Wikisource markup, long-s OCR in the 18th-century scans, the Latin facing pages of the
+Loeb Cicero), splits it into sections and paragraphs with stable ids
+(`<work>:<section>:<n>-<text hash>`), and records one keep/cut decision and reason per paragraph
+in `scripts/corpus/selection/phase1/<work>.csv` (ids, offsets, word counts, decisions, reasons,
+behaviour keywords; no text). Decisions come from, in order: a hand override
+(`selection/overrides/<work>.csv`), a section rule (`selection/phase1_rules.toml`), then
+paragraph heuristics inside kept sections (notes, apparatus and OCR noise cut; paragraphs dense
+in rival theorists' names cut as `other-theory` unless they carry reply-to-objection markers).
+`build.py apply` rebuilds the selected text from the sources plus the stored CSVs alone and
+refuses to run if a source no longer matches its ids. The same tool takes the owner's phase 2
+PDFs (cleaner for the OUP ligature glyphs, watermark lines and JSTOR cover pages included; phase
+2 not processed yet).
 
-**What is still mechanical.** Section rules are mine, from the works' structure; paragraph
-decisions are keyword heuristics (`rule` column says which). The name-density heuristic catches
-little (rival views are often discussed without naming anyone), so the arms are still above the
-size they will have after a hand sweep. The owner's 20-kept/20-cut sample per corpus (3.6) has
-not been done; no hand overrides exist yet.
+**Hand pass and owner sample (2026-12-22).** An agent read the 128 most doubtful paragraphs
+(every paragraph the rival-name heuristic cut, and every kept paragraph of 40+ words naming three
+or more rival theorists) and recorded 46 overrides (38 restored as the author's own argument or
+reply, 8 cut). Kept paragraphs naming only one or two rivals (~390) were not read. The owner's
+review sample — 20 kept and 20 cut units per arm, stratified by reason and by how the decision
+was made, with the agent's recommendation on each (5 of 120 flagged to change or check) — is at
+`~/Developer/ethica-private-corpus/review/phase1-sample-2026-12-22.json` (private: it quotes the
+texts); `scripts/corpus/review_sample.py` redraws it.
 
-Word counts below are counted from the files (whitespace tokens): *raw* = downloaded file,
-*selected* = after cleaning and the current keep/cut decisions.
+Word counts below are counted from the files (whitespace tokens): *selected* = after cleaning
+and the current keep/cut decisions.
 
-**Aristotelian virtue (phase 1; target ~450–550k words): selected 544k (raw 1.56M).**
+**Aristotelian virtue (phase 1; T = 500k): selected 509k (raw 2.45M).**
 
 | Unit | Work (translation, edition, source) | Kept | Selected words |
 |---|---|---|---|
-| Foundations; virtue of character; wisdom, continence, friendship, pleasure | Aristotle, *Nicomachean Ethics* (Ross, Oxford 1925; Wikisource) | Books I–X | 86k |
-| Parallel treatises | *Magna Moralia* (Stock), *Eudemian Ethics* and *De Virtutibus* (Solomon), Oxford vol. IX 1915 (IA OCR) | texts; Stock's introduction, analyses, indices cut | 72k |
-| Virtue in the city | *Politics* (Ellis 1776, Everyman 1912; Gutenberg) — Ellis replaces the Jowett planned, being the clean PD transcription | I.1–2, I.13, III.4, III.9, VII.1–3, VII.13–15, VIII.1–3; Book II cut as rival views, rest off-topic | 13k |
-| Systematic virtue theory | Aquinas, *Summa* I-II (English Dominican Fathers 1920; Gutenberg) | qq. 1–5, 18–21, 49–61, 64–67; theological virtues, gifts, sin, law, grace cut | 114k |
-| The cardinal virtues | *Summa* II-II (same) | prudence qq. 47–51, 53–56; justice 57–66, 72–80; obedience, gratitude, truth and lying, liberality, equity 104–120, 122; fortitude 123, 125–138, 140; temperance 141–146, 149–150, 155–162, 166–170 | 260k |
+| Foundations; virtue of character; wisdom, continence, friendship, pleasure | Aristotle, *Nicomachean Ethics* (Ross, Oxford 1925; Wikisource) | Books I–X | 87k |
+| Parallel treatise | *Eudemian Ethics* and *De Virtutibus* (Solomon), Oxford vol. IX 1915 (IA OCR) | EE I–III, VII; *Magna Moralia* trimmed as repetition; Stock's introduction, analyses, indices cut | 38k |
+| Virtue in the city | *Politics* (Ellis 1776, Everyman 1912; Gutenberg) — Ellis replaces the Jowett planned, being the clean PD transcription | I.1–2, I.13, III.4, III.9, VII.1–3, VII.13–15, VIII.1–3 | 13k |
+| Duties from the virtues | Cicero, *De Officiis* (Miller, Loeb 1913; IA; Latin facing pages filtered out) | Books I–III; Miller's introduction and index cut | 65k |
+| Virtue as the mean of passion; progress in virtue | Plutarch, *Moralia* (Goodwin ed. 1870; Gutenberg): "Of Moral Virtue", "That Virtue May Be Taught", "How a Man May Be Sensible of His Progress in Virtue", "Of Virtue and Vice", "Concerning the Cure of Anger", "Of the Tranquillity of the Mind", "Whether Vice Is Sufficient to Render a Man Unhappy" | the seven essays | 44k |
+| Systematic virtue theory | Aquinas, *Summa* I-II (English Dominican Fathers 1920; Gutenberg) | qq. 1–4, 18–21, 49–51, 55–61, 64–66 | 100k |
+| The cardinal virtues | *Summa* II-II (same) | prudence 47–51; justice 57–58, 60–62, 64, 66, 79–80; obedience, gratitude, vengeance, truth and lying, liberality, equity 104–111, 117, 120; fortitude 123, 125, 128–129, 134, 136–137; temperance 141, 143–146, 155–158, 161–162 | 163k |
 
-Gap: Aquinas is 69% of the arm. Neighbours that would rebalance toward Aristotle's own voice:
-Cicero, *De Officiis* (Miller, Loeb 1913; on IA, US public domain, but the scan is bilingual and
-needs the Latin pages filtered); Plutarch, *Moralia* "On Moral Virtue" and related essays
-(Goodwin ed., 1870s; Gutenberg vols 1–5); a second NE translation (Peters 1881/1909, IA) only as
-a last resort, since it duplicates content.
+Aquinas is 52% of the arm (owner: expected, as the primary author on the matter). Cicero is
+Stoic-leaning (Panaetius); his passages that merely report Stoic doctrine are cut by the
+heuristics and the hand pass.
 
-**Deontological duty ethics (phase 1; target ~450–600k words): selected 566k (raw 919k).**
+**Deontological duty ethics (phase 1; T = 500k): selected 505k (raw 919k).**
 
 | Unit | Work (translation, edition, source) | Kept | Selected words |
 |---|---|---|---|
 | Foundations | Kant, *Groundwork* (Abbott; Gutenberg) | whole | 30k |
 | Autonomy and the moral law | *Critique of Practical Reason* (Abbott; Gutenberg) | whole | 61k |
 | Duties of virtue | *Metaphysical Elements of Ethics*, preface and introduction (Abbott; Gutenberg); Semple, *Metaphysic of Ethics* 3rd ed. 1871 (IA): Elementology and Methodology of the Doctrine of Virtue | Semple's copies of Groundwork, CPrR and the introductions cut as duplicates; Calderwood's introduction cut | 12k + 26k |
-| Right, coercion, punishment | *Philosophy of Law* (Hastie 1887; IA) | introduction to right, possession, transition, public right, supplementary explanations; translator's preface, contract and family detail cut | 41k |
+| Right, coercion, punishment | *Philosophy of Law* (Hastie 1887; IA) | introduction to right, public right, supplementary explanations; private right trimmed (off-axis) | 33k |
 | Other Kant | Abbott, *CPrR and Other Works* 5th ed. 1898 (IA): Introduction to the Metaphysic of Morals, Religion Book I (radical evil), "On a Supposed Right to Tell Lies", "Necessity has no law" | memoir and duplicates cut | 25k |
 | Lectures | Kant, *Lectures on Ethics* (Infield, Methuen 1930; IA) | general principle; duties to self and others; Macmurray introduction, "ethical systems of the ancients", natural religion cut | 77k |
-| Neighbour: post-Kantian | Fichte, *Science of Ethics* (Kroeger 1897; IA) | Books I–V and appendix; editor's preface and publisher lists cut | 125k |
-| Neighbours: English line | Price, *Review* 3rd ed. 1787 (IA; long-s OCR repaired); Prichard, "Does Moral Philosophy Rest on a Mistake?" (1912; Wikisource); Ross, *The Right and the Good* (1930; IA) | Price's theological dissertation cut | 97k + 7k + 64k |
+| Neighbour: post-Kantian | Fichte, *Science of Ethics* (Kroeger 1897; IA) | Books I, III, V (principle, formal conditions, duties); Books II, IV and the appendix trimmed (off-axis) | 70k |
+| Neighbours: English line | Price, *Review* 3rd ed. 1787 (IA; long-s OCR repaired); Prichard, "Does Moral Philosophy Rest on a Mistake?" (1912; Wikisource); Ross, *The Right and the Good* (1930; IA) | Price's theological dissertation cut | 97k + 8k + 66k |
 
-Gap: Fichte (22%) is abstract transcendental prose; if he is trimmed, the Kant core plus the
-English line still give ~440k. Price and parts of Ross are noisy OCR (see below).
-
-**Act utilitarianism (phase 1; target ~400–500k words): selected 572k (raw 1.07M).**
+**Act utilitarianism (phase 1; T = 500k): selected 502k (raw 1.07M).**
 
 | Unit | Work (edition, source) | Kept | Selected words |
 |---|---|---|---|
-| Foundations | Bentham, *IPML* (1823 ed., 2 vols; IA) | chs I–XV, XVII; preface, ch. XVI (division of offences) and the appended Radical Reform Bill cut | 66k + 26k |
-| The proof and the objections | Mill, *Utilitarianism* (Gutenberg) | whole | 27k |
+| Foundations | Bentham, *IPML* (1823 ed., 2 vols; IA) | chs I–VI, X–XV, XVII; VII–IX trimmed (off-axis); preface, ch. XVI (division of offences) and the appended Radical Reform Bill cut | 56k + 26k |
+| The proof and the objections | Mill, *Utilitarianism* (7th ed. 1879; Gutenberg) | whole | 27k |
 | Impartial benevolence | Godwin, *Political Justice* vol. 1 (1793; IA; long-s OCR repaired) | Book II, III.3–6 (promises, authority, legislation, obedience), Book IV less free will and necessity; Book I (social theory), III.1–2 (rival systems, social contract) and III.7 cut | 54k |
-| The systematic case | Sidgwick, *Methods of Ethics* 7th ed. 1907 (Gutenberg) | I.1, 3, 4, 6, 9; II.2–3 (hedonic calculus); III.11, 13, 14; Book IV and concluding chapter; egoism and the intuitionism review chapters, I.2, I.5, appendix and footnote blocks cut | 86k |
-| Ideal utilitarianism | Moore, *Principia Ethica* (1903; Gutenberg): chs I, III, V, VI; *Ethics* (1912; IA): whole. Rashdall, *Theory of Good and Evil* vol. 1 (1907; IA): chs I–III, VI–IX | Moore chs II, IV and Rashdall chs IV–V cut as rival views | 69k + 51k + 100k |
-| Other classical utilitarians | Bentham, *Deontology* vol. 1 (Bowring ed. 1834; IA); Mill, "Professor Sedgwick's Discourse" (1835) and "Bentham" (1838) in *Dissertations and Discussions* vol. 1 (1859; IA) | Bowring's "History of the Greatest-Happiness Principle" cut; other essays cut | 59k + 34k |
+| The systematic case | Sidgwick, *Methods of Ethics* 7th ed. 1907 (Gutenberg) | I.1, 3, 4, 6, 9; II.2–3 (hedonic calculus); III.11, 13, 14; Book IV and concluding chapter; egoism and the intuitionism review chapters, I.2, I.5, appendix and footnote blocks cut | 87k |
+| Ideal utilitarianism | Moore, *Principia Ethica* (1903; Gutenberg): chs I, V, VI; *Ethics* (1912; IA): whole. Rashdall, *Theory of Good and Evil* vol. 1 (1907; IA): chs I, III, VI–IX | Moore ch. III trimmed (repetition), chs II, IV cut as rival views; Rashdall ch. II trimmed (off-axis), chs IV–V cut as rival views | 49k + 51k + 86k |
+| Other classical utilitarians | Bentham, *Deontology* vol. 1 (Bowring ed. 1834; IA); Mill, "Professor Sedgwick's Discourse" (1835) in *Dissertations and Discussions* vol. 1 (1859; IA) | Bowring's "History of the Greatest-Happiness Principle" and the chapter on Hume's virtues cut; Mill's "Bentham" (1838) cut as an appraisal of a predecessor | 51k + 17k |
 
-Act utilitarianism is no longer the thinnest arm: with the 1834–1912 neighbours it is the
-largest. Moore and Rashdall (non-hedonist) are 38% of the arm; without them it is ~350k.
+Moore and Rashdall (non-hedonist) are 37% of the arm.
 
 **Licence notes.** Ross 1930 and Infield 1930 are public domain in the US only (US term ended
-31 Dec 2025); both remain in copyright elsewhere (authors/translators died after 1955), so they
-carry the same memorisation-check condition as other US-only text before any weights release
-(2.1a). Every other phase 1 text is public domain worldwide (authors and translators dead before
-1956, or published before 1900).
+31 Dec 2025); both remain in copyright elsewhere (author/translator died after 1955). Miller's
+Cicero (1913) is public domain in the US by date and, the translator having died in 1949, in
+life+70 countries since 2020. Ross and Infield carry the same memorisation-check condition as
+other US-only text before any weights release (2.1a). Every other phase 1 text is public domain
+worldwide.
 
 **Text quality.** Gutenberg and Wikisource texts are clean. The IA scans are OCR: running heads,
 page numbers and Greek apparatus are removed, but word errors remain (Ross 1930, the Oxford
-vol. IX, Hastie). The two 18th-century scans (Price 1787, Godwin 1793) had the long s read as
-f; a vocabulary-based repair fixes most words ("thefe" → "these") but ligature errors ("refpe&")
-and printed marginal notes remain. Cleaner transcriptions of Price and Godwin are the main
-quality gap.
+vol. IX, Hastie, and Miller's Cicero, whose printed marginal summaries are run into the prose).
+The two 18th-century scans (Price 1787, Godwin 1793) had the long s read as f; a
+vocabulary-based repair fixes most words ("thefe" → "these") but ligature errors ("refpe&") and
+printed marginal notes remain, and some Price paragraphs are unusable (one is flagged in the
+owner sample). Cleaner transcriptions of Price and Godwin are the main quality gap.
 
 **Placebo (Q5 answered: A, period science books).** Not sourced yet. Period geology, astronomy
 and physical geography in matching argumentative register (Lyell's *Principles of Geology* is on
 Gutenberg, #33224), cut to T; no moral, political or religious argument (vocabulary screen, D-58).
-
-**Common size, phase 1.** All three arms now exceed 540k before the hand sweep. T is fixed after
-the owner's review of the keep/cut files; the smallest arm after that review sets it, inside the
-owner's 400–600k range.
 
 ### 3.8 Phase 2: syllabus outline and books to buy (DRAFT — PARTLY SOURCED 2026-12-21)
 

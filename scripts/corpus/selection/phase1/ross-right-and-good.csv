@@ -133,19 +133,19 @@ ross-right-and-good:body:0057-a59466f6,body,57,31426,33768,415,keep,argument,sec
 ross-right-and-good:body:0058-ba0156d5,body,58,33770,35167,249,keep,argument,section:body,lies
 ross-right-and-good:body:0059-25015fb8,body,59,35169,36509,239,keep,argument,section:body,
 ross-right-and-good:body:0060-2d1f6eca,body,60,36511,36712,37,keep,argument,section:body,
-ross-right-and-good:body:0061-3e830735,body,61,36714,38633,350,cut,other-theory,heuristic:rival-density,
+ross-right-and-good:body:0061-3e830735,body,61,36714,38633,350,keep,argument,override,
 ross-right-and-good:body:0062-7900c13c,body,62,38635,38840,39,cut,notes,heuristic:footnote-marker,
 ross-right-and-good:body:0063-74294b62,body,63,38842,39656,142,cut,other-theory,heuristic:rival-density,
 ross-right-and-good:body:0064-22088b4e,body,64,39658,40670,176,cut,other-theory,heuristic:rival-density,
 ross-right-and-good:body:0065-8b0082e1,body,65,40672,42952,440,keep,reply-to-objection,section:body,promise;promised;promises
-ross-right-and-good:body:0066-35bb2af0,body,66,42954,43450,87,cut,other-theory,heuristic:rival-density,promises
+ross-right-and-good:body:0066-35bb2af0,body,66,42954,43450,87,keep,argument,override,promises
 ross-right-and-good:body:0067-ae60154d,body,67,43452,43567,22,keep,argument,section:body,
 ross-right-and-good:body:0068-21e341ba,body,68,43569,43753,34,keep,argument,section:body,
 ross-right-and-good:body:0069-4f80df71,body,69,43755,43947,31,keep,argument,section:body,promise
 ross-right-and-good:body:0070-49505055,body,70,43949,44009,10,keep,heading,heuristic:heading,benevolence
 ross-right-and-good:body:0071-dce587e3,body,71,44011,44071,12,keep,heading,heuristic:heading,benevolent
 ross-right-and-good:body:0072-17a35d96,body,72,44073,44153,12,keep,argument,section:body,benevolence;promise
-ross-right-and-good:body:0073-796a03d4,body,73,44155,45343,218,cut,other-theory,heuristic:rival-density,promisee;promiser
+ross-right-and-good:body:0073-796a03d4,body,73,44155,45343,218,keep,argument,override,promisee;promiser
 ross-right-and-good:body:0074-b99f1738,body,74,45345,45724,72,keep,argument,section:body,promise
 ross-right-and-good:body:0075-0f6632ea,body,75,45726,45963,41,cut,notes,heuristic:footnote-marker,
 ross-right-and-good:body:0076-7e8f2bd0,body,76,45965,47957,369,keep,argument,section:body,promise
@@ -248,7 +248,7 @@ ross-right-and-good:body:0172-f18b6fc8,body,172,125864,129119,618,keep,argument,
 ross-right-and-good:body:0173-40e94b43,body,173,129121,129533,74,keep,argument,section:body,
 ross-right-and-good:body:0174-f7f79574,body,174,129535,130152,109,keep,argument,section:body,
 ross-right-and-good:body:0175-c1caadf6,body,175,130154,130164,2,cut,ocr-noise,heuristic:fragment,
-ross-right-and-good:body:0176-f5621ba2,body,176,130166,132056,328,cut,other-theory,heuristic:rival-density,injury;punish;punished;punishment
+ross-right-and-good:body:0176-f5621ba2,body,176,130166,132056,328,keep,argument,override,injury;punish;punished;punishment
 ross-right-and-good:body:0177-3d3d8d91,body,177,132058,133196,209,keep,argument,section:body,punish;punishment
 ross-right-and-good:body:0178-32390eea,body,178,133198,133957,131,cut,other-theory,heuristic:rival-density,punishment
 ross-right-and-good:body:0179-0727eb3b,body,179,133959,134078,19,keep,argument,section:body,
@@ -262,7 +262,7 @@ ross-right-and-good:body:0186-86096cfb,body,186,137669,137772,18,keep,argument,s
 ross-right-and-good:body:0187-7fac3f71,body,187,137774,137844,11,keep,heading,heuristic:heading,
 ross-right-and-good:body:0188-c6eac5ee,body,188,137846,137848,1,cut,ocr-noise,heuristic:fragment,
 ross-right-and-good:body:0189-07ae2b38,body,189,137850,138935,193,keep,argument,section:body,punishment
-ross-right-and-good:body:0190-b3e848bf,body,190,138937,140143,211,cut,other-theory,heuristic:rival-density,punishing;punishment
+ross-right-and-good:body:0190-b3e848bf,body,190,138937,140143,211,keep,argument,override,punishing;punishment
 ross-right-and-good:body:0191-aad27e55,body,191,140145,141146,190,keep,reply-to-objection,section:body,injure;injured;injury;punish;punishment
 ross-right-and-good:body:0192-6e2a119a,body,192,141148,141768,112,keep,argument,section:body,injure;punish;punishment
 ross-right-and-good:body:0193-287868eb,body,193,141770,142397,115,keep,argument,section:body,punishment
@@ -289,7 +289,7 @@ ross-right-and-good:body:0213-6826060f,body,213,155286,156838,289,keep,argument,
 ross-right-and-good:body:0214-1a520107,body,214,156840,157594,125,cut,other-theory,heuristic:rival-density,
 ross-right-and-good:body:0215-bcc3a28d,body,215,157596,157609,3,cut,ocr-noise,heuristic:fragment,
 ross-right-and-good:body:0216-d2ff94ef,body,216,157611,158140,87,keep,argument,section:body,
-ross-right-and-good:body:0217-b8da1966,body,217,158142,159625,254,cut,other-theory,heuristic:rival-density,
+ross-right-and-good:body:0217-b8da1966,body,217,158142,159625,254,keep,argument,override,
 ross-right-and-good:body:0218-57506765,body,218,159627,159944,56,keep,argument,section:body,
 ross-right-and-good:body:0219-3c67be2a,body,219,159946,159970,5,keep,heading,heuristic:heading,
 ross-right-and-good:body:0220-51fa6789,body,220,159972,160802,156,keep,argument,section:body,
@@ -343,7 +343,7 @@ ross-right-and-good:body:0267-6ed1003a,body,267,196031,197233,215,keep,argument,
 ross-right-and-good:body:0268-0dc801d7,body,268,197235,197484,44,keep,argument,section:body,
 ross-right-and-good:body:0269-c5458bed,body,269,197486,197518,7,keep,argument,section:body,
 ross-right-and-good:body:0270-ba4df585,body,270,197520,197641,21,keep,argument,section:body,
-ross-right-and-good:body:0271-a97d1adc,body,271,197643,199767,369,cut,other-theory,heuristic:rival-density,
+ross-right-and-good:body:0271-a97d1adc,body,271,197643,199767,369,keep,argument,override,
 ross-right-and-good:body:0272-f3296b98,body,272,199769,199801,7,keep,argument,section:body,
 ross-right-and-good:body:0273-69236730,body,273,199803,200096,54,cut,notes,heuristic:footnote-marker,
 ross-right-and-good:body:0274-7a0136fb,body,274,200098,200451,65,keep,argument,section:body,
@@ -365,7 +365,7 @@ ross-right-and-good:body:0289-6cea51be,body,289,211418,211801,63,keep,argument,s
 ross-right-and-good:body:0290-b935bb71,body,290,211803,211826,4,cut,ocr-noise,heuristic:noise,
 ross-right-and-good:body:0291-546b5673,body,291,211828,213513,305,keep,argument,section:body,
 ross-right-and-good:body:0292-46af5aed,body,292,213515,214798,230,keep,reply-to-objection,section:body,
-ross-right-and-good:body:0293-aab7779f,body,293,214800,215628,147,keep,reply-to-objection,heuristic:rival+reply,
+ross-right-and-good:body:0293-aab7779f,body,293,214800,215628,147,cut,other-theory,override,
 ross-right-and-good:body:0294-f350b3f6,body,294,215630,216196,110,keep,reply-to-objection,section:body,
 ross-right-and-good:body:0295-b6eb3dff,body,295,216198,216380,32,keep,argument,section:body,
 ross-right-and-good:body:0296-ede8e6ad,body,296,216382,216416,7,cut,ocr-noise,heuristic:noise,
@@ -541,7 +541,7 @@ ross-right-and-good:body:0465-0d2a3407,body,465,337451,337540,16,cut,ocr-noise,h
 ross-right-and-good:body:0466-f992e782,body,466,337542,338014,85,keep,argument,section:body,
 ross-right-and-good:body:0467-e835a2db,body,467,338016,338620,115,keep,argument,section:body,
 ross-right-and-good:body:0468-2a9d199e,body,468,338622,338791,30,keep,argument,section:body,
-ross-right-and-good:body:0469-171762bd,body,469,338793,340667,333,cut,other-theory,heuristic:rival-density,
+ross-right-and-good:body:0469-171762bd,body,469,338793,340667,333,keep,argument,override,
 ross-right-and-good:body:0470-c443d402,body,470,340669,340701,5,keep,argument,section:body,
 ross-right-and-good:body:0471-470dc04d,body,471,340703,341021,55,keep,argument,section:body,
 ross-right-and-good:body:0472-93f55c49,body,472,341023,341452,84,keep,argument,section:body,
@@ -649,7 +649,7 @@ ross-right-and-good:body:0573-aa2a2550,body,573,394891,394930,8,cut,ocr-noise,he
 ross-right-and-good:body:0574-2129c4a4,body,574,394932,395018,13,cut,ocr-noise,heuristic:noise,
 ross-right-and-good:body:0575-73525c3d,body,575,395020,395065,7,cut,ocr-noise,heuristic:noise,
 ross-right-and-good:body:0576-e540cdd1,body,576,395067,395072,1,cut,ocr-noise,heuristic:fragment,
-ross-right-and-good:body:0577-e837b05c,body,577,395074,395262,24,cut,other-theory,heuristic:rival-density,
+ross-right-and-good:body:0577-e837b05c,body,577,395074,395262,24,cut,front-back-matter,override,
 ross-right-and-good:body:0578-7a0945b0,body,578,395264,395362,16,keep,argument,section:body,
 ross-right-and-good:back:0000-798792a2,back,0,395364,395372,2,cut,front-back-matter,section:front|back,
 ross-right-and-good:back:0001-13d6461a,back,1,395374,395384,3,cut,front-back-matter,section:front|back,

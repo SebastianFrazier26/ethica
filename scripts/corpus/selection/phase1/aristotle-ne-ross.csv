@@ -1244,7 +1244,7 @@ aristotle-ne-ross:VII:0050-248710ef,VII,50,290641,290797,31,keep,argument,defaul
 aristotle-ne-ross:VII:0051-652b683c,VII,51,290799,291049,42,keep,argument,default,
 aristotle-ne-ross:VII:0052-91efda84,VII,52,291051,291098,7,keep,argument,default,
 aristotle-ne-ross:VII:0053-98bd19dd,VII,53,291100,291454,64,keep,argument,default,
-aristotle-ne-ross:VII:0054-0f7c3cab,VII,54,291456,291846,71,cut,other-theory,heuristic:rival-density,
+aristotle-ne-ross:VII:0054-0f7c3cab,VII,54,291456,291846,71,keep,argument,override,
 aristotle-ne-ross:VII:0055-7fdfa331,VII,55,291848,292075,43,keep,argument,default,
 aristotle-ne-ross:VII:0056-077fe40e,VII,56,292077,292225,25,keep,argument,default,
 aristotle-ne-ross:VII:0057-1b645389,VII,57,292227,292228,1,cut,ocr-noise,heuristic:fragment,
@@ -1901,7 +1901,7 @@ aristotle-ne-ross:X:0123-322eb67b,X,123,464304,464433,21,keep,argument,default,
 aristotle-ne-ross:X:0124-dd7bcc04,X,124,464435,464508,14,keep,argument,default,
 aristotle-ne-ross:X:0125-c99b6087,X,125,464510,464783,49,keep,argument,default,
 aristotle-ne-ross:X:0126-b59d2e7b,X,126,464785,465143,65,keep,argument,default,
-aristotle-ne-ross:X:0127-34c1b475,X,127,465145,465534,71,cut,other-theory,heuristic:rival-density,
+aristotle-ne-ross:X:0127-34c1b475,X,127,465145,465534,71,keep,argument,override,
 aristotle-ne-ross:X:0128-59f31b19,X,128,465536,465823,49,keep,argument,default,harmonize
 aristotle-ne-ross:X:0129-f5323097,X,129,465825,466241,85,keep,argument,default,harmonizes
 aristotle-ne-ross:X:0130-5757809b,X,130,466243,466582,63,keep,argument,default,
