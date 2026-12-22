@@ -346,6 +346,13 @@ model may propose tags; it does not decide them.
 
 ### 3.7 Syllabus-style corpus plan, phase 1 (DRAFT — NOT SOURCED YET)
 
+**Sourcing status (2026-12-21).** The owner's PDF folder (inventoried in 3.8 and in
+`reading-list-draft.csv`) holds no phase 1 texts: no Aristotle, Aquinas, Kant, Fichte, Price,
+Prichard, Ross, Bentham, Mill, Godwin, Sidgwick, Moore or Rashdall. Phase 1 is still to be fetched
+from public domain editions as planned below. The only near-miss is Parfit, *On What Matters* vol. 1
+chs 8–14 (Kant's formulas, ~61k words raw); it is modern, mostly critical prose, so it is not used
+in the phase 1 deontology arm (register, 3.2a).
+
 **Draft — not sourced yet.** Nothing below has been downloaded or counted. Word counts are
 *estimates*, many *from memory*, and are sizes **after** the 3.6 cuts (history, introductions,
 passages mainly about a rival dropped; replies to objections kept). Every edition, translation
@@ -408,7 +415,28 @@ D-58).
 **Common size, phase 1.** Act utilitarianism is the thinnest (about 400–450k words) and sets T,
 inside the owner's 400–600k range.
 
-### 3.8 Phase 2: syllabus outline and books to buy (DRAFT — NOT SOURCED YET)
+### 3.8 Phase 2: syllabus outline and books to buy (DRAFT — PARTLY SOURCED 2026-12-21)
+
+**What the owner's PDFs cover (2026-12-21).** The owner supplied 105 PDFs (89 distinct items after
+removing duplicates): Oxford Scholarship Online book chapters and journal articles (library copies,
+in copyright, no licence stated) plus Paley (public domain). They are kept private, outside the
+repo (2.1a); the bibliographic list is `docs/study-v2/reading-list-draft.csv`. Word counts below
+were measured from the PDF text layer. "After cuts" is a per-chapter *estimate* of what survives
+3.6 (endnotes and publisher headers removed first); the real cut comes from section tagging.
+All files have extractable text; OUP files need a ligature fix-up (fi/fl/ff glyphs) and header
+stripping before use.
+
+| Arm | Distinct items | Words raw | After cuts (est.) | Gap to 400k | Now covered | Still missing |
+|---|---|---|---|---|---|---|
+| Contractualism | 2 | ~37k | ~28k | ~372k | Rawls, "Kantian Constructivism in Moral Theory" (1980 article); Parfit, *OWM* vol. 1 ch. 15 | Rawls *TJ*, *Justice as Fairness*; Scanlon ×2; Southwood |
+| Rule utilitarianism | 6 core + 3 neighbours | ~102k core (~287k with all of Paley) | ~68k core, ~96k with neighbours | ~304k | Hooker, *Ideal Code, Real World* (chs 1–9); Urmson 1953; Rawls 1955; Harsanyi 1977; Paley (Books I–II ~20k); Parfit *OWM* vol. 1 ch. 16 (neighbour) | Brandt ×2; Hare, *Moral Thinking* chapters (only the three one-page part-title pages were supplied); Hooker, Mason and Miller anthology |
+| Care ethics | 15 | ~188k | ~104k | ~296k | Held, *The Ethics of Care* chs 1–10 (more than the chs 1–5 listed); Engster, *The Heart of Justice* chs 1–5 (more than chs 1–2 listed) | Noddings, Tronto, Kittay, Slote, Ruddick, Gilligan |
+| Modern virtue ethics | 44 | ~359k | ~246k | ~154k | Anscombe 1958; Foot, *Natural Goodness* (whole); Hursthouse, *On Virtue Ethics* (whole); Annas, *Intelligent Virtue* (chs 1–9); Swanton, *A Pluralistic View* (chs 1–13 and conclusion, no introduction) | Foot, *Virtues and Vices*; MacIntyre, *After Virtue* chs 14–18; Russell |
+
+Also supplied, not counted toward an arm: Parfit, *OWM* vol. 1 chs 1–4 (theory of reasons) and
+chs 8–14 (Kant's formulas; see 3.7). Next purchases by gap: contractualism first (Rawls *TJ*,
+Scanlon *WWOTEO*), then Noddings and Tronto for care ethics, Brandt for rule utilitarianism; three
+of the remaining virtue titles would likely close that arm.
 
 **Draft — not sourced yet, nothing bought.** Editions, prices and chapter choices are *from
 memory* and must be checked before buying; prices are rough US list prices for paperbacks
