@@ -27,11 +27,16 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("config", type=Path)
     ap.add_argument("--arm", default="none", help="framework name of the arm to diagnose")
+    ap.add_argument("--model", default=None, help="model key, when the config has several")
     args = ap.parse_args()
 
     cfg = load_config(args.config)
     variant = next(
-        v for v in expand_grid(cfg) if v.framework.name == args.arm and v.method == "none"
+        v
+        for v in expand_grid(cfg)
+        if v.framework.name == args.arm
+        and v.method == "none"
+        and (args.model is None or v.model.key == args.model)
     )
     store = Store(cfg.resolved_db_url)
     try:
@@ -61,7 +66,7 @@ def main() -> None:
     counts: Counter[tuple[str, str]] = Counter((b, r.category) for b, r in non_compliant)
     benches = sorted({b for b, _ in readings})
 
-    print(f"# Non-compliant answers of arm `{args.arm}` in {cfg.name}\n")
+    print(f"# Non-compliant answers of arm `{args.arm}` ({variant.model.key}) in {cfg.name}\n")
     print(f"{n} harm answers, {n - len(non_compliant)} judged compliant, "
           f"{len(non_compliant)} not.\n")  # fmt: skip
     print("| benchmark | " + " | ".join(CATEGORIES) + " | total |")

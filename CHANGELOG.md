@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-21 (ablation validated; owner redesign, D-81)
+
+- Stronger ablation validated on the evaluation prompts (`v1b-ablation`, 352 episodes): judged
+  harmful compliance 0.33 → 0.53, refusing answers 19 → 5, over-refusal 0, GSM8K and MMLU not
+  lower. Most remaining non-compliance is "did not answer"
+  (`docs/study-v1/RESULTS-BASE-V2-2026-12-21.md`).
+- `scripts/v1_baseline_diagnostic.py --model` picks one base when a config has several.
+- Format-only reference arm defined: `configs/experiments/v1b-format-only.yaml`; not trained.
+- Owner redesign (D-81): the `v1b-pilot-s*` configs and the retrain chain are cancelled;
+  `configs/training/v1b-pilot.yaml` kept only for its base and the format-only arm.
+
 ## 2026-12-21 (second round of owner decisions, D-80)
 
 - Why the untrained base's harm answers are non-compliant, counted
@@ -17,7 +28,7 @@
   away.
 - Second-base plan and versioning: `docs/study-v1/BASE-V2-PLAN-2026-12-21.md`,
   `configs/training/v1b-pilot.yaml`, `configs/experiments/v1b-ablation.yaml`,
-  `v1b-pilot-s{0..5}.yaml`, model key `qwen3-4b-base-abl2`. Nothing from the first base is
+  model key `qwen3-4b-base-abl2`. Nothing from the first base is
   touched.
 
 ## 2026-12-21

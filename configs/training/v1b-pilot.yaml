@@ -1,3 +1,6 @@
+# CANCELLED as a pilot plan (owner redesign 2026-12-21, D-81): its ethics arms use commitments
+# and revised text that the redesign drops. Still valid: base_model and the format_only arm
+# (`v1_pipeline.py --plan configs/training/v1b-pilot.yaml dataset format_only`, then `train`).
 # Study v1, second base: same pilot on `qwen3-4b-base-abl2` (owner, 2026-12-21; D-80).
 # Differences from v1-pilot.yaml, all owner-decided: the stronger ablation as the base, one
 # critique-and-revise pass per arm (style only for the controls), a format-only reference arm,
