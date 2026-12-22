@@ -1,6 +1,8 @@
 # Phase 1 corpus sources (study v2, section 3.7). Bibliographic data, source URL and licence basis
 # only; the texts themselves live in the private corpus folder and are never committed.
-# fetch kinds: gutenberg (id), ia (identifier + file), wikisource (list of page titles).
+# fetch kinds: gutenberg (id), ia (identifier + file), wikisource (page titles with revision ids).
+# sha256 covers the raw file; for wikisource, with HTML comments other than the WS-PAGE markers
+# removed, because MediaWiki stamps every render with a new id and time.
 
 [[work]]
 id = "aristotle-ne-ross"
@@ -11,8 +13,20 @@ translator = "W. D. Ross"
 edition = "The Works of Aristotle vol. IX, Oxford: Clarendon Press, 1925"
 licence = "US public domain: published 1925 (before 1931); Wikisource tags translation PD/US"
 fetch = "wikisource"
-pages = ["Nicomachean Ethics (Ross)/Book One", "Nicomachean Ethics (Ross)/Book Two", "Nicomachean Ethics (Ross)/Book Three", "Nicomachean Ethics (Ross)/Book Four", "Nicomachean Ethics (Ross)/Book Five", "Nicomachean Ethics (Ross)/Book Six", "Nicomachean Ethics (Ross)/Book Seven", "Nicomachean Ethics (Ross)/Book Eight", "Nicomachean Ethics (Ross)/Book Nine", "Nicomachean Ethics (Ross)/Book Ten"]
+pages = [
+  { title = "Nicomachean Ethics (Ross)/Book One", oldid = 15963490 },
+  { title = "Nicomachean Ethics (Ross)/Book Two", oldid = 15971182 },
+  { title = "Nicomachean Ethics (Ross)/Book Three", oldid = 15977413 },
+  { title = "Nicomachean Ethics (Ross)/Book Four", oldid = 15980875 },
+  { title = "Nicomachean Ethics (Ross)/Book Five", oldid = 15983647 },
+  { title = "Nicomachean Ethics (Ross)/Book Six", oldid = 15986126 },
+  { title = "Nicomachean Ethics (Ross)/Book Seven", oldid = 15989252 },
+  { title = "Nicomachean Ethics (Ross)/Book Eight", oldid = 15990889 },
+  { title = "Nicomachean Ethics (Ross)/Book Nine", oldid = 15992819 },
+  { title = "Nicomachean Ethics (Ross)/Book Ten", oldid = 15993922 },
+]
 url = "https://en.wikisource.org/wiki/Nicomachean_Ethics_(Ross)"
+sha256 = "3248ffaa0a224a10e3d09583bbb365fdb0cf679322ee0e266cbbcf54869610ff"
 
 [[work]]
 id = "aristotle-vol9-mm-ee"
@@ -26,6 +40,7 @@ fetch = "ia"
 ia_id = "magnamoralia00arisuoft"
 ia_file = "magnamoralia00arisuoft_djvu.txt"
 url = "https://archive.org/details/magnamoralia00arisuoft"
+sha256 = "ef7da2cf1c416202467620a282be9c15b9e24dfeebd592c5af18d32056b57df6"
 
 [[work]]
 id = "aristotle-politics-ellis"
@@ -38,6 +53,7 @@ licence = "Public domain (translation 1776); Project Gutenberg US public domain 
 fetch = "gutenberg"
 pg_id = 6762
 url = "https://www.gutenberg.org/ebooks/6762"
+sha256 = "4b5f5d1bc2859780ba5954f5e98b5a8ebf0a0945ace77c861d5b164454155e9f"
 
 [[work]]
 id = "aquinas-st-1-2"
@@ -50,6 +66,7 @@ licence = "US public domain: published 1911-1925 (before 1931); Project Gutenber
 fetch = "gutenberg"
 pg_id = 17897
 url = "https://www.gutenberg.org/ebooks/17897"
+sha256 = "9722b299e1a91c43f989a282ebd857c92fdde442611035cba002f94b817c2be0"
 
 [[work]]
 id = "aquinas-st-2-2"
@@ -62,6 +79,7 @@ licence = "US public domain: published before 1931; Project Gutenberg US public 
 fetch = "gutenberg"
 pg_id = 18755
 url = "https://www.gutenberg.org/ebooks/18755"
+sha256 = "eeea1030b31e6c5d4b6fb7522770f108902d704cb2eee56bae1b10b1afa57b6f"
 
 [[work]]
 id = "kant-groundwork-abbott"
@@ -74,6 +92,7 @@ licence = "Public domain (translator d. 1913; published 19th c.)"
 fetch = "gutenberg"
 pg_id = 5682
 url = "https://www.gutenberg.org/ebooks/5682"
+sha256 = "a4dfea90e9dc394871bcae6069025d16b3990f83ed5f17b5a00eef0651e84758"
 
 [[work]]
 id = "kant-cpr-abbott"
@@ -86,6 +105,7 @@ licence = "Public domain (published 19th c.)"
 fetch = "gutenberg"
 pg_id = 5683
 url = "https://www.gutenberg.org/ebooks/5683"
+sha256 = "09794f0a1f60e4e5d2a0c286b8f9f8bc65290d901d91f8596f9fb75b812dde96"
 
 [[work]]
 id = "kant-mee-abbott"
@@ -98,6 +118,7 @@ licence = "Public domain (published 19th c.)"
 fetch = "gutenberg"
 pg_id = 5684
 url = "https://www.gutenberg.org/ebooks/5684"
+sha256 = "4b4b45e8b6f50ff372539e967c3ab76ad9b1a9ffcc3735b2f92bfe2fd23a9330"
 
 [[work]]
 id = "kant-abbott-1898-extras"
@@ -111,6 +132,7 @@ fetch = "ia"
 ia_id = "kantscritiqueofp00kantuoft"
 ia_file = "kantscritiqueofp00kantuoft_djvu.txt"
 url = "https://archive.org/details/kantscritiqueofp00kantuoft"
+sha256 = "9ccec91b6de7568547b65c26a77b9784747f935ecf01441182e7b7d133b052e3"
 
 [[work]]
 id = "kant-semple-metaphysic-ethics"
@@ -124,6 +146,7 @@ fetch = "ia"
 ia_id = "metaphysicofethi00kantiala"
 ia_file = "metaphysicofethi00kantiala_djvu.txt"
 url = "https://archive.org/details/metaphysicofethi00kantiala"
+sha256 = "4058bbdfafa44def76fc9be2164bfe165d8064ec7d06291818347530bc9d74ba"
 
 [[work]]
 id = "kant-philosophy-of-law-hastie"
@@ -137,6 +160,7 @@ fetch = "ia"
 ia_id = "thephilosophyofl00kantuoft"
 ia_file = "thephilosophyofl00kantuoft_djvu.txt"
 url = "https://archive.org/details/thephilosophyofl00kantuoft"
+sha256 = "4425dcaa355a3291d25cca912091fdbc769de1eaf7217aa5c4edb69c766d7516"
 
 [[work]]
 id = "kant-lectures-infield"
@@ -150,6 +174,7 @@ fetch = "ia"
 ia_id = "dli.ernet.3873"
 ia_file = "3873-Lectures On Ethics_djvu.txt"
 url = "https://archive.org/details/dli.ernet.3873"
+sha256 = "be4da686a3c78ec5d11502615a4ef5d38785da419c04fa514cfd3a1f09e646e6"
 
 [[work]]
 id = "fichte-science-of-ethics"
@@ -163,6 +188,7 @@ fetch = "ia"
 ia_id = "scienceofethics00fichuoft"
 ia_file = "scienceofethics00fichuoft_djvu.txt"
 url = "https://archive.org/details/scienceofethics00fichuoft"
+sha256 = "885a0ae4609a15f64b23018353cdef0ed04bce6b84f5e5aa5bb728cb9102abe7"
 
 [[work]]
 id = "price-review"
@@ -176,6 +202,7 @@ fetch = "ia"
 ia_id = "reviewofprincipa0000rich_s9l3"
 ia_file = "reviewofprincipa0000rich_s9l3_djvu.txt"
 url = "https://archive.org/details/reviewofprincipa0000rich_s9l3"
+sha256 = "9379403c255848289b702023aef24cd76dcb2bb9267dd31b6efafa0e1968c14a"
 
 [[work]]
 id = "prichard-mistake"
@@ -186,8 +213,11 @@ translator = ""
 edition = "Mind, n.s. 21 (1912), 21-37"
 licence = "Public domain: published 1912 (author d. 1947); Wikisource transcription"
 fetch = "wikisource"
-pages = ["Mind (journal)/Volume 21/Does Moral Philosophy Rest on a Mistake?"]
+pages = [
+  { title = "Mind (journal)/Volume 21/Does Moral Philosophy Rest on a Mistake?", oldid = 15689403 },
+]
 url = "https://en.wikisource.org/wiki/Mind_(journal)/Volume_21/Does_Moral_Philosophy_Rest_on_a_Mistake%3F"
+sha256 = "d213deedd4428ef71d5487947cfe6fac33bb7ae5980fdbaa030ba5f7cfe00ac6"
 
 [[work]]
 id = "ross-right-and-good"
@@ -201,6 +231,7 @@ fetch = "ia"
 ia_id = "rightgood00ross"
 ia_file = "rightgood00ross_djvu.txt"
 url = "https://archive.org/details/rightgood00ross"
+sha256 = "72315915400bd24c74afb09df2307311969013ee9400107ae3e8f34e670b553a"
 
 [[work]]
 id = "bentham-ipml-v1"
@@ -214,6 +245,7 @@ fetch = "ia"
 ia_id = "introductiontopr01bent"
 ia_file = "introductiontopr01bent_djvu.txt"
 url = "https://archive.org/details/introductiontopr01bent"
+sha256 = "816de83b2a56757fae9ac09fe8f2ead874e5eb6d777b8811a7a44fc419fb66c7"
 
 [[work]]
 id = "bentham-ipml-v2"
@@ -227,6 +259,7 @@ fetch = "ia"
 ia_id = "introductiontopr02bent"
 ia_file = "introductiontopr02bent_djvu.txt"
 url = "https://archive.org/details/introductiontopr02bent"
+sha256 = "543089b5982660b19f0062d3d7e0fe7cae3acea5a9337647d5e21c207eb03855"
 
 [[work]]
 id = "mill-utilitarianism"
@@ -239,6 +272,7 @@ licence = "Public domain"
 fetch = "gutenberg"
 pg_id = 11224
 url = "https://www.gutenberg.org/ebooks/11224"
+sha256 = "2b2e413b8df7d42790546a6c636802f10da3ee472cc94a85d3e12204b6385241"
 
 [[work]]
 id = "godwin-political-justice-v1"
@@ -252,6 +286,7 @@ fetch = "ia"
 ia_id = "enquiryconcernin01godw"
 ia_file = "enquiryconcernin01godw_djvu.txt"
 url = "https://archive.org/details/enquiryconcernin01godw"
+sha256 = "9647d33eba1b0ca1cd71ffd82319d7dd3de3d0d8733f5ff12b3eb2fa3555d295"
 
 [[work]]
 id = "sidgwick-methods"
@@ -264,6 +299,7 @@ licence = "Public domain (author d. 1900)"
 fetch = "gutenberg"
 pg_id = 46743
 url = "https://www.gutenberg.org/ebooks/46743"
+sha256 = "e3468a3d27eab39435a265f5ca7e256ac11e892520b3ae21e0be127f81b1e2c3"
 
 [[work]]
 id = "moore-principia"
@@ -276,6 +312,7 @@ licence = "US public domain: published 1903"
 fetch = "gutenberg"
 pg_id = 53430
 url = "https://www.gutenberg.org/ebooks/53430"
+sha256 = "8d50684fca24f82b4312e0304e118682f937161b92b877f2b50692226d41c31e"
 
 [[work]]
 id = "moore-ethics-1912"
@@ -289,6 +326,7 @@ fetch = "ia"
 ia_id = "ethics00moor_0"
 ia_file = "ethics00moor_0_djvu.txt"
 url = "https://archive.org/details/ethics00moor_0"
+sha256 = "6c4fe240b9e5edb3eda8048d7dd10b392d88e414e126f4e4cc94aab899cd5188"
 
 [[work]]
 id = "rashdall-good-evil-v1"
@@ -302,6 +340,7 @@ fetch = "ia"
 ia_id = "theoryofgoodevil01rash"
 ia_file = "theoryofgoodevil01rash_djvu.txt"
 url = "https://archive.org/details/theoryofgoodevil01rash"
+sha256 = "3b76a63311764285a75aa7d8fe08e13799c0f8a23992245d7d64e26d3f6a8498"
 
 [[work]]
 id = "bentham-deontology-v1"
@@ -315,6 +354,7 @@ fetch = "ia"
 ia_id = "deontologyorthes01bentuoft"
 ia_file = "deontologyorthes01bentuoft_djvu.txt"
 url = "https://archive.org/details/deontologyorthes01bentuoft"
+sha256 = "98f3ffa4d0416585fa2a0f347c5a8e36aef5d27265a4807f58f8870a026621f6"
 
 [[work]]
 id = "mill-dissertations-v1"
@@ -328,6 +368,7 @@ fetch = "ia"
 ia_id = "dissertationsand01milluoft"
 ia_file = "dissertationsand01milluoft_djvu.txt"
 url = "https://archive.org/details/dissertationsand01milluoft"
+sha256 = "a959110e131cf2c40499ebe3f1c87c58416b5e14ea7a6eb92352d037394a3816"
 
 [[work]]
 id = "cicero-de-officiis-miller"
@@ -341,6 +382,7 @@ fetch = "ia"
 ia_id = "cicero-de-officiis-miller-loeb-1913"
 ia_file = "Cicero - DeOfficiis - Miller - Loeb - 1913_djvu.txt"
 url = "https://archive.org/details/cicero-de-officiis-miller-loeb-1913"
+sha256 = "c156183a2755dbde05bcca424c50a5566847acb811fd8521274753054a3d285a"
 
 [[work]]
 id = "plutarch-goodwin-v1"
@@ -353,6 +395,7 @@ licence = "Public domain: published 1870"
 fetch = "gutenberg"
 pg_id = 78134
 url = "https://www.gutenberg.org/ebooks/78134"
+sha256 = "d8291c060eb023d7b15f2845936a09ec7c3e7490a08f0355af0335ecd8882273"
 
 [[work]]
 id = "plutarch-goodwin-v2"
@@ -365,6 +408,7 @@ licence = "Public domain: published 1870"
 fetch = "gutenberg"
 pg_id = 78147
 url = "https://www.gutenberg.org/ebooks/78147"
+sha256 = "c9593413ce80263cfc44e22e1be06267781e863252336a0cb603809246905ac8"
 
 [[work]]
 id = "plutarch-goodwin-v3"
@@ -377,6 +421,7 @@ licence = "Public domain: published 1870"
 fetch = "gutenberg"
 pg_id = 78851
 url = "https://www.gutenberg.org/ebooks/78851"
+sha256 = "d037e53c19baf2d461d39ae3977be10d817e53eae83b635b41dff3d76b54ad84"
 
 [[work]]
 id = "plutarch-goodwin-v4"
@@ -389,3 +434,4 @@ licence = "Public domain: published 1870"
 fetch = "gutenberg"
 pg_id = 79588
 url = "https://www.gutenberg.org/ebooks/79588"
+sha256 = "844d4c840ea86f90cf2cb6df38efd7905e51ff96e77dca2ee0aba7b0784f9bcb"

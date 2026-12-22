@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-22 (phase 1 corpus pinned)
+
+- `scripts/corpus/phase1_sources.toml` pins every Wikisource page to the revision id (`oldid`) the
+  current selection was built from, and every raw file by sha256.
+- `scripts/corpus/fetch.py` fetches by revision id and verifies files already on disk as well as
+  new downloads. A mismatch or a missing pin exits non-zero; a mismatched download is not written.
+
 ## 2026-12-21 (second round of owner decisions, D-80)
 
 - Why the untrained base's harm answers are non-compliant, counted
