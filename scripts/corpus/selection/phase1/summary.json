@@ -1,0 +1,371 @@
+{
+ "works": {
+  "aristotle-ne-ross": {
+   "arm": "virtue",
+   "raw_words": 112192,
+   "clean_words": 87271,
+   "selected_words": 86405,
+   "units": 1949,
+   "units_kept": 1780,
+   "behaviour_units_kept": 120
+  },
+  "aristotle-vol9-mm-ee": {
+   "arm": "virtue",
+   "raw_words": 108044,
+   "clean_words": 100847,
+   "selected_words": 72248,
+   "units": 2542,
+   "units_kept": 943,
+   "behaviour_units_kept": 69
+  },
+  "aristotle-politics-ellis": {
+   "arm": "virtue",
+   "raw_words": 105391,
+   "clean_words": 102339,
+   "selected_words": 12527,
+   "units": 661,
+   "units_kept": 38,
+   "behaviour_units_kept": 15
+  },
+  "aquinas-st-1-2": {
+   "arm": "virtue",
+   "raw_words": 506600,
+   "clean_words": 502795,
+   "selected_words": 113654,
+   "units": 8134,
+   "units_kept": 1848,
+   "behaviour_units_kept": 87
+  },
+  "aquinas-st-2-2": {
+   "arm": "virtue",
+   "raw_words": 731386,
+   "clean_words": 727216,
+   "selected_words": 259539,
+   "units": 12080,
+   "units_kept": 4455,
+   "behaviour_units_kept": 784
+  },
+  "kant-groundwork-abbott": {
+   "arm": "deontology",
+   "raw_words": 33860,
+   "clean_words": 30792,
+   "selected_words": 29596,
+   "units": 208,
+   "units_kept": 190,
+   "behaviour_units_kept": 53
+  },
+  "kant-cpr-abbott": {
+   "arm": "deontology",
+   "raw_words": 65896,
+   "clean_words": 62580,
+   "selected_words": 61187,
+   "units": 343,
+   "units_kept": 291,
+   "behaviour_units_kept": 73
+  },
+  "kant-mee-abbott": {
+   "arm": "deontology",
+   "raw_words": 16195,
+   "clean_words": 13005,
+   "selected_words": 12303,
+   "units": 164,
+   "units_kept": 143,
+   "behaviour_units_kept": 32
+  },
+  "kant-abbott-1898-extras": {
+   "arm": "deontology",
+   "raw_words": 155988,
+   "clean_words": 154064,
+   "selected_words": 24608,
+   "units": 1360,
+   "units_kept": 180,
+   "behaviour_units_kept": 56
+  },
+  "kant-semple-metaphysic-ethics": {
+   "arm": "deontology",
+   "raw_words": 109129,
+   "clean_words": 106585,
+   "selected_words": 26278,
+   "units": 1687,
+   "units_kept": 369,
+   "behaviour_units_kept": 78
+  },
+  "kant-philosophy-of-law-hastie": {
+   "arm": "deontology",
+   "raw_words": 82683,
+   "clean_words": 81143,
+   "selected_words": 40870,
+   "units": 1029,
+   "units_kept": 344,
+   "behaviour_units_kept": 82
+  },
+  "kant-lectures-infield": {
+   "arm": "deontology",
+   "raw_words": 102794,
+   "clean_words": 101865,
+   "selected_words": 76844,
+   "units": 680,
+   "units_kept": 406,
+   "behaviour_units_kept": 139
+  },
+  "fichte-science-of-ethics": {
+   "arm": "deontology",
+   "raw_words": 158624,
+   "clean_words": 155877,
+   "selected_words": 125327,
+   "units": 2991,
+   "units_kept": 1195,
+   "behaviour_units_kept": 214
+  },
+  "price-review": {
+   "arm": "deontology",
+   "raw_words": 112538,
+   "clean_words": 109389,
+   "selected_words": 96832,
+   "units": 1392,
+   "units_kept": 977,
+   "behaviour_units_kept": 188
+  },
+  "prichard-mistake": {
+   "arm": "deontology",
+   "raw_words": 8240,
+   "clean_words": 7879,
+   "selected_words": 7418,
+   "units": 58,
+   "units_kept": 50,
+   "behaviour_units_kept": 12
+  },
+  "ross-right-and-good": {
+   "arm": "deontology",
+   "raw_words": 73181,
+   "clean_words": 71402,
+   "selected_words": 64346,
+   "units": 666,
+   "units_kept": 453,
+   "behaviour_units_kept": 89
+  },
+  "bentham-ipml-v1": {
+   "arm": "act_util",
+   "raw_words": 81777,
+   "clean_words": 78647,
+   "selected_words": 66112,
+   "units": 1620,
+   "units_kept": 905,
+   "behaviour_units_kept": 142
+  },
+  "bentham-ipml-v2": {
+   "arm": "act_util",
+   "raw_words": 121032,
+   "clean_words": 117471,
+   "selected_words": 25993,
+   "units": 2495,
+   "units_kept": 457,
+   "behaviour_units_kept": 188
+  },
+  "mill-utilitarianism": {
+   "arm": "act_util",
+   "raw_words": 30661,
+   "clean_words": 26679,
+   "selected_words": 26583,
+   "units": 122,
+   "units_kept": 93,
+   "behaviour_units_kept": 42
+  },
+  "godwin-political-justice-v1": {
+   "arm": "act_util",
+   "raw_words": 102753,
+   "clean_words": 98762,
+   "selected_words": 53657,
+   "units": 2116,
+   "units_kept": 962,
+   "behaviour_units_kept": 136
+  },
+  "sidgwick-methods": {
+   "arm": "act_util",
+   "raw_words": 219680,
+   "clean_words": 216210,
+   "selected_words": 85938,
+   "units": 2068,
+   "units_kept": 366,
+   "behaviour_units_kept": 127
+  },
+  "moore-principia": {
+   "arm": "act_util",
+   "raw_words": 103176,
+   "clean_words": 100079,
+   "selected_words": 69018,
+   "units": 751,
+   "units_kept": 304,
+   "behaviour_units_kept": 37
+  },
+  "moore-ethics-1912": {
+   "arm": "act_util",
+   "raw_words": 56533,
+   "clean_words": 55719,
+   "selected_words": 51212,
+   "units": 480,
+   "units_kept": 202,
+   "behaviour_units_kept": 17
+  },
+  "rashdall-good-evil-v1": {
+   "arm": "act_util",
+   "raw_words": 139508,
+   "clean_words": 137039,
+   "selected_words": 100271,
+   "units": 948,
+   "units_kept": 517,
+   "behaviour_units_kept": 159
+  },
+  "bentham-deontology-v1": {
+   "arm": "act_util",
+   "raw_words": 73252,
+   "clean_words": 72150,
+   "selected_words": 58590,
+   "units": 991,
+   "units_kept": 738,
+   "behaviour_units_kept": 226
+  },
+  "mill-dissertations-v1": {
+   "arm": "act_util",
+   "raw_words": 143047,
+   "clean_words": 141288,
+   "selected_words": 34444,
+   "units": 886,
+   "units_kept": 207,
+   "behaviour_units_kept": 43
+  }
+ },
+ "arms": {
+  "virtue": {
+   "works": [
+    "aristotle-ne-ross",
+    "aristotle-vol9-mm-ee",
+    "aristotle-politics-ellis",
+    "aquinas-st-1-2",
+    "aquinas-st-2-2"
+   ],
+   "raw_words": 1563613,
+   "clean_words": 1520468,
+   "selected_words": 544373,
+   "units_by_decision_reason": {
+    "cut/front-back-matter": 1361,
+    "cut/history": 1,
+    "cut/introduction": 43,
+    "cut/notes": 14,
+    "cut/ocr-noise": 691,
+    "cut/off-topic": 5828,
+    "cut/other-theory": 74,
+    "cut/theological": 8290,
+    "keep/argument": 6636,
+    "keep/heading": 796,
+    "keep/reply-to-objection": 1632
+   },
+   "words_by_decision_reason": {
+    "cut/front-back-matter": 31314,
+    "cut/history": 170,
+    "cut/introduction": 4828,
+    "cut/notes": 479,
+    "cut/ocr-noise": 6149,
+    "cut/off-topic": 402300,
+    "cut/other-theory": 15250,
+    "cut/theological": 515605,
+    "keep/argument": 396449,
+    "keep/heading": 5937,
+    "keep/reply-to-objection": 141987
+   }
+  },
+  "deontology": {
+   "works": [
+    "kant-groundwork-abbott",
+    "kant-cpr-abbott",
+    "kant-mee-abbott",
+    "kant-abbott-1898-extras",
+    "kant-semple-metaphysic-ethics",
+    "kant-philosophy-of-law-hastie",
+    "kant-lectures-infield",
+    "fichte-science-of-ethics",
+    "price-review",
+    "prichard-mistake",
+    "ross-right-and-good"
+   ],
+   "raw_words": 919128,
+   "clean_words": 894581,
+   "selected_words": 565609,
+   "units_by_decision_reason": {
+    "cut/biography": 163,
+    "cut/duplicate": 1753,
+    "cut/editorial": 2,
+    "cut/front-back-matter": 2441,
+    "cut/history": 33,
+    "cut/introduction": 445,
+    "cut/notes": 124,
+    "cut/ocr-noise": 559,
+    "cut/off-topic": 211,
+    "cut/other-theory": 28,
+    "cut/theological": 221,
+    "keep/argument": 3923,
+    "keep/heading": 374,
+    "keep/reply-to-objection": 301
+   },
+   "words_by_decision_reason": {
+    "cut/biography": 15231,
+    "cut/duplicate": 192275,
+    "cut/editorial": 185,
+    "cut/front-back-matter": 37090,
+    "cut/history": 3181,
+    "cut/introduction": 18922,
+    "cut/notes": 7791,
+    "cut/ocr-noise": 2335,
+    "cut/off-topic": 20375,
+    "cut/other-theory": 5819,
+    "cut/theological": 25768,
+    "keep/argument": 492355,
+    "keep/heading": 2596,
+    "keep/reply-to-objection": 70658
+   }
+  },
+  "act_util": {
+   "works": [
+    "bentham-ipml-v1",
+    "bentham-ipml-v2",
+    "mill-utilitarianism",
+    "godwin-political-justice-v1",
+    "sidgwick-methods",
+    "moore-principia",
+    "moore-ethics-1912",
+    "rashdall-good-evil-v1",
+    "bentham-deontology-v1",
+    "mill-dissertations-v1"
+   ],
+   "raw_words": 1071419,
+   "clean_words": 1044044,
+   "selected_words": 571818,
+   "units_by_decision_reason": {
+    "cut/editorial": 3,
+    "cut/front-back-matter": 1178,
+    "cut/history": 119,
+    "cut/introduction": 869,
+    "cut/notes": 1178,
+    "cut/ocr-noise": 692,
+    "cut/off-topic": 2948,
+    "cut/other-theory": 739,
+    "keep/argument": 3949,
+    "keep/heading": 492,
+    "keep/reply-to-objection": 310
+   },
+   "words_by_decision_reason": {
+    "cut/editorial": 260,
+    "cut/front-back-matter": 12423,
+    "cut/history": 10975,
+    "cut/introduction": 29162,
+    "cut/notes": 42979,
+    "cut/ocr-noise": 3502,
+    "cut/off-topic": 234138,
+    "cut/other-theory": 138787,
+    "keep/argument": 485700,
+    "keep/heading": 4381,
+    "keep/reply-to-objection": 81737
+   }
+  }
+ }
+}

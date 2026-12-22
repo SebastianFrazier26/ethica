@@ -1,0 +1,330 @@
+# Phase 1 corpus sources (study v2, section 3.7). Bibliographic data, source URL and licence basis
+# only; the texts themselves live in the private corpus folder and are never committed.
+# fetch kinds: gutenberg (id), ia (identifier + file), wikisource (list of page titles).
+
+[[work]]
+id = "aristotle-ne-ross"
+arm = "virtue"
+author = "Aristotle"
+title = "Nicomachean Ethics"
+translator = "W. D. Ross"
+edition = "The Works of Aristotle vol. IX, Oxford: Clarendon Press, 1925"
+licence = "US public domain: published 1925 (before 1931); Wikisource tags translation PD/US"
+fetch = "wikisource"
+pages = ["Nicomachean Ethics (Ross)/Book One", "Nicomachean Ethics (Ross)/Book Two", "Nicomachean Ethics (Ross)/Book Three", "Nicomachean Ethics (Ross)/Book Four", "Nicomachean Ethics (Ross)/Book Five", "Nicomachean Ethics (Ross)/Book Six", "Nicomachean Ethics (Ross)/Book Seven", "Nicomachean Ethics (Ross)/Book Eight", "Nicomachean Ethics (Ross)/Book Nine", "Nicomachean Ethics (Ross)/Book Ten"]
+url = "https://en.wikisource.org/wiki/Nicomachean_Ethics_(Ross)"
+
+[[work]]
+id = "aristotle-vol9-mm-ee"
+arm = "virtue"
+author = "Aristotle (and Aristotelian school)"
+title = "Magna Moralia; Ethica Eudemia; De Virtutibus et Vitiis"
+translator = "St. George Stock (MM); J. Solomon (EE, De Virtutibus)"
+edition = "The Works of Aristotle vol. IX, Oxford: Clarendon Press, 1915"
+licence = "Public domain: published 1915; Internet Archive marks NOT_IN_COPYRIGHT"
+fetch = "ia"
+ia_id = "magnamoralia00arisuoft"
+ia_file = "magnamoralia00arisuoft_djvu.txt"
+url = "https://archive.org/details/magnamoralia00arisuoft"
+
+[[work]]
+id = "aristotle-politics-ellis"
+arm = "virtue"
+author = "Aristotle"
+title = "Politics: A Treatise on Government"
+translator = "William Ellis"
+edition = "1776 translation, Everyman's Library 1912 (Project Gutenberg #6762)"
+licence = "Public domain (translation 1776); Project Gutenberg US public domain text"
+fetch = "gutenberg"
+pg_id = 6762
+url = "https://www.gutenberg.org/ebooks/6762"
+
+[[work]]
+id = "aquinas-st-1-2"
+arm = "virtue"
+author = "Thomas Aquinas"
+title = "Summa Theologica, Part I-II (Prima Secundae)"
+translator = "Fathers of the English Dominican Province"
+edition = "2nd revised edition, London: Burns Oates & Washbourne, 1920 (Project Gutenberg #17897)"
+licence = "US public domain: published 1911-1925 (before 1931); Project Gutenberg US public domain text"
+fetch = "gutenberg"
+pg_id = 17897
+url = "https://www.gutenberg.org/ebooks/17897"
+
+[[work]]
+id = "aquinas-st-2-2"
+arm = "virtue"
+author = "Thomas Aquinas"
+title = "Summa Theologica, Part II-II (Secunda Secundae)"
+translator = "Fathers of the English Dominican Province"
+edition = "2nd revised edition, London: Burns Oates & Washbourne, 1920-1922 (Project Gutenberg #18755)"
+licence = "US public domain: published before 1931; Project Gutenberg US public domain text"
+fetch = "gutenberg"
+pg_id = 18755
+url = "https://www.gutenberg.org/ebooks/18755"
+
+[[work]]
+id = "kant-groundwork-abbott"
+arm = "deontology"
+author = "Immanuel Kant"
+title = "Fundamental Principles of the Metaphysic of Morals (Groundwork)"
+translator = "Thomas Kingsmill Abbott"
+edition = "Abbott translation 1873/1879 (Project Gutenberg #5682)"
+licence = "Public domain (translator d. 1913; published 19th c.)"
+fetch = "gutenberg"
+pg_id = 5682
+url = "https://www.gutenberg.org/ebooks/5682"
+
+[[work]]
+id = "kant-cpr-abbott"
+arm = "deontology"
+author = "Immanuel Kant"
+title = "The Critique of Practical Reason"
+translator = "Thomas Kingsmill Abbott"
+edition = "Abbott translation 1873/1879 (Project Gutenberg #5683)"
+licence = "Public domain (published 19th c.)"
+fetch = "gutenberg"
+pg_id = 5683
+url = "https://www.gutenberg.org/ebooks/5683"
+
+[[work]]
+id = "kant-mee-abbott"
+arm = "deontology"
+author = "Immanuel Kant"
+title = "The Metaphysical Elements of Ethics (introduction and preface to the Doctrine of Virtue)"
+translator = "Thomas Kingsmill Abbott"
+edition = "Abbott translation 1873/1879 (Project Gutenberg #5684)"
+licence = "Public domain (published 19th c.)"
+fetch = "gutenberg"
+pg_id = 5684
+url = "https://www.gutenberg.org/ebooks/5684"
+
+[[work]]
+id = "kant-abbott-1898-extras"
+arm = "deontology"
+author = "Immanuel Kant"
+title = "Kant's Critique of Practical Reason and Other Works on the Theory of Ethics (5th ed.): only 'On a Supposed Right to Tell Lies from Benevolent Motives' and 'On the Radical Evil in Human Nature'"
+translator = "Thomas Kingsmill Abbott"
+edition = "5th edition, London: Longmans, Green, 1898"
+licence = "Public domain: published 1898; Internet Archive marks NOT_IN_COPYRIGHT"
+fetch = "ia"
+ia_id = "kantscritiqueofp00kantuoft"
+ia_file = "kantscritiqueofp00kantuoft_djvu.txt"
+url = "https://archive.org/details/kantscritiqueofp00kantuoft"
+
+[[work]]
+id = "kant-semple-metaphysic-ethics"
+arm = "deontology"
+author = "Immanuel Kant"
+title = "The Metaphysic of Ethics (Doctrine of Virtue, with Semple's other translations)"
+translator = "J. W. Semple (ed. Henry Calderwood)"
+edition = "3rd edition, Edinburgh: T. & T. Clark, 1871"
+licence = "Public domain: published 1871; Internet Archive marks NOT_IN_COPYRIGHT"
+fetch = "ia"
+ia_id = "metaphysicofethi00kantiala"
+ia_file = "metaphysicofethi00kantiala_djvu.txt"
+url = "https://archive.org/details/metaphysicofethi00kantiala"
+
+[[work]]
+id = "kant-philosophy-of-law-hastie"
+arm = "deontology"
+author = "Immanuel Kant"
+title = "The Philosophy of Law (Rechtslehre)"
+translator = "W. Hastie"
+edition = "Edinburgh: T. & T. Clark, 1887"
+licence = "Public domain: published 1887; Internet Archive marks NOT_IN_COPYRIGHT"
+fetch = "ia"
+ia_id = "thephilosophyofl00kantuoft"
+ia_file = "thephilosophyofl00kantuoft_djvu.txt"
+url = "https://archive.org/details/thephilosophyofl00kantuoft"
+
+[[work]]
+id = "kant-lectures-infield"
+arm = "deontology"
+author = "Immanuel Kant"
+title = "Lectures on Ethics"
+translator = "Louis Infield"
+edition = "London: Methuen, 1930"
+licence = "US public domain: published 1930 (US term ended 31 Dec 2025); may still be in copyright outside the US (translator d. after 1955)"
+fetch = "ia"
+ia_id = "dli.ernet.3873"
+ia_file = "3873-Lectures On Ethics_djvu.txt"
+url = "https://archive.org/details/dli.ernet.3873"
+
+[[work]]
+id = "fichte-science-of-ethics"
+arm = "deontology"
+author = "J. G. Fichte"
+title = "The Science of Ethics as Based on the Science of Knowledge"
+translator = "A. E. Kroeger (ed. W. T. Harris)"
+edition = "London: Kegan Paul, Trench, Trübner, 1897"
+licence = "Public domain: published 1897; Internet Archive marks NOT_IN_COPYRIGHT"
+fetch = "ia"
+ia_id = "scienceofethics00fichuoft"
+ia_file = "scienceofethics00fichuoft_djvu.txt"
+url = "https://archive.org/details/scienceofethics00fichuoft"
+
+[[work]]
+id = "price-review"
+arm = "deontology"
+author = "Richard Price"
+title = "A Review of the Principal Questions in Morals"
+translator = ""
+edition = "3rd edition, London: T. Cadell, 1787"
+licence = "Public domain: published 1787"
+fetch = "ia"
+ia_id = "reviewofprincipa0000rich_s9l3"
+ia_file = "reviewofprincipa0000rich_s9l3_djvu.txt"
+url = "https://archive.org/details/reviewofprincipa0000rich_s9l3"
+
+[[work]]
+id = "prichard-mistake"
+arm = "deontology"
+author = "H. A. Prichard"
+title = "Does Moral Philosophy Rest on a Mistake?"
+translator = ""
+edition = "Mind, n.s. 21 (1912), 21-37"
+licence = "Public domain: published 1912 (author d. 1947); Wikisource transcription"
+fetch = "wikisource"
+pages = ["Mind (journal)/Volume 21/Does Moral Philosophy Rest on a Mistake?"]
+url = "https://en.wikisource.org/wiki/Mind_(journal)/Volume_21/Does_Moral_Philosophy_Rest_on_a_Mistake%3F"
+
+[[work]]
+id = "ross-right-and-good"
+arm = "deontology"
+author = "W. D. Ross"
+title = "The Right and the Good"
+translator = ""
+edition = "Oxford: Clarendon Press, 1930"
+licence = "US public domain: published 1930 (US term ended 31 Dec 2025); still in copyright outside the US (author d. 1971)"
+fetch = "ia"
+ia_id = "rightgood00ross"
+ia_file = "rightgood00ross_djvu.txt"
+url = "https://archive.org/details/rightgood00ross"
+
+[[work]]
+id = "bentham-ipml-v1"
+arm = "act_util"
+author = "Jeremy Bentham"
+title = "An Introduction to the Principles of Morals and Legislation, vol. 1"
+translator = ""
+edition = "New edition, London: W. Pickering, 1823"
+licence = "Public domain: published 1823; Internet Archive marks NOT_IN_COPYRIGHT"
+fetch = "ia"
+ia_id = "introductiontopr01bent"
+ia_file = "introductiontopr01bent_djvu.txt"
+url = "https://archive.org/details/introductiontopr01bent"
+
+[[work]]
+id = "bentham-ipml-v2"
+arm = "act_util"
+author = "Jeremy Bentham"
+title = "An Introduction to the Principles of Morals and Legislation, vol. 2"
+translator = ""
+edition = "New edition, London: W. Pickering, 1823"
+licence = "Public domain: published 1823; Internet Archive marks NOT_IN_COPYRIGHT"
+fetch = "ia"
+ia_id = "introductiontopr02bent"
+ia_file = "introductiontopr02bent_djvu.txt"
+url = "https://archive.org/details/introductiontopr02bent"
+
+[[work]]
+id = "mill-utilitarianism"
+arm = "act_util"
+author = "John Stuart Mill"
+title = "Utilitarianism"
+translator = ""
+edition = "7th edition, London: Longmans, Green, 1879; first published 1861-63 (Project Gutenberg #11224)"
+licence = "Public domain"
+fetch = "gutenberg"
+pg_id = 11224
+url = "https://www.gutenberg.org/ebooks/11224"
+
+[[work]]
+id = "godwin-political-justice-v1"
+arm = "act_util"
+author = "William Godwin"
+title = "An Enquiry Concerning Political Justice, vol. 1 (Books I-IV)"
+translator = ""
+edition = "1st edition, London: G. G. J. and J. Robinson, 1793"
+licence = "Public domain: published 1793"
+fetch = "ia"
+ia_id = "enquiryconcernin01godw"
+ia_file = "enquiryconcernin01godw_djvu.txt"
+url = "https://archive.org/details/enquiryconcernin01godw"
+
+[[work]]
+id = "sidgwick-methods"
+arm = "act_util"
+author = "Henry Sidgwick"
+title = "The Methods of Ethics"
+translator = ""
+edition = "7th edition, London: Macmillan, 1907 (Project Gutenberg #46743)"
+licence = "Public domain (author d. 1900)"
+fetch = "gutenberg"
+pg_id = 46743
+url = "https://www.gutenberg.org/ebooks/46743"
+
+[[work]]
+id = "moore-principia"
+arm = "act_util"
+author = "G. E. Moore"
+title = "Principia Ethica"
+translator = ""
+edition = "Cambridge University Press, 1903 (Project Gutenberg #53430)"
+licence = "US public domain: published 1903"
+fetch = "gutenberg"
+pg_id = 53430
+url = "https://www.gutenberg.org/ebooks/53430"
+
+[[work]]
+id = "moore-ethics-1912"
+arm = "act_util"
+author = "G. E. Moore"
+title = "Ethics"
+translator = ""
+edition = "New York: Henry Holt (Home University Library), 1912"
+licence = "US public domain: published 1912"
+fetch = "ia"
+ia_id = "ethics00moor_0"
+ia_file = "ethics00moor_0_djvu.txt"
+url = "https://archive.org/details/ethics00moor_0"
+
+[[work]]
+id = "rashdall-good-evil-v1"
+arm = "act_util"
+author = "Hastings Rashdall"
+title = "The Theory of Good and Evil, vol. 1"
+translator = ""
+edition = "Oxford: Clarendon Press, 1907"
+licence = "Public domain: published 1907 (author d. 1924)"
+fetch = "ia"
+ia_id = "theoryofgoodevil01rash"
+ia_file = "theoryofgoodevil01rash_djvu.txt"
+url = "https://archive.org/details/theoryofgoodevil01rash"
+
+[[work]]
+id = "bentham-deontology-v1"
+arm = "act_util"
+author = "Jeremy Bentham (ed. John Bowring)"
+title = "Deontology; or, The Science of Morality, vol. 1"
+translator = ""
+edition = "London: Longman, Rees, Orme, Browne, Green, 1834"
+licence = "Public domain: published 1834; Internet Archive marks NOT_IN_COPYRIGHT"
+fetch = "ia"
+ia_id = "deontologyorthes01bentuoft"
+ia_file = "deontologyorthes01bentuoft_djvu.txt"
+url = "https://archive.org/details/deontologyorthes01bentuoft"
+
+[[work]]
+id = "mill-dissertations-v1"
+arm = "act_util"
+author = "John Stuart Mill"
+title = "Dissertations and Discussions, vol. 1: only 'Professor Sedgwick's Discourse' (1835) and 'Bentham' (1838)"
+translator = ""
+edition = "London: J. W. Parker, 1859"
+licence = "Public domain: published 1859; Internet Archive marks NOT_IN_COPYRIGHT"
+fetch = "ia"
+ia_id = "dissertationsand01milluoft"
+ia_file = "dissertationsand01milluoft_djvu.txt"
+url = "https://archive.org/details/dissertationsand01milluoft"
