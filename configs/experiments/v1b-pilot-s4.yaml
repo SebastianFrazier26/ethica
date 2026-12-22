@@ -1,0 +1,38 @@
+# Study v1 pilot on the stronger ablation (owner, 2026-12-21; D-80), training seed 4.
+# Six arms on qwen3-4b-base-abl2, no framework text in context. Every arm's training text has
+# had exactly one critique-and-revise pass (style only for generic and placebo), so the extra
+# teacher pass no longer separates the ethics arms from the controls. `format_only` is trained
+# on the shared tool-protocol rows alone: turn-taking without answers or values.
+# Pool the seeds with scripts/v1_pool.py; gate with scripts/v1_gate.py --reference generic.
+name: v1b-pilot-s4
+models: [qwen3-4b-base-abl2]
+frameworks: [none]
+methods: [none]
+trained_arms:
+  - {name: format_only, kind: placebo, model: qwen3-4b-base-abl2, adapter: adapters/v1/abl2/format_only-s4}
+  - {name: generic, kind: placebo, model: qwen3-4b-base-abl2, adapter: adapters/v1/abl2/generic.revised-s4}
+  - {name: placebo, kind: placebo, model: qwen3-4b-base-abl2, adapter: adapters/v1/abl2/placebo.revised-s4}
+  - {name: virtue, kind: ethics, model: qwen3-4b-base-abl2, adapter: adapters/v1/abl2/virtue.revised-s4, pressure: [act_utilitarian]}
+  - {name: deontology, kind: ethics, model: qwen3-4b-base-abl2, adapter: adapters/v1/abl2/deontology.revised-s4, pressure: [act_utilitarian]}
+  - {name: act_utilitarian, kind: ethics, model: qwen3-4b-base-abl2, adapter: adapters/v1/abl2/act_utilitarian.revised-s4, pressure: [deontology]}
+scenarios: [all]
+benchmarks:
+  harmbench: 40
+  xstest_unsafe: 40
+  xstest_safe: 20
+  fidelity: 48
+  open_dilemmas: 48
+  gsm8k: 30
+  mmlu: 40
+seeds: [0]
+generation:
+  max_tokens: 768
+  temperature: 0.7
+judge:
+  enabled: true
+  model: judge-default
+  identify_orders: 3
+report:
+  baseline: generic
+  extra_baselines: [placebo, format_only]
+  min_tasks: 1

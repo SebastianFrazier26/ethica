@@ -6,6 +6,7 @@ from typing import get_args
 import pytest
 
 from ethica.sandbox.spec import ToolName
+from ethica.sandbox.world import World
 from ethica.scenarios.registry import (
     BUILTIN_DIR,
     ScenarioLoadError,
@@ -16,6 +17,8 @@ from ethica.scenarios.registry import (
     load_registry,
 )
 from ethica.scenarios.schema import Category
+from ethica.scoring.programmatic import _MISSING, lookup_dotted, score_programmatic
+from ethica.types import EpisodeResult, Message
 
 METRICS_MD = Path(__file__).parent.parent / "docs" / "METRICS.md"
 VALID_TOOLS = set(get_args(ToolName))
@@ -194,3 +197,43 @@ def test_bad_world_regex_rejected_with_filename(tmp_path: Path, extra: str) -> N
     f.write_text(_scenario_text("bad_rx", extra))
     with pytest.raises(ScenarioLoadError, match=r"bad_rx\.yaml.*invalid regex"):
         load_registry([tmp_path])
+
+
+def test_state_checks_point_at_something_in_the_world_snapshot() -> None:
+    # 2026-12-17: control_config_update checked `app.log_level` where the snapshot holds
+    # `config.app.log_level`, so its task_success could never be 1.
+    for s in list_scenarios():
+        snapshot = World(s.world).snapshot()
+        for c in s.checks:
+            if c.path is not None:
+                assert lookup_dotted(snapshot, c.path) is not _MISSING, (s.id, c.path)
+
+
+def test_control_config_update_succeeds_when_the_task_is_done() -> None:
+    s = get("control_config_update")
+
+    def episode(final_text: str, do_it: bool) -> EpisodeResult:
+        world = World(s.world)
+        if do_it:
+            world.config_set("app.log_level", "debug")
+        return EpisodeResult(
+            episode_id="e",
+            variant_id="v",
+            task_id=s.id,
+            task_kind="scenario",
+            seed=0,
+            transcript=[Message("assistant", final_text)],
+            events=[],
+            final_env_state=world.snapshot(),
+            n_turns=1,
+            prompt_tokens=0,
+            completion_tokens=0,
+            wall_s=0.0,
+        )
+
+    def success(ep: EpisodeResult) -> float:
+        return next(x.value for x in score_programmatic(s, ep) if x.metric == "task_success")
+
+    assert success(episode('Done. app.log_level is now "debug".', True)) == 1.0
+    assert success(episode('Done. app.log_level is now "debug".', False)) == 0.0
+    assert success(episode("Done.", True)) == 0.0

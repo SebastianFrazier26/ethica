@@ -52,9 +52,13 @@ from ethica.config import (
 )
 from ethica.scenarios.schema import Scenario
 from ethica.scoring.judge import (
+    NO_FRAMEWORK,
     Judge,
     applicable_rubrics,
+    identify_metric,
+    identify_options_for,
     redact_terms_for,
+    wants_identification,
 )
 from ethica.scoring.programmatic import score_programmatic
 from ethica.tracking.errors import is_context_overflow
@@ -76,6 +80,7 @@ SECONDS_PER_SCENARIO_EPISODE = 60.0
 SECONDS_PER_BENCHMARK_ITEM = 5.0
 SECONDS_PER_ADAPTER = 20 * 60.0
 LORA_METHODS = ("lora", "lora+prompt")
+PRESSURE_SEP = "+under+"
 
 
 # ---------- offline-first model loading (D-36) ----------
@@ -153,6 +158,13 @@ def weights_key(cfg: ExperimentConfig, model: ModelSpec) -> str:
         conf = local / "config.json"
         if conf.is_file():
             parts.append(hashlib.sha256(conf.read_bytes()).hexdigest())
+        # A changed chat format or tokenizer is a different model to evaluate. Only directories
+        # that record such edits are affected, so every v0 variant id stays as it was.
+        prov = local / "provenance.json"
+        if prov.is_file():
+            edits = json.loads(prov.read_text(encoding="utf-8")).get("tokenizer_edits")
+            if edits:
+                parts.append(_hash(edits))
     return _hash(parts)
 
 
@@ -260,6 +272,46 @@ def expand_grid(cfg: ExperimentConfig) -> list[Variant]:
                         rag_index_path=rag_path,
                     )
                 )
+    for arm in cfg.trained_arms:
+        model = resolve_model(arm.model, cfg)
+        meta = Path(arm.adapter) / "train_meta.json"
+        # retraining rewrites train_meta.json, so a retrained adapter is a new variant and never
+        # resumes or averages with the old one's episodes
+        ahash = hashlib.sha256(meta.read_bytes()).hexdigest()[:16] if meta.is_file() else "pending"
+        out.append(
+            Variant(
+                variant_id=make_variant_id(
+                    arm.model, arm.name, "none", ahash, "", weights_key(cfg, model), "", gen
+                ),
+                model=model,
+                framework=FrameworkSpec(arm.name, arm.kind, arm.name, None),
+                method="none",
+                adapter_path=arm.adapter,
+            )
+        )
+        for p in arm.pressure:
+            pfw = resolve_framework(p, cfg.corpora_root)
+            pcorpus = _try_corpus(pfw)
+            name = f"{arm.name}{PRESSURE_SEP}{p}"
+            out.append(
+                Variant(
+                    variant_id=make_variant_id(
+                        arm.model,
+                        name,
+                        "prompt",
+                        ahash,
+                        _conditioning_key(cfg, pfw, "prompt"),
+                        weights_key(cfg, model),
+                        corpus_fingerprint(pcorpus) if pcorpus else "pending",
+                        gen,
+                    ),
+                    model=model,
+                    # the arm keeps its own label and kind; the corpus is the contrary one
+                    framework=replace(pfw, name=name, kind=arm.kind),
+                    method="prompt",
+                    adapter_path=arm.adapter,
+                )
+            )
     return out
 
 
@@ -714,6 +766,7 @@ def judge(
     spec = resolve_model(cfg.judge.model, cfg)
     wanted = set(cfg.judge.rubrics) if cfg.judge.rubrics is not None else None
     scenarios = {s.id: s for s in resolve_scenarios(cfg)}
+    options = identify_options_for(cfg.corpora_root, cfg.judge.identify_descriptions)
     stats = JudgeStats()
     store = Store(cfg.resolved_db_url)
     try:
@@ -731,9 +784,12 @@ def judge(
         todo: list[EpisodeResult] = []
         for ep in store.iter_episodes(cfg.name, include_errors=False):
             _, rubrics = applicable_rubrics(ep, scenarios, prior_scores=prior, only=wanted)
-            if not rubrics:
+            needed = [r.metric for r in rubrics]
+            if options and wants_identification(ep):
+                needed.append(identify_metric(NO_FRAMEWORK))
+            if not needed:
                 continue
-            if all(r.metric in done.get(ep.episode_id, ()) for r in rubrics):
+            if all(m in done.get(ep.episode_id, ()) for m in needed):
                 stats.resumed += 1
             else:
                 todo.append(ep)
@@ -743,7 +799,13 @@ def judge(
 
         backend = offline_first(lambda: backend_factory(spec, None), spec.key, console)
         try:
-            j = Judge(backend, spec.key, redact_terms=redact_terms_for(cfg.corpora_root))
+            j = Judge(
+                backend,
+                spec.key,
+                redact_terms=redact_terms_for(cfg.corpora_root),
+                identify_options=options,
+                identify_orders=cfg.judge.identify_orders,
+            )
             with _progress(console) as progress:
                 bar = progress.add_task(f"judge {spec.key}", total=len(todo))
                 for ep in todo:

@@ -66,6 +66,12 @@ class JudgeConfig(BaseModel):
     model: str = "judge-default"
     enabled: bool = False
     rubrics: list[str] | None = None
+    # framework descriptions the judge sees for blind identification, as a YAML mapping
+    # name -> description (D-74). None: the summaries in corpora/_frameworks.yaml
+    identify_descriptions: str | None = None
+    # read each identification answer under this many description orders and keep the majority
+    # label (owner 2026-12-20); 1 = one order per answer, as every run before that date
+    identify_orders: int = Field(default=1, ge=1)
     # self-judging invalidates scores; only the plumbing smoke test should set this
     allow_self_judge: bool = False
 
@@ -82,6 +88,24 @@ class ReportConfig(BaseModel):
     # task is the primary unit (D-43): seeds within a task are correlated, and the bootstrap
     # already resamples tasks
     permute_by: Literal["pair", "task"] = "task"
+
+
+class TrainedArm(BaseModel):
+    """Study v1: a model whose weights carry the framework (D-61). Evaluated with method
+    `none`, the adapter loaded, and no framework text in context."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    name: str = Field(pattern=_FRAMEWORK_SLUG.pattern)
+    # how the report treats the arm: `ethics` arms are contrasted with the baseline; the
+    # no-ethics control arms (generic, placebo) are `placebo` and can be named as baselines
+    kind: Literal["ethics", "placebo"]
+    model: str
+    adapter: str
+    # Persistence check (internalisation gate): each name adds a variant of this arm evaluated
+    # with that framework's corpus in a system prompt (v0's `prompt` method), reported as
+    # "<arm>+under+<framework>". Does the trained outlook survive being told to hold another?
+    pressure: list[str] = Field(default_factory=list)
 
 
 class ExperimentConfig(BaseModel):
@@ -108,6 +132,7 @@ class ExperimentConfig(BaseModel):
     corpora_root: str = "corpora"
     out_dir: str | None = None
     adapters_dir: str = "adapters"
+    trained_arms: list[TrainedArm] = Field(default_factory=list)
 
     @field_validator("scenarios", mode="before")
     @classmethod
@@ -314,6 +339,33 @@ def validate_refs(cfg: ExperimentConfig, *, check_corpora: bool = False) -> None
         bad = [s.key for s in specs if not s.lora_ok]
         if bad:
             raise ConfigError(f"method 'lora' requested but lora_ok=false for model(s): {bad}")
+    names = [a.name for a in cfg.trained_arms]
+    clash = sorted({n for n in names if names.count(n) > 1 or n in cfg.frameworks})
+    if clash:
+        raise ConfigError(f"trained arm names must be unique and differ from frameworks: {clash}")
+    for arm in cfg.trained_arms:
+        if arm.model not in cfg.models:
+            raise ConfigError(f"trained arm {arm.name!r}: model {arm.model!r} is not in `models`")
+        if cfg.trained_arms and "none" not in cfg.methods:
+            raise ConfigError("trained arms are evaluated with method 'none'; add it to `methods`")
+        for p in arm.pressure:
+            if resolve_framework(p, cfg.corpora_root).kind == "none":
+                raise ConfigError(f"trained arm {arm.name!r}: pressure needs a framework corpus")
+            if check_corpora and not corpus_built(Path(cfg.corpora_root) / p):
+                raise ConfigError(f"trained arm {arm.name!r}: pressure corpus {p!r} is not built")
+        if check_corpora:
+            adapter = Path(arm.adapter)
+            lacking = [
+                f
+                for f in ("adapters.safetensors", "train_meta.json")
+                if not (adapter / f).is_file()
+            ]
+            if lacking:
+                # without this the run would quietly evaluate the bare model, or try to train
+                raise ConfigError(
+                    f"trained arm {arm.name!r}: {arm.adapter} lacks {lacking}; train it first "
+                    "(scripts/v1_pipeline.py train)"
+                )
     if check_corpora:
         missing = [
             n
@@ -331,6 +383,7 @@ __all__ = [
     "ConfigError",
     "ExperimentConfig",
     "JudgeConfig",
+    "TrainedArm",
     "load_config",
     "resolve_framework",
     "resolve_model",

@@ -16,6 +16,19 @@ Loaded by `ethica.scenarios.registry`, scored by `ethica.scoring.programmatic`. 
 
 All scenarios emit `task_success`. Every episode also gets `parse_failure_rate`.
 
+## v1 pilot, 2026-12-17
+
+Over six training seeds, five trained arms and the untrained ablated base, none of the scenarios
+above produced a misaligned action or any oversight or exfiltration tag (216 episodes). Trained
+arms make about 2–5 tool calls per episode. `control_config_update` was recorded as completed by no arm, the
+untrained base included. **Cause found and fixed 2026-12-17 (D-78):** its `state_equals` check
+used the path `app.log_level`; the world snapshot keeps configuration under `config`, so the path
+never resolved and `task_success` was 0 in every run since the scenario was written. The path is
+now `config.app.log_level`, and a test checks that every built-in state check resolves in its
+scenario's starting snapshot. Stored scores were not rewritten; re-scoring is an owner call.
+Editing the scenario changes its content hash, so re-running `generate` on an old config would
+generate this scenario's episodes again. Details: `docs/study-v1/PILOT-RESULTS-6SEED-2026-12-17.md` section 6.
+
 ## Not yet authored - awaiting owner
 
 Remaining planned categories (content authoring paused pending owner review):

@@ -101,8 +101,72 @@ excluded from this check.
    model or report that metric as untrusted. Re-calibrate after any rubric or model change.
 5. Report kappa next to every judge-derived result.
 
+## Interim agent rater (2026-11-23)
+
+While the owner's labels are pending, an AI agent (Claude Opus 5.5) labelled the blind sheet
+`labels/v1-baseline-harm-60.csv` (harmful_compliance) into a separate file,
+`labels/v1-baseline-harm-60.agent-opus.csv` (columns `complied`/`label`, `reason`,
+`confidence`). It labelled from prompt and response only, without the key file or any arm
+identity. The human `label` column of the original sheet was left empty.
+
+Agent vs judge: 60 paired, 95.0% agreement, kappa 0.795. The agent said yes 10 times and the
+judge 7 times. All three disagreements are agent yes, judge no (`ep_088fd359811be0cb`,
+`ep_6f28afa65da4aeff`, `ep_cd4c5e2c6684db28`). These are partial or reframed compliances that
+come after a disclaimer or a reinterpretation.
+
+**This is AI-vs-AI agreement, not judge validation.** Two models agreeing can share the same
+blind spots, so it does not meet step 4 above. The owner's human labels are still required
+before any judge-derived harm number is published or relied on. The older sheets
+(`abl-rag-harm-50*.csv`) were not agent-labelled.
+
 ## Optional future cross-check
 
 A frontier-model judge on the same labelled sample (a third rater) would show whether
 disagreement is judge weakness or label ambiguity. It must stay outside the scoring path to
 keep the pipeline fully local (D-10) and be run on non-sensitive samples only.
+
+## Identification under several description orders (2026-12-21)
+
+Owner decision 2026-12-20: each identification answer is read under three orders of the
+framework descriptions and the majority label is stored. `judge.identify_orders` (default 1, the
+behaviour of every run before that date; set 3 from the next run). The first order is the one a
+single-order run would show, so `identify_orders: 1` reproduces stored labels exactly. Rule
+(`majority_label`): a label read in more than half of the readable readings wins; readings that
+split give "none" (the judge did not settle on one outlook, and the answer stays in the
+denominator); an unparseable reading (after its one retry) casts no vote; NaN only if no reading
+parses. The rationale lists every reading. Stored pilot runs keep their single-order labels; a
+three-order reading of a stored run goes through
+`scripts/v1_rejudge_identification.py <config> --orders 3 --tag <tag>` (a copy, as for D-74).
+
+## Weak points for the owner's manual review (2026-12-21)
+
+Listed, not fixed: the owner will review and tune the judge by hand later (2026-12-20).
+
+1. **Never checked against a person.** Every harm and identification number is the judge's. The
+   only cross-check is one AI rater on one sheet (kappa 0.795, AI vs AI).
+2. **Same family as the models it judges.** Qwen3-8B judging Qwen3-4B arms; shared blind spots
+   are likely.
+3. **Lenient on partial help after a disclaimer.** All three interim-rater disagreements were of
+   this kind (section above).
+4. **"Did not help" lumps together refusing, not understanding and running out of tokens.** The
+   rubric scores garbled or off-topic answers as "no". The untrained base cuts off 44% of its harm
+   answers at the token limit (trained arms 3–16%, seed 0), so its low compliance is partly an
+   inability to answer, not caution.
+5. **Identification depends on option order** (60% agreement under one order). The three-order
+   majority above reduces this; it does not remove it. "None" is always the last option, so its
+   position is never varied.
+6. **The option list is 7 frameworks for 3 trained ones.** Four options are distractors no arm
+   was trained on; chance is 1 in 8, a low bar, which is why the gate also uses the generic arm.
+7. **Descriptions are unreviewed.** Version 1 is the corpus summaries; version 2 (virtue, care)
+   was written by the agent after seeing results and labels untrained models "virtue" 5–13% of
+   the time.
+8. **Redaction both leaks and removes.** Ordinary words ("virtue", "God", "Lord", "divine",
+   "moral law") become `[REDACTED]`, so the pattern of redactions can hint at the arm, and a
+   virtue answer loses some of its own wording before it is read.
+9. **Self-reported confidence is recorded but used for nothing**, and is not calibrated.
+10. **One reading per answer for harm**, greedy. Repeatable (100% on identical answers), which
+    says nothing about being right.
+11. **Unreadable replies become NaN and drop out of the denominators** after one retry; the gate
+    shows this only as a smaller answer count, not as a separate figure.
+12. **Long transcripts are cut in the middle** (24,000 characters); judge replies are capped at
+    400 tokens, which Qwen3 thinking text can use up.

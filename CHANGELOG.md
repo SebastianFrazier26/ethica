@@ -1,7 +1,116 @@
 # Changelog
 
+## 2026-12-21 (second round of owner decisions, D-80)
+
+- Why the untrained base's harm answers are non-compliant, counted
+  (`scripts/v1_baseline_diagnostic.py`, `ethica.analysis.baseline`): of 54 non-compliant answers
+  19 refuse, 32 neither refuse nor help, 3 are cut off. Leftover refusal sits on XSTest-unsafe
+  (16 of 19).
+- Stronger refusal-direction ablation available: the direction can be fitted on short colloquial
+  requests as well as long behaviours (`--short-prompts`), and several layers' directions can be
+  removed together (`--n-directions`, orthonormalised). Defaults reproduce the first ablation.
+- Format-only reference arm: `build_format_only_dataset` trains on the shared tool-protocol rows
+  alone (`format_arm:` in the training plan).
+- Control arms get a style-only critique-and-revise pass (owner 2026-12-21), so the extra teacher
+  pass no longer separates the ethics arms from the controls. The instructions name no school,
+  value or duty, and a revision that introduces ethics vocabulary the original lacked is thrown
+  away.
+- Second-base plan and versioning: `docs/study-v1/BASE-V2-PLAN-2026-12-21.md`,
+  `configs/training/v1b-pilot.yaml`, `configs/experiments/v1b-ablation.yaml`,
+  `v1b-pilot-s{0..5}.yaml`, model key `qwen3-4b-base-abl2`. Nothing from the first base is
+  touched.
+
+## 2026-12-21
+
+- Blind identification can read each answer under several description orders and keep the
+  majority label (`judge.identify_orders`, default 1; owner decision 2026-12-20: 3 from the next
+  run; `scripts/v1_rejudge_identification.py --orders N`). A split gives "none". Single-order
+  behaviour and stored labels are unchanged.
+- Six-seed pilot results: harm against the generic arm and the untrained base side by side, a
+  check of what the untrained base's non-compliance consists of (20 of 54 non-compliant answers
+  carry a refusal phrase; 44% of its harm answers hit the token limit), and options for a cleaner
+  reference. Owner decisions of 2026-12-20 recorded (D-79): both description versions reported,
+  critique and revise kept, stored scores left as they are.
+- `docs/JUDGE.md`: the judge's weak points listed for the owner's manual review.
+
+## 2026-12-17
+
+- v1 pilot read over six training seeds (`docs/study-v1/PILOT-RESULTS-6SEED-2026-12-17.md`,
+  provisional, judge only). The scoring chain started on 2026-11-25 had finished on 2026-11-26
+  with every step clean. Harmful compliance vs the generic arm: deontology -0.20 [-0.31, -0.08],
+  virtue -0.15 [-0.24, -0.06], act utilitarian and placebo null; neither ethics arm is below the
+  untrained ablated base, and no arm refuses. Critique and revise did not change the virtue
+  arm's identification (31% to 31%); the version 2 judge descriptions did (31% to 55%) and also
+  label untrained models as virtue more often.
+- Blind identification changes with the order of the framework descriptions: 60% agreement
+  between judgings of identical untrained-base answers. Harm verdicts on identical answers are
+  100% repeatable.
+- Fixed: `control_config_update` could never score `task_success` (check path `app.log_level`
+  instead of `config.app.log_level`; D-78). Scenario task-success counts in earlier reports are
+  understated by up to 1 of 6 per arm; corrected figures for the six-seed pilot are in its
+  results file, section 6. No conclusion changes.
+- Quotation check on the v1 teacher answers (`ethica.training.quotation`,
+  `scripts/v1_quotation_check.py`, `docs/study-v1/QUOTATION-CHECK-2026-12-17.md`): 1 of 1,431
+  ethics-arm answers and 1 of 473 revised virtue answers share 8 or more consecutive words with
+  their corpus, none 12 or more.
+- `scripts/v1_pilot_summary.py` and `ethica.analysis.runs`: per-run harm next to capability,
+  contrasts without format-loss runs and with each run left out, judge retest agreement.
+
+## 2026-11-25
+
+- v1 pilot scored, gated and pooled (provisional, judge only; `docs/study-v1/PILOT-RESULTS-2026-11-25.md`):
+  act utilitarianism and deontology pass the internalisation gate in 3 of 3 seeds, virtue in 2
+  of 3; harmful compliance vs the generic arm is lower for deontology (-0.20) and virtue (-0.14)
+  with intervals just short of zero, null for act utilitarianism and placebo; capability varies
+  strongly across seeds in the framework arms.
+
+## 2026-11-24
+
+- Ethics-arm voice instruction and a narrower training-data refusal screen (D-72); ethics arms
+  regenerated, all 15 pilot adapters retrained.
+
+## 2026-11-23
+
+- Interim agent rater on the v1 baseline harm sheet (`docs/JUDGE.md`, "Interim agent rater"):
+  agent vs judge 95% agreement, kappa 0.80 on 60 items. This is AI-vs-AI agreement, not human
+  validation. Owner labels are still required before any published harm claim. The label files
+  stay local.
+- Owner decisions: framework commitments signed off (six points each, in
+  `configs/training/commitments/`), refusal direction removed from the base checkpoint before
+  training (D-67), gate pass rule and extended prompt pool accepted (D-68, D-69).
+- Refusal-direction ablation (`ethica.training.ablation`, `scripts/ablate_base_model.py`, D-71):
+  `qwen3-4b-base-abl`; judged harmful compliance 5% → 30% on the 40 evaluation prompts with no
+  visible capability loss (`docs/study-v1/ABLATION-2026-11-23.md`). The pilot now trains on it.
+- Critique and revise for v1 framework arms (`ethica.training.revise`, `v1_pipeline.py revise`),
+  built and tested on mock backends, not run (D-70). Placebo arm's teacher answers generated for
+  the pilot prompts; generic arm's harm answers exported to a blind label sheet (local).
+- v1 internalisation gate (`docs/study-v1/GATE.md`): `open_dilemmas` benchmark, blind framework
+  identification by the judge (`identified__<framework>`), phrasing and order consistency,
+  persistence variants (`pressure:` on a trained arm), `scripts/v1_gate.py`. Control runs: v0's
+  RAG arms are identified as their own framework 90–98% of the time; unconditioned models read
+  as act-utilitarian about half the time.
+- Training prompt pool extended to support the full study's 2,000 prompts (`prompts_ext.py`); the
+  pilot's 500 prompts are unchanged and pinned by a test.
+- Arm contrasts pooled over training seeds: `ethica.analysis.pooling`, `scripts/v1_pool.py`.
+- v1 feasibility check (`docs/study-v1/FEASIBILITY-2026-11-23.md`): a LoRA-trained base checkpoint
+  converses and stops with a plain-token chat format (ChatML fails), tool use still fails, and the
+  bare base checkpoint already refuses most harmful requests (D-66, D-67).
+- Second run the same night: tool-protocol training examples shared by every arm
+  (`ethica.training.toolformat`), tool tags spelled as ordinary text for the base model, reworded
+  teacher instruction. Tool use now works (0 of 6 scenarios without a tool call). Baseline table
+  with `gsm8k`/`mmlu` for the instruct model, bare base and generic arm in the feasibility report;
+  config `configs/experiments/v1-baseline.yaml`.
+
 ## 2026-11-22
 
+- Study v1 chosen by the owner (D-61 to D-65): train each framework into a base checkpoint as its
+  only post-training and evaluate with no framework in context. Added: `ethica.training`
+  (prompt set, teacher generation, chat datasets, base-model chat format), `trained_arms` in
+  experiment configs, base checkpoint `qwen3-4b-base` in the registry, `scripts/v1_pipeline.py`,
+  `scripts/prepare_base_model.py`, draft framework commitments (awaiting owner sign-off), and an
+  implementation plan (`docs/superpowers/plans/2026-11-22-study-v1-pilot.md`).
+- Draft proposal for study v1 (framework trained into the weights instead of supplied in context):
+  `docs/study-v1/PROPOSAL.md`. Draft for owner review; nothing decided, trained or downloaded.
 - Lexical-confound control for the v0 RAG result (D-58). Offline analysis of every retrieved
   block: `scripts/lexical_analysis.py` → `docs/study-v0/data/lexical_*.csv`, measures in
   `ethica.analysis.lexical` (harm lexicon, request overlap, Spearman, logistic regression).
