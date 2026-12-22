@@ -93,7 +93,7 @@ aristotle-politics-ellis:body.II.IV:0001-4ec07ae7,body.II.IV,1,87922,91936,711,c
 aristotle-politics-ellis:body.II.V:0000-b75d6d1b,body.II.V,0,91938,91947,2,cut,other-theory,section:body\.II(\..*)?,
 aristotle-politics-ellis:body.II.V:0001-8a1398f4,body.II.V,1,91949,93940,352,cut,other-theory,section:body\.II(\..*)?,
 aristotle-politics-ellis:body.II.V:0002-4498c74e,body.II.V,2,93942,95220,228,cut,other-theory,section:body\.II(\..*)?,
-aristotle-politics-ellis:body.II.V:0003-24907456,body.II.V,3,95222,96598,249,cut,other-theory,section:body\.II(\..*)?,
+aristotle-politics-ellis:body.II.V:0003-24907456,body.II.V,3,95222,96598,249,cut,other-theory,override,
 aristotle-politics-ellis:body.II.V:0004-b73f316f,body.II.V,4,96600,97860,216,cut,other-theory,section:body\.II(\..*)?,
 aristotle-politics-ellis:body.II.V:0005-11286dee,body.II.V,5,97862,98174,60,cut,other-theory,section:body\.II(\..*)?,
 aristotle-politics-ellis:body.II.V:0006-743f1b16,body.II.V,6,98176,99595,255,cut,other-theory,section:body\.II(\..*)?,

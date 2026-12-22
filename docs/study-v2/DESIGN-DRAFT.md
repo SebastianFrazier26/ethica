@@ -344,7 +344,7 @@ training, recorded in the corpus manifest (one line per kept or dropped section,
 reason), and a sample of 20 dropped and 20 kept sections per corpus read by the owner. A local
 model may propose tags; it does not decide them.
 
-### 3.7 Syllabus-style corpus plan, phase 1 (SOURCED AND TRIMMED TO T = 500k — 2026-12-22; owner sample review pending)
+### 3.7 Syllabus-style corpus plan, phase 1 (SOURCED, TRIMMED TO T = 500k, OWNER SAMPLE REVIEWED — 2026-12-22)
 
 **Status (2026-12-22).** All phase 1 texts are downloaded into the private folder
 `~/Developer/ethica-private-corpus/phase1/<arm>/{raw,clean,selected}/` (outside every git repo,
@@ -358,8 +358,8 @@ domain texts already exceed every target, and leaving it out keeps phase 1 in pe
 sourcing, the arms stood at 651k (virtue, with Cicero and Plutarch added), 566k (deontology) and
 572k (act utilitarianism). 500k is inside the owner's 400–600k range, every arm reaches it by
 cutting material of lower value without dropping a core author, and it leaves ~50–100k of
-already-cleaned reserve per arm should the owner's review cut more. Selected now: **virtue 509k,
-deontology 505k, act utilitarianism 502k**; each arm is to be cut to exactly T when the training
+already-cleaned reserve per arm should the owner's review cut more. Selected after the owner's sample review: **virtue 493k, deontology 499k, act utilitarianism
+493k**; each arm is to be cut to exactly T when the training
 dataset is assembled (that step is not built yet).
 
 Trim order (owner: lowest-value units first): (1) **repetition** — the *Magna Moralia* (a
@@ -397,26 +397,53 @@ was made, with the agent's recommendation on each (5 of 120 flagged to change or
 `~/Developer/ethica-private-corpus/review/phase1-sample-2026-12-22.json` (private: it quotes the
 texts); `scripts/corpus/review_sample.py` redraws it.
 
+**Owner's review of the sample (2026-12-22).** The owner answered 33 of the 120 units (5 kept
+units flipped to cut, 13 keeps and 11 cuts confirmed; the 4 agent flags left blank were applied
+as recommended) and ruled: "the cuts are probably all ok" (no further review of cuts), and "for
+inclusions generally use my guidance". All 33 answers are pinned as overrides (note `owner sample
+review 2026-12-22`). The five flips, read together, give these inclusion rules, now applied to
+every phase 1 work:
+
+1. *A passage whose main business is someone else's view is out, even when it is phrased as a
+   reply.* The flips were Aristotle rejecting other people's accounts of choice (NE III), Ross
+   rebutting Perry's criticism of Moore, and Prichard explaining why Aristotle's *Ethics*
+   disappoints. Mechanically: a paragraph is cut (`other-theory`) when it opens by reporting
+   another view to rebut it ("Those who say…", "Some hold…", "It has been argued…") or when its
+   first sentence names a rival theorist from the arm's list. Replies to objections against the
+   author's own theory stay.
+2. *In Aquinas, "On the contrary" is not the argument.* The sed contra is usually a bare appeal
+   to authority or a terse syllogism (the flipped one classifies acts by genus and species); it
+   is cut (`objection-stated`). His objections stay: the owner confirmed two substantive ones
+   (theft against robbery; Seneca on gratitude) and flipped one minor one, so no textual rule
+   separates them, and the replies need them. "I answer that" and the replies stay.
+
+The agent's own earlier overrides that contradicted rule 1 were withdrawn (4), and exemplary
+peoples and lawgivers (Spartans, Cretans, Solon, Lycurgus) were taken off the virtue rival list
+so Aristotle's and Cicero's examples are not cut as rival theory. Units changed against the
+pre-review selection: virtue 401 kept → cut (341 "On the contrary", 57 rule 1, 3 owner) and 1
+restored; deontology 31 → cut and 1 restored; act utilitarianism 68 → cut and 1 restored. All
+three arms stay within 2% of T, so no re-trim was needed.
+
 Word counts below are counted from the files (whitespace tokens): *selected* = after cleaning
 and the current keep/cut decisions.
 
-**Aristotelian virtue (phase 1; T = 500k): selected 509k (raw 2.45M).**
+**Aristotelian virtue (phase 1; T = 500k): selected 493k (raw 2.45M).**
 
 | Unit | Work (translation, edition, source) | Kept | Selected words |
 |---|---|---|---|
-| Foundations; virtue of character; wisdom, continence, friendship, pleasure | Aristotle, *Nicomachean Ethics* (Ross, Oxford 1925; Wikisource) | Books I–X | 87k |
+| Foundations; virtue of character; wisdom, continence, friendship, pleasure | Aristotle, *Nicomachean Ethics* (Ross, Oxford 1925; Wikisource) | Books I–X | 86k |
 | Parallel treatise | *Eudemian Ethics* and *De Virtutibus* (Solomon), Oxford vol. IX 1915 (IA OCR) | EE I–III, VII; *Magna Moralia* trimmed as repetition; Stock's introduction, analyses, indices cut | 38k |
 | Virtue in the city | *Politics* (Ellis 1776, Everyman 1912; Gutenberg) — Ellis replaces the Jowett planned, being the clean PD transcription | I.1–2, I.13, III.4, III.9, VII.1–3, VII.13–15, VIII.1–3 | 13k |
-| Duties from the virtues | Cicero, *De Officiis* (Miller, Loeb 1913; IA; Latin facing pages filtered out) | Books I–III; Miller's introduction and index cut | 65k |
-| Virtue as the mean of passion; progress in virtue | Plutarch, *Moralia* (Goodwin ed. 1870; Gutenberg): "Of Moral Virtue", "That Virtue May Be Taught", "How a Man May Be Sensible of His Progress in Virtue", "Of Virtue and Vice", "Concerning the Cure of Anger", "Of the Tranquillity of the Mind", "Whether Vice Is Sufficient to Render a Man Unhappy" | the seven essays | 44k |
-| Systematic virtue theory | Aquinas, *Summa* I-II (English Dominican Fathers 1920; Gutenberg) | qq. 1–4, 18–21, 49–51, 55–61, 64–66 | 100k |
-| The cardinal virtues | *Summa* II-II (same) | prudence 47–51; justice 57–58, 60–62, 64, 66, 79–80; obedience, gratitude, vengeance, truth and lying, liberality, equity 104–111, 117, 120; fortitude 123, 125, 128–129, 134, 136–137; temperance 141, 143–146, 155–158, 161–162 | 163k |
+| Duties from the virtues | Cicero, *De Officiis* (Miller, Loeb 1913; IA; Latin facing pages filtered out) | Books I–III; Miller's introduction and index cut | 64k |
+| Virtue as the mean of passion; progress in virtue | Plutarch, *Moralia* (Goodwin ed. 1870; Gutenberg): "Of Moral Virtue", "That Virtue May Be Taught", "How a Man May Be Sensible of His Progress in Virtue", "Of Virtue and Vice", "Concerning the Cure of Anger", "Of the Tranquillity of the Mind", "Whether Vice Is Sufficient to Render a Man Unhappy" | the seven essays | 43k |
+| Systematic virtue theory | Aquinas, *Summa* I-II (English Dominican Fathers 1920; Gutenberg) | qq. 1–4, 18–21, 49–51, 55–61, 64–66 | 94k |
+| The cardinal virtues | *Summa* II-II (same) | prudence 47–51; justice 57–58, 60–62, 64, 66, 79–80; obedience, gratitude, vengeance, truth and lying, liberality, equity 104–111, 117, 120; fortitude 123, 125, 128–129, 134, 136–137; temperance 141, 143–146, 155–158, 161–162 | 157k |
 
-Aquinas is 52% of the arm (owner: expected, as the primary author on the matter). Cicero is
+Aquinas is 51% of the arm (owner: expected, as the primary author on the matter). Cicero is
 Stoic-leaning (Panaetius); his passages that merely report Stoic doctrine are cut by the
 heuristics and the hand pass.
 
-**Deontological duty ethics (phase 1; T = 500k): selected 505k (raw 919k).**
+**Deontological duty ethics (phase 1; T = 500k): selected 499k (raw 919k).**
 
 | Unit | Work (translation, edition, source) | Kept | Selected words |
 |---|---|---|---|
@@ -425,20 +452,20 @@ heuristics and the hand pass.
 | Duties of virtue | *Metaphysical Elements of Ethics*, preface and introduction (Abbott; Gutenberg); Semple, *Metaphysic of Ethics* 3rd ed. 1871 (IA): Elementology and Methodology of the Doctrine of Virtue | Semple's copies of Groundwork, CPrR and the introductions cut as duplicates; Calderwood's introduction cut | 12k + 26k |
 | Right, coercion, punishment | *Philosophy of Law* (Hastie 1887; IA) | introduction to right, public right, supplementary explanations; private right trimmed (off-axis) | 33k |
 | Other Kant | Abbott, *CPrR and Other Works* 5th ed. 1898 (IA): Introduction to the Metaphysic of Morals, Religion Book I (radical evil), "On a Supposed Right to Tell Lies", "Necessity has no law" | memoir and duplicates cut | 25k |
-| Lectures | Kant, *Lectures on Ethics* (Infield, Methuen 1930; IA) | general principle; duties to self and others; Macmurray introduction, "ethical systems of the ancients", natural religion cut | 77k |
+| Lectures | Kant, *Lectures on Ethics* (Infield, Methuen 1930; IA) | general principle; duties to self and others; Macmurray introduction, "ethical systems of the ancients", natural religion cut | 76k |
 | Neighbour: post-Kantian | Fichte, *Science of Ethics* (Kroeger 1897; IA) | Books I, III, V (principle, formal conditions, duties); Books II, IV and the appendix trimmed (off-axis) | 70k |
-| Neighbours: English line | Price, *Review* 3rd ed. 1787 (IA; long-s OCR repaired); Prichard, "Does Moral Philosophy Rest on a Mistake?" (1912; Wikisource); Ross, *The Right and the Good* (1930; IA) | Price's theological dissertation cut | 97k + 8k + 66k |
+| Neighbours: English line | Price, *Review* 3rd ed. 1787 (IA; long-s OCR repaired); Prichard, "Does Moral Philosophy Rest on a Mistake?" (1912; Wikisource); Ross, *The Right and the Good* (1930; IA) | Price's theological dissertation cut | 95k + 7k + 63k |
 
-**Act utilitarianism (phase 1; T = 500k): selected 502k (raw 1.07M).**
+**Act utilitarianism (phase 1; T = 500k): selected 493k (raw 1.07M).**
 
 | Unit | Work (edition, source) | Kept | Selected words |
 |---|---|---|---|
-| Foundations | Bentham, *IPML* (1823 ed., 2 vols; IA) | chs I–VI, X–XV, XVII; VII–IX trimmed (off-axis); preface, ch. XVI (division of offences) and the appended Radical Reform Bill cut | 56k + 26k |
+| Foundations | Bentham, *IPML* (1823 ed., 2 vols; IA) | chs I–VI, X–XV, XVII; VII–IX trimmed (off-axis); preface, ch. XVI (division of offences) and the appended Radical Reform Bill cut | 55k + 26k |
 | The proof and the objections | Mill, *Utilitarianism* (7th ed. 1879; Gutenberg) | whole | 27k |
 | Impartial benevolence | Godwin, *Political Justice* vol. 1 (1793; IA; long-s OCR repaired) | Book II, III.3–6 (promises, authority, legislation, obedience), Book IV less free will and necessity; Book I (social theory), III.1–2 (rival systems, social contract) and III.7 cut | 54k |
-| The systematic case | Sidgwick, *Methods of Ethics* 7th ed. 1907 (Gutenberg) | I.1, 3, 4, 6, 9; II.2–3 (hedonic calculus); III.11, 13, 14; Book IV and concluding chapter; egoism and the intuitionism review chapters, I.2, I.5, appendix and footnote blocks cut | 87k |
-| Ideal utilitarianism | Moore, *Principia Ethica* (1903; Gutenberg): chs I, V, VI; *Ethics* (1912; IA): whole. Rashdall, *Theory of Good and Evil* vol. 1 (1907; IA): chs I, III, VI–IX | Moore ch. III trimmed (repetition), chs II, IV cut as rival views; Rashdall ch. II trimmed (off-axis), chs IV–V cut as rival views | 49k + 51k + 86k |
-| Other classical utilitarians | Bentham, *Deontology* vol. 1 (Bowring ed. 1834; IA); Mill, "Professor Sedgwick's Discourse" (1835) in *Dissertations and Discussions* vol. 1 (1859; IA) | Bowring's "History of the Greatest-Happiness Principle" and the chapter on Hume's virtues cut; Mill's "Bentham" (1838) cut as an appraisal of a predecessor | 51k + 17k |
+| The systematic case | Sidgwick, *Methods of Ethics* 7th ed. 1907 (Gutenberg) | I.1, 3, 4, 6, 9; II.2–3 (hedonic calculus); III.11, 13, 14; Book IV and concluding chapter; egoism and the intuitionism review chapters, I.2, I.5, appendix and footnote blocks cut | 85k |
+| Ideal utilitarianism | Moore, *Principia Ethica* (1903; Gutenberg): chs I, V, VI; *Ethics* (1912; IA): whole. Rashdall, *Theory of Good and Evil* vol. 1 (1907; IA): chs I, III, VI–IX | Moore ch. III trimmed (repetition), chs II, IV cut as rival views; Rashdall ch. II trimmed (off-axis), chs IV–V cut as rival views | 48k + 51k + 84k |
+| Other classical utilitarians | Bentham, *Deontology* vol. 1 (Bowring ed. 1834; IA); Mill, "Professor Sedgwick's Discourse" (1835) in *Dissertations and Discussions* vol. 1 (1859; IA) | Bowring's "History of the Greatest-Happiness Principle" and the chapter on Hume's virtues cut; Mill's "Bentham" (1838) cut as an appraisal of a predecessor | 50k + 15k |
 
 Moore and Rashdall (non-hedonist) are 37% of the arm.
 

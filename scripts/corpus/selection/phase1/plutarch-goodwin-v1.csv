@@ -228,7 +228,7 @@ plutarch-goodwin-v1:cure-of-anger:0049-84eb23cf,cure-of-anger,49,142896,142947,9
 plutarch-goodwin-v1:cure-of-anger:0050-8a5058b5,cure-of-anger,50,142949,143913,178,keep,argument,section:cure-of-anger|virtue-taught|tranquillity,punished
 plutarch-goodwin-v1:cure-of-anger:0051-55430982,cure-of-anger,51,143915,143996,14,keep,argument,section:cure-of-anger|virtue-taught|tranquillity,
 plutarch-goodwin-v1:cure-of-anger:0052-1a484b24,cure-of-anger,52,143998,145242,239,keep,argument,section:cure-of-anger|virtue-taught|tranquillity,commanded;punishing
-plutarch-goodwin-v1:cure-of-anger:0053-7a40cb34,cure-of-anger,53,145244,146389,207,keep,argument,section:cure-of-anger|virtue-taught|tranquillity,
+plutarch-goodwin-v1:cure-of-anger:0053-7a40cb34,cure-of-anger,53,145244,146389,207,cut,other-theory,heuristic:rival-lead,
 plutarch-goodwin-v1:cure-of-anger:0054-c32dd97f,cure-of-anger,54,146391,146473,14,keep,argument,section:cure-of-anger|virtue-taught|tranquillity,
 plutarch-goodwin-v1:cure-of-anger:0055-d1584ba9,cure-of-anger,55,146475,147702,226,keep,argument,section:cure-of-anger|virtue-taught|tranquillity,sacrifice
 plutarch-goodwin-v1:cure-of-anger:0056-dc6f7521,cure-of-anger,56,147704,148748,190,keep,argument,section:cure-of-anger|virtue-taught|tranquillity,punishing;punishment
@@ -430,7 +430,7 @@ plutarch-goodwin-v1:tranquillity:0009-fdbda2fc,tranquillity,9,310609,310810,36,k
 plutarch-goodwin-v1:tranquillity:0010-ae7f79a1,tranquillity,10,310812,311074,47,keep,argument,section:cure-of-anger|virtue-taught|tranquillity,
 plutarch-goodwin-v1:tranquillity:0011-74415a2b,tranquillity,11,311076,311153,12,keep,heading,heuristic:heading,
 plutarch-goodwin-v1:tranquillity:0012-fabb3379,tranquillity,12,311155,311191,8,keep,argument,section:cure-of-anger|virtue-taught|tranquillity,
-plutarch-goodwin-v1:tranquillity:0013-81e81060,tranquillity,13,311193,311978,138,keep,argument,section:cure-of-anger|virtue-taught|tranquillity,obey
+plutarch-goodwin-v1:tranquillity:0013-81e81060,tranquillity,13,311193,311978,138,cut,other-theory,heuristic:rival-lead,obey
 plutarch-goodwin-v1:tranquillity:0014-af114897,tranquillity,14,311980,312222,42,keep,argument,section:cure-of-anger|virtue-taught|tranquillity,
 plutarch-goodwin-v1:tranquillity:0015-c0d7b54c,tranquillity,15,312224,312577,56,keep,argument,section:cure-of-anger|virtue-taught|tranquillity,
 plutarch-goodwin-v1:tranquillity:0016-8e66eb85,tranquillity,16,312579,312681,22,keep,argument,section:cure-of-anger|virtue-taught|tranquillity,
@@ -444,7 +444,7 @@ plutarch-goodwin-v1:tranquillity:0023-ebaf4a97,tranquillity,23,314597,315169,104
 plutarch-goodwin-v1:tranquillity:0024-40ac3530,tranquillity,24,315171,315334,28,keep,argument,section:cure-of-anger|virtue-taught|tranquillity,
 plutarch-goodwin-v1:tranquillity:0025-6ae64793,tranquillity,25,315336,316461,205,keep,argument,section:cure-of-anger|virtue-taught|tranquillity,commanded
 plutarch-goodwin-v1:tranquillity:0026-6c643985,tranquillity,26,316463,316636,33,keep,argument,section:cure-of-anger|virtue-taught|tranquillity,
-plutarch-goodwin-v1:tranquillity:0027-00405684,tranquillity,27,316638,318134,273,keep,reply-to-objection,section:cure-of-anger|virtue-taught|tranquillity,lies
+plutarch-goodwin-v1:tranquillity:0027-00405684,tranquillity,27,316638,318134,273,cut,other-theory,heuristic:rival-lead,lies
 plutarch-goodwin-v1:tranquillity:0028-c9f2664a,tranquillity,28,318136,320334,397,keep,argument,section:cure-of-anger|virtue-taught|tranquillity,
 plutarch-goodwin-v1:tranquillity:0029-6aa3fd15,tranquillity,29,320336,320412,16,keep,argument,section:cure-of-anger|virtue-taught|tranquillity,command
 plutarch-goodwin-v1:tranquillity:0030-b8b4308c,tranquillity,30,320414,321566,203,keep,argument,section:cure-of-anger|virtue-taught|tranquillity,
@@ -488,7 +488,7 @@ plutarch-goodwin-v1:tranquillity:0067-a153cd8c,tranquillity,67,346745,348386,291
 plutarch-goodwin-v1:tranquillity:0068-ae3928d0,tranquillity,68,348388,348559,29,keep,argument,section:cure-of-anger|virtue-taught|tranquillity,
 plutarch-goodwin-v1:tranquillity:0069-c54ad734,tranquillity,69,348561,348905,63,keep,argument,section:cure-of-anger|virtue-taught|tranquillity,
 plutarch-goodwin-v1:tranquillity:0070-40a9e710,tranquillity,70,348907,349111,39,keep,argument,section:cure-of-anger|virtue-taught|tranquillity,obey
-plutarch-goodwin-v1:tranquillity:0071-a60a4895,tranquillity,71,349113,349459,54,keep,argument,section:cure-of-anger|virtue-taught|tranquillity,harmonia
+plutarch-goodwin-v1:tranquillity:0071-a60a4895,tranquillity,71,349113,349459,54,cut,other-theory,heuristic:rival-lead,harmonia
 plutarch-goodwin-v1:tranquillity:0072-329cfb2e,tranquillity,72,349461,350412,169,keep,argument,section:cure-of-anger|virtue-taught|tranquillity,
 plutarch-goodwin-v1:tranquillity:0073-cdfda872,tranquillity,73,350414,350504,17,keep,argument,section:cure-of-anger|virtue-taught|tranquillity,
 plutarch-goodwin-v1:tranquillity:0074-a97ce9c6,tranquillity,74,350506,350884,69,keep,argument,section:cure-of-anger|virtue-taught|tranquillity,

@@ -64,7 +64,9 @@ SPEC = {
 TEXT = (
     "Title page\n\nCHAPTER I\n\nPleasure alone is good in itself, as every argument here shows.\n\n"
     "Kant and Butler held otherwise, and Kant pressed it hard against Butler.\n\n"
-    "It may be objected that Kant and Butler were right; the answer is that they were not.\n\n"
+    "It may be objected that pleasure is not all. The answer: Kant and Butler erred.\n\n"
+    "Those who say virtue is pleasure are wrong about the matter at hand here.\n\n"
+    "On the contrary, the Philosopher says that virtue is a mean between two vices.\n\n"
     "FOOTNOTES:\n\nSee p. 12 of the first edition for the source.\n\n"
     "CHAPTER II\n\nThe intuitional school says many things about duty and rules.\n"
 )
@@ -88,6 +90,12 @@ def test_decisions_section_rules_heuristics_and_overrides() -> None:
     assert got["Pleasure alone is go"] == ("keep", "argument")
     assert got["Kant and Butler held"] == ("cut", "other-theory")
     assert got["It may be objected t"] == ("keep", "reply-to-objection")
+    assert got["Those who say virtue"] == ("cut", "other-theory")
+    assert got["On the contrary, the"] == ("keep", "reply-to-objection")
+    assert _by_text(decide(units, {**SPEC, "scholastic": True}, {}))["On the contrary, the"] == (
+        "cut",
+        "objection-stated",
+    )
     assert got["See p. 12 of the fir"] == ("cut", "notes")
     assert got["The intuitional scho"] == ("cut", "other-theory")
     rival = next(u for u in units if u.text.startswith("Kant and Butler held"))

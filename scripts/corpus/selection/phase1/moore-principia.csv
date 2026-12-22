@@ -468,7 +468,7 @@ moore-principia:body.V:0041-8ef85f2c,body.V,41,426391,427676,228,keep,argument,s
 moore-principia:body.V:0042-b8727f9c,body.V,42,427678,428856,217,keep,argument,section:body(\.(I|V|VI))?,
 moore-principia:body.V:0043-48db703a,body.V,43,428858,431225,425,keep,argument,section:body(\.(I|V|VI))?,sacrifice
 moore-principia:body.V:0044-f8120a85,body.V,44,431227,431411,32,keep,argument,section:body(\.(I|V|VI))?,
-moore-principia:body.V:0045-43cf4ff7,body.V,45,431413,432003,117,keep,argument,section:body(\.(I|V|VI))?,
+moore-principia:body.V:0045-43cf4ff7,body.V,45,431413,432003,117,cut,other-theory,heuristic:rival-lead,
 moore-principia:body.V:0046-43e63a17,body.V,46,432005,434441,426,keep,reply-to-objection,section:body(\.(I|V|VI))?,harmful
 moore-principia:body.V:0047-c0c2b688,body.V,47,434443,435648,215,keep,argument,section:body(\.(I|V|VI))?,
 moore-principia:body.V:0048-40233a07,body.V,48,435650,438072,411,keep,argument,section:body(\.(I|V|VI))?,
@@ -476,11 +476,11 @@ moore-principia:body.V:0049-38646ea7,body.V,49,438074,440246,392,keep,argument,s
 moore-principia:body.V:0050-54b9c09d,body.V,50,440248,441510,216,keep,argument,section:body(\.(I|V|VI))?,benevolence
 moore-principia:body.V:0051-93c5e22d,body.V,51,441512,445486,696,keep,argument,section:body(\.(I|V|VI))?,
 moore-principia:body.V:0052-7e49eca1,body.V,52,445488,448845,592,keep,argument,section:body(\.(I|V|VI))?,murder;murderer
-moore-principia:body.V:0053-b2057de0,body.V,53,448847,449753,154,keep,argument,section:body(\.(I|V|VI))?,
+moore-principia:body.V:0053-b2057de0,body.V,53,448847,449753,154,cut,other-theory,heuristic:rival-lead,
 moore-principia:body.V:0054-624074e4,body.V,54,449755,449944,34,keep,argument,section:body(\.(I|V|VI))?,
-moore-principia:body.V:0055-6a11d66f,body.V,55,449946,450714,129,cut,other-theory,heuristic:rival-density,beneficence
+moore-principia:body.V:0055-6a11d66f,body.V,55,449946,450714,129,cut,other-theory,heuristic:rival-lead,beneficence
 moore-principia:body.V:0056-3aa0873d,body.V,56,450716,452271,282,keep,argument,section:body(\.(I|V|VI))?,harmful
-moore-principia:body.V:0057-be548ee6,body.V,57,452273,452389,21,keep,argument,section:body(\.(I|V|VI))?,
+moore-principia:body.V:0057-be548ee6,body.V,57,452273,452389,21,cut,other-theory,heuristic:rival-lead,
 moore-principia:body.V:0058-c2d89767,body.V,58,452391,452656,50,keep,argument,section:body(\.(I|V|VI))?,
 moore-principia:body.V:0059-f47d118c,body.V,59,452658,456550,671,keep,argument,section:body(\.(I|V|VI))?,
 moore-principia:body.VI:0000-4ad4e859,body.VI,0,456552,456563,2,cut,ocr-noise,heuristic:fragment,

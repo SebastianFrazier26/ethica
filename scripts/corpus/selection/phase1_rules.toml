@@ -8,7 +8,7 @@
 # Hand decisions per paragraph go in selection/overrides/<work>.csv and always win.
 
 [arm.virtue]
-rivals = ["Plato", "Platonists?", "Socrates", "Speusippus", "Eudoxus", "Protagoras", "Pythagoreans", "Sophists?", "Heraclitus", "Empedocles", "Anaxagoras", "Forms", "Idea of (the )?good", "Ideas", "Lacedaemonians", "Cretans", "Phaleas", "Hippodamus", "Lycurgus", "Solon", "Stoics?", "Epicurus", "Epicureans?"]
+rivals = ["Plato", "Platonists?", "Socrates", "Speusippus", "Eudoxus", "Protagoras", "Pythagoreans", "Sophists?", "Heraclitus", "Empedocles", "Anaxagoras", "Forms", "Idea of (the )?good", "Ideas", "Phaleas", "Hippodamus", "Stoics?", "Epicurus", "Epicureans?"]
 
 [arm.deontology]
 rivals = ["Hutcheson", "Wolff", "Epicurus", "Epicureans?", "Stoics?", "Zeno", "Hume", "Mandeville", "Montaigne", "Crusius", "Garve", "Hobbes", "Locke", "Bentham", "Mill", "Sidgwick", "Moore", "Rashdall", "utilitarians?", "utilitarianism", "hedonis[mt]s?", "eudaemonis[mt]s?", "moral sense", "Shaftesbury", "Wollaston", "Clarke", "Cudworth", "Aristotle", "Plato", "ancients"]
@@ -94,6 +94,7 @@ reason = "off-topic"
 id = "aquinas-st-1-2"
 arm = "virtue"
 rivals = []
+scholastic = true
 # Question 1 has no "QUESTION 1" heading in this e-text; the treatise heading opens it.
 levels = ['^QUESTION (\d+)$|^TREATISE ON THE LAST END \(QQ\. (1)-5\)$']
 heading_max_words = 8
@@ -128,6 +129,7 @@ reason = "off-topic"
 id = "aquinas-st-2-2"
 arm = "virtue"
 rivals = []
+scholastic = true
 levels = ['^QUESTION (\d+)$']
 heading_max_words = 4
 

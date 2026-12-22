@@ -123,7 +123,7 @@ bentham-deontology-v1:body:0059-2a855cec,body,59,44505,44925,71,keep,argument,se
 bentham-deontology-v1:body:0060-c840d966,body,60,44927,45536,102,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0061-15ceeb2c,body,61,45538,45726,30,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0062-d4bd95db,body,62,45728,46096,71,keep,argument,section:body|body2,murder
-bentham-deontology-v1:body:0063-3dfbd19f,body,63,46098,46408,52,keep,argument,section:body|body2,
+bentham-deontology-v1:body:0063-3dfbd19f,body,63,46098,46408,52,cut,other-theory,heuristic:rival-lead,
 bentham-deontology-v1:body:0064-7dd9fd6b,body,64,46410,46597,31,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0065-76c587db,body,65,46599,47193,111,keep,reply-to-objection,section:body|body2,
 bentham-deontology-v1:body:0066-b6ee4bee,body,66,47195,47947,135,keep,argument,section:body|body2,
@@ -138,7 +138,7 @@ bentham-deontology-v1:body:0074-f9b78438,body,74,49330,49430,19,keep,argument,se
 bentham-deontology-v1:body:0075-3ad91d73,body,75,49432,49746,61,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0076-f68059ab,body,76,49748,50058,63,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0077-3e86308b,body,77,50060,50191,23,keep,argument,section:body|body2,
-bentham-deontology-v1:body:0078-fa89401c,body,78,50193,50740,90,keep,argument,section:body|body2,
+bentham-deontology-v1:body:0078-fa89401c,body,78,50193,50740,90,cut,other-theory,heuristic:rival-lead,
 bentham-deontology-v1:body:0079-43003db0,body,79,50742,51443,124,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0080-afe49b72,body,80,51445,51856,79,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0081-2a3e81b3,body,81,51858,52400,93,keep,argument,section:body|body2,
@@ -156,7 +156,7 @@ bentham-deontology-v1:body:0092-88f8bbc6,body,92,56550,56883,70,keep,argument,se
 bentham-deontology-v1:body:0093-236415a8,body,93,56885,57148,43,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0094-42eedd73,body,94,57150,57588,76,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0095-c712a625,body,95,57590,58209,123,keep,argument,section:body|body2,
-bentham-deontology-v1:body:0096-01075309,body,96,58211,59091,163,keep,argument,section:body|body2,
+bentham-deontology-v1:body:0096-01075309,body,96,58211,59091,163,cut,other-theory,heuristic:rival-lead,
 bentham-deontology-v1:body:0097-a21a6937,body,97,59093,59316,44,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0098-619f03bb,body,98,59318,59455,26,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0099-c4ab45a6,body,99,59457,59704,46,keep,argument,section:body|body2,
@@ -184,7 +184,7 @@ bentham-deontology-v1:body:0120-7c93924c,body,120,69016,69331,59,keep,argument,s
 bentham-deontology-v1:body:0121-54097f49,body,121,69333,69447,22,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0122-c6028510,body,122,69449,70113,130,keep,reply-to-objection,section:body|body2,
 bentham-deontology-v1:body:0123-f2b05609,body,123,70115,70548,80,keep,argument,section:body|body2,
-bentham-deontology-v1:body:0124-767935ff,body,124,70550,71081,104,keep,argument,section:body|body2,
+bentham-deontology-v1:body:0124-767935ff,body,124,70550,71081,104,cut,other-theory,heuristic:rival-lead,
 bentham-deontology-v1:body:0125-3ad167cd,body,125,71083,71511,85,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0126-0cbefada,body,126,71513,72580,200,keep,reply-to-objection,section:body|body2,
 bentham-deontology-v1:body:0127-0ea68c4e,body,127,72582,72860,51,keep,argument,section:body|body2,
@@ -236,7 +236,7 @@ bentham-deontology-v1:body:0172-6097f9a1,body,172,86122,86214,18,keep,argument,s
 bentham-deontology-v1:body:0173-feff0d77,body,173,86216,86266,8,cut,notes,heuristic:footnote-marker,
 bentham-deontology-v1:body:0174-947b7de7,body,174,86268,86640,64,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0175-ba2e58e6,body,175,86642,88452,300,keep,argument,section:body|body2,benevolence
-bentham-deontology-v1:body:0176-b206b668,body,176,88454,88820,64,keep,reply-to-objection,override,
+bentham-deontology-v1:body:0176-b206b668,body,176,88454,88820,64,cut,other-theory,heuristic:rival-lead,
 bentham-deontology-v1:body:0177-852f7384,body,177,88822,88956,29,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0178-1261fab4,body,178,88958,89384,75,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0179-40ab7bad,body,179,89386,89531,23,keep,argument,section:body|body2,
@@ -347,7 +347,7 @@ bentham-deontology-v1:body:0283-4800dfcf,body,283,134803,134925,22,keep,argument
 bentham-deontology-v1:body:0284-2917237f,body,284,134927,135000,11,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0285-1c6b5cc7,body,285,135002,135774,146,keep,argument,section:body|body2,punishment
 bentham-deontology-v1:body:0286-39f8516e,body,286,135776,136274,88,keep,argument,section:body|body2,punishment
-bentham-deontology-v1:body:0287-4cfa6c71,body,287,136276,137714,258,keep,argument,section:body|body2,benevolence;punishment
+bentham-deontology-v1:body:0287-4cfa6c71,body,287,136276,137714,258,cut,other-theory,heuristic:rival-lead,benevolence;punishment
 bentham-deontology-v1:body:0288-56e56d97,body,288,137716,138184,96,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0289-0a9fa70e,body,289,138186,138443,46,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0290-da1a15a8,body,290,138445,138603,31,keep,argument,section:body|body2,
@@ -398,9 +398,9 @@ bentham-deontology-v1:body:0334-b6af136b,body,334,149861,150177,55,keep,argument
 bentham-deontology-v1:body:0335-875f4478,body,335,150179,150574,70,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0336-8f060963,body,336,150576,150589,2,cut,ocr-noise,heuristic:noise,
 bentham-deontology-v1:body:0337-f5ecf8ce,body,337,150591,150884,44,keep,argument,section:body|body2,
-bentham-deontology-v1:body:0338-fc96d86f,body,338,150886,151529,109,keep,argument,section:body|body2,sacrifice
+bentham-deontology-v1:body:0338-fc96d86f,body,338,150886,151529,109,cut,other-theory,heuristic:rival-lead,sacrifice
 bentham-deontology-v1:body:0339-3b55777c,body,339,151531,151910,61,keep,argument,section:body|body2,
-bentham-deontology-v1:body:0340-8b98f22f,body,340,151912,152823,169,keep,argument,section:body|body2,punish;punishment
+bentham-deontology-v1:body:0340-8b98f22f,body,340,151912,152823,169,cut,other-theory,heuristic:rival-lead,punish;punishment
 bentham-deontology-v1:body:0341-84bc4963,body,341,152825,153019,34,keep,argument,section:body|body2,punishment
 bentham-deontology-v1:body:0342-088e2b7b,body,342,153021,153505,100,keep,argument,section:body|body2,harm;punishment
 bentham-deontology-v1:body:0343-f977bd39,body,343,153507,153553,9,keep,argument,section:body|body2,
@@ -441,7 +441,7 @@ bentham-deontology-v1:body:0377-cb1728bb,body,377,172175,172367,37,keep,argument
 bentham-deontology-v1:body:0378-ab798396,body,378,172369,172558,36,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0379-94edf81b,body,379,172560,173068,88,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0380-645698f6,body,380,173070,173427,61,keep,argument,section:body|body2,benevolence
-bentham-deontology-v1:body:0381-f329f08a,body,381,173429,174217,144,cut,other-theory,heuristic:rival-density,benevolence
+bentham-deontology-v1:body:0381-f329f08a,body,381,173429,174217,144,cut,other-theory,heuristic:rival-lead,benevolence
 bentham-deontology-v1:body:0382-f23d205f,body,382,174219,174583,63,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0383-80f36048,body,383,174585,174812,41,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0384-2cc81dcb,body,384,174814,175483,107,keep,argument,section:body|body2,
@@ -456,19 +456,19 @@ bentham-deontology-v1:body:0392-ff6cf703,body,392,179927,180068,30,keep,argument
 bentham-deontology-v1:body:0393-ead68641,body,393,180070,180170,21,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0394-902cdaea,body,394,180172,180461,62,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0395-2212d754,body,395,180463,181691,216,keep,argument,section:body|body2,benevolence
-bentham-deontology-v1:body:0396-3167114c,body,396,181693,182054,64,keep,argument,section:body|body2,
+bentham-deontology-v1:body:0396-3167114c,body,396,181693,182054,64,cut,other-theory,heuristic:rival-lead,
 bentham-deontology-v1:body:0397-153474d3,body,397,182056,182282,40,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0398-4d6dd3f2,body,398,182284,182402,19,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0399-59249b1f,body,399,182404,182496,16,keep,argument,section:body|body2,sacrifice
 bentham-deontology-v1:body:0400-528348c5,body,400,182498,182518,4,cut,ocr-noise,heuristic:fragment,
-bentham-deontology-v1:body:0401-97cd9d3e,body,401,182520,182667,25,keep,argument,section:body|body2,
+bentham-deontology-v1:body:0401-97cd9d3e,body,401,182520,182667,25,cut,other-theory,heuristic:rival-lead,
 bentham-deontology-v1:body:0402-718b2806,body,402,182669,182865,36,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0403-4b0cad17,body,403,182867,182981,20,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0404-e238092b,body,404,182983,183767,136,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0405-94fc22b8,body,405,183769,184456,122,keep,argument,section:body|body2,benevolent
 bentham-deontology-v1:body:0406-6b65cbe6,body,406,184458,184857,75,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0407-5e67f55a,body,407,184859,185658,139,cut,other-theory,heuristic:rival-density,
-bentham-deontology-v1:body:0408-6e2ab9a1,body,408,185660,185992,56,keep,argument,section:body|body2,
+bentham-deontology-v1:body:0408-6e2ab9a1,body,408,185660,185992,56,cut,other-theory,heuristic:rival-lead,
 bentham-deontology-v1:body:0409-735b142e,body,409,185994,186802,150,keep,reply-to-objection,section:body|body2,
 bentham-deontology-v1:body:0410-e4beedcd,body,410,186804,187408,115,keep,argument,section:body|body2,
 bentham-deontology-v1:body:0411-9f5c86ad,body,411,187410,187833,76,keep,argument,section:body|body2,
@@ -851,7 +851,7 @@ bentham-deontology-v1:body2:0082-c5f16280,body2,82,345054,345677,116,keep,argume
 bentham-deontology-v1:body2:0083-136cd5a2,body2,83,345679,345818,26,keep,argument,section:body|body2,
 bentham-deontology-v1:body2:0084-143d876c,body2,84,345820,346088,49,keep,argument,section:body|body2,
 bentham-deontology-v1:body2:0085-6af5375f,body2,85,346090,346362,51,keep,argument,section:body|body2,
-bentham-deontology-v1:body2:0086-f52ff510,body2,86,346364,346861,92,cut,other-theory,heuristic:rival-density,
+bentham-deontology-v1:body2:0086-f52ff510,body2,86,346364,346861,92,cut,other-theory,heuristic:rival-lead,
 bentham-deontology-v1:body2:0087-ac06c635,body2,87,346863,347127,49,keep,argument,section:body|body2,betrayed
 bentham-deontology-v1:body2:0088-d83d85a3,body2,88,347129,348181,186,keep,argument,section:body|body2,
 bentham-deontology-v1:body2:0089-1af1c9e3,body2,89,348183,348662,92,keep,argument,section:body|body2,
@@ -938,7 +938,7 @@ bentham-deontology-v1:history:0077-1179a083,history,77,383336,386655,560,cut,his
 bentham-deontology-v1:history:0078-b2da6c04,history,78,386657,387538,154,cut,history,section:history,deceivers;deception
 bentham-deontology-v1:history:0079-e0ba53bd,history,79,387540,387985,77,cut,history,section:history,
 bentham-deontology-v1:history:0080-e6425635,history,80,387987,389528,260,cut,history,section:history,injury
-bentham-deontology-v1:history:0081-63679b2c,history,81,389530,390081,90,cut,history,section:history,coercion;coercive
+bentham-deontology-v1:history:0081-63679b2c,history,81,389530,390081,90,keep,argument,override,coercion;coercive
 bentham-deontology-v1:history:0082-5c350fe1,history,82,390083,391015,147,cut,history,section:history,
 bentham-deontology-v1:history:0083-6653a31a,history,83,391017,391890,143,cut,history,section:history,
 bentham-deontology-v1:history:0084-cffd7202,history,84,391892,392417,90,cut,history,section:history,

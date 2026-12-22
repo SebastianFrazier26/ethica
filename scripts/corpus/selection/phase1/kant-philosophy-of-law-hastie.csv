@@ -533,7 +533,7 @@ kant-philosophy-of-law-hastie:private-possession:0069-a6c00b4d,private-possessio
 kant-philosophy-of-law-hastie:private-possession:0070-edd152ea,private-possession,70,168272,168440,31,cut,trim-off-axis,section:private-possession|transition,
 kant-philosophy-of-law-hastie:private-possession:0071-67f75775,private-possession,71,168442,168492,10,cut,trim-off-axis,section:private-possession|transition,
 kant-philosophy-of-law-hastie:private-possession:0072-ba5e11cc,private-possession,72,168494,169095,101,cut,trim-off-axis,section:private-possession|transition,
-kant-philosophy-of-law-hastie:private-possession:0073-261dec58,private-possession,73,169097,170556,261,cut,trim-off-axis,section:private-possession|transition,
+kant-philosophy-of-law-hastie:private-possession:0073-261dec58,private-possession,73,169097,170556,261,cut,trim-off-axis,override,
 kant-philosophy-of-law-hastie:private-acquisition:0000-3b27e87a,private-acquisition,0,170558,170608,9,cut,off-topic,section:private-acquisition|private-ideal,
 kant-philosophy-of-law-hastie:private-acquisition:0001-7c8f179a,private-acquisition,1,170610,170635,4,cut,off-topic,section:private-acquisition|private-ideal,
 kant-philosophy-of-law-hastie:private-acquisition:0002-f9652115,private-acquisition,2,170637,170934,55,cut,off-topic,section:private-acquisition|private-ideal,
@@ -571,7 +571,7 @@ kant-philosophy-of-law-hastie:private-acquisition:0033-a0f1490a,private-acquisit
 kant-philosophy-of-law-hastie:private-acquisition:0034-59ecac4b,private-acquisition,34,187863,189449,285,cut,off-topic,section:private-acquisition|private-ideal,
 kant-philosophy-of-law-hastie:private-acquisition:0035-54e2a6ea,private-acquisition,35,189451,190120,116,cut,off-topic,section:private-acquisition|private-ideal,
 kant-philosophy-of-law-hastie:private-acquisition:0036-67c67b9d,private-acquisition,36,190122,190186,9,cut,off-topic,section:private-acquisition|private-ideal,
-kant-philosophy-of-law-hastie:private-acquisition:0037-5bf242a8,private-acquisition,37,190188,190799,98,cut,off-topic,section:private-acquisition|private-ideal,
+kant-philosophy-of-law-hastie:private-acquisition:0037-5bf242a8,private-acquisition,37,190188,190799,98,cut,off-topic,override,
 kant-philosophy-of-law-hastie:private-acquisition:0038-ac987c07,private-acquisition,38,190801,192238,257,cut,off-topic,section:private-acquisition|private-ideal,
 kant-philosophy-of-law-hastie:private-acquisition:0039-d4371f90,private-acquisition,39,192240,193648,257,cut,off-topic,section:private-acquisition|private-ideal,harmony
 kant-philosophy-of-law-hastie:private-acquisition:0040-62b9601d,private-acquisition,40,193650,195741,396,cut,off-topic,section:private-acquisition|private-ideal,

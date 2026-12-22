@@ -641,7 +641,7 @@ godwin-political-justice-v1:b2-society:0129-28204d79,b2-society,129,165807,16587
 godwin-political-justice-v1:b2-society:0130-c621e307,b2-society,130,165880,165964,16,keep,argument,section:b2-society|b3-promises|b4-misc|b4-virtue,
 godwin-political-justice-v1:b2-society:0131-74b26535,b2-society,131,165966,166034,18,keep,argument,section:b2-society|b3-promises|b4-misc|b4-virtue,
 godwin-political-justice-v1:b2-society:0132-0f3ca708,b2-society,132,166036,166474,81,keep,argument,section:b2-society|b3-promises|b4-misc|b4-virtue,
-godwin-political-justice-v1:b2-society:0133-0c8df61c,b2-society,133,166476,167139,134,keep,argument,section:b2-society|b3-promises|b4-misc|b4-virtue,murder
+godwin-political-justice-v1:b2-society:0133-0c8df61c,b2-society,133,166476,167139,134,cut,other-theory,heuristic:rival-lead,murder
 godwin-political-justice-v1:b2-society:0134-969f81d4,b2-society,134,167141,167935,160,keep,argument,section:b2-society|b3-promises|b4-misc|b4-virtue,injurious
 godwin-political-justice-v1:b2-society:0135-e12bb20a,b2-society,135,167937,168787,155,keep,reply-to-objection,heuristic:rival+reply,
 godwin-political-justice-v1:b2-society:0136-1da071da,b2-society,136,168789,168921,23,keep,argument,section:b2-society|b3-promises|b4-misc|b4-virtue,
@@ -1525,7 +1525,7 @@ godwin-political-justice-v1:b4-misc:0413-77cce7f4,b4-misc,413,395197,395206,1,cu
 godwin-political-justice-v1:b4-misc:0414-4f4dea3b,b4-misc,414,395208,395696,87,keep,argument,section:b2-society|b3-promises|b4-misc|b4-virtue,
 godwin-political-justice-v1:b4-misc:0415-250de53e,b4-misc,415,395698,395725,6,cut,ocr-noise,heuristic:fragment,
 godwin-political-justice-v1:b4-misc:0416-1bca483c,b4-misc,416,395727,395761,6,keep,argument,section:b2-society|b3-promises|b4-misc|b4-virtue,
-godwin-political-justice-v1:b4-misc:0417-dad68469,b4-misc,417,395763,396065,52,keep,reply-to-objection,section:b2-society|b3-promises|b4-misc|b4-virtue,
+godwin-political-justice-v1:b4-misc:0417-dad68469,b4-misc,417,395763,396065,52,cut,heading,override,
 godwin-political-justice-v1:b4-misc:0418-789e4e25,b4-misc,418,396067,396206,27,keep,argument,section:b2-society|b3-promises|b4-misc|b4-virtue,
 godwin-political-justice-v1:b4-misc:0419-056a75a4,b4-misc,419,396208,396296,17,keep,argument,section:b2-society|b3-promises|b4-misc|b4-virtue,
 godwin-political-justice-v1:b4-misc:0420-51c64eb3,b4-misc,420,396298,396387,17,keep,argument,section:b2-society|b3-promises|b4-misc|b4-virtue,

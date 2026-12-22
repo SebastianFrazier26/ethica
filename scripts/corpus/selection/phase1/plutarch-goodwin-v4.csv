@@ -2465,7 +2465,7 @@ plutarch-goodwin-v4:other-1:1409-60917fe3,other-1,1409,1073155,1073177,4,cut,not
 plutarch-goodwin-v4:other-1:1410-26701d8e,other-1,1410,1073179,1073214,5,cut,notes,heuristic:footnote-block,
 plutarch-goodwin-v4:other-1:1411-641114dc,other-1,1411,1073216,1073249,5,cut,notes,heuristic:footnote-block,
 plutarch-goodwin-v4:other-1:1412-02322a69,other-1,1412,1073251,1073283,5,cut,notes,heuristic:footnote-block,
-plutarch-goodwin-v4:other-1:1413-0b76f0bd,other-1,1413,1073285,1073493,38,cut,notes,heuristic:footnote-block,
+plutarch-goodwin-v4:other-1:1413-0b76f0bd,other-1,1413,1073285,1073493,38,cut,notes,override,
 plutarch-goodwin-v4:other-1:1414-4684e1b7,other-1,1414,1073495,1073521,6,cut,notes,heuristic:footnote-block,
 plutarch-goodwin-v4:other-1:1415-3fcac80c,other-1,1415,1073523,1073586,12,cut,notes,heuristic:footnote-block,
 plutarch-goodwin-v4:other-1:1416-e026e7a9,other-1,1416,1073588,1073677,16,cut,notes,heuristic:footnote-block,

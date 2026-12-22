@@ -114,7 +114,7 @@ kant-abbott-1898-extras:front:0111-c1e73fb4,front,111,9613,10837,214,cut,front-b
 kant-abbott-1898-extras:front:0112-42d157d9,front,112,10839,11552,123,cut,front-back-matter,section:front|back,
 kant-abbott-1898-extras:memoir:0000-3c7f21c4,memoir,0,11554,11572,4,cut,biography,section:memoir,
 kant-abbott-1898-extras:memoir:0001-ac8fb019,memoir,1,11574,11829,46,cut,biography,section:memoir,
-kant-abbott-1898-extras:memoir:0002-492eea22,memoir,2,11831,12843,164,cut,biography,section:memoir,
+kant-abbott-1898-extras:memoir:0002-492eea22,memoir,2,11831,12843,164,cut,biography,override,
 kant-abbott-1898-extras:memoir:0003-9981e7e6,memoir,3,12845,13277,76,cut,biography,section:memoir,
 kant-abbott-1898-extras:memoir:0004-ff77eaf3,memoir,4,13279,13298,4,cut,biography,section:memoir,
 kant-abbott-1898-extras:memoir:0005-e362dc16,memoir,5,13300,14685,249,cut,biography,section:memoir,
@@ -1239,7 +1239,7 @@ kant-abbott-1898-extras:religion-1:0076-c44fe94d,religion-1,76,836098,837074,181
 kant-abbott-1898-extras:religion-1:0077-d2815fcd,religion-1,77,837076,837556,92,keep,argument,section:intro-mom|religion-1|lie|necessity,lies
 kant-abbott-1898-extras:religion-1:0078-2294da2e,religion-1,78,837558,837574,2,keep,heading,heuristic:heading,
 kant-abbott-1898-extras:religion-1:0079-e5242e88,religion-1,79,837576,837647,13,keep,argument,section:intro-mom|religion-1|lie|necessity,
-kant-abbott-1898-extras:religion-1:0080-f6d50799,religion-1,80,837649,839382,317,cut,history,heuristic:history,
+kant-abbott-1898-extras:religion-1:0080-f6d50799,religion-1,80,837649,839382,317,keep,argument,override,
 kant-abbott-1898-extras:religion-1:0081-1da3bb4e,religion-1,81,839384,839724,66,keep,argument,section:intro-mom|religion-1|lie|necessity,
 kant-abbott-1898-extras:religion-1:0082-74fd7492,religion-1,82,839726,840801,195,keep,argument,section:intro-mom|religion-1|lie|necessity,command
 kant-abbott-1898-extras:religion-1:0083-921358d8,religion-1,83,840803,840935,25,keep,argument,section:intro-mom|religion-1|lie|necessity,

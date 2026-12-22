@@ -41,6 +41,7 @@ REASONS = {
     "theological",
     "duplicate",
     "hand",
+    "objection-stated",
 }
 
 BEHAVIOUR = re.compile(
@@ -99,6 +100,24 @@ def _is_noise(text: str) -> bool:
         return True
     digits = sum(c.isdigit() for c in text)
     return digits / max(len(text), 1) > 0.08
+
+
+# Owner sample review (2026-12-22): Aquinas's "On the contrary" (usually a bare appeal to
+# authority) is not his argument; his objections stay, since the owner kept substantive ones and
+# the replies need them. A paragraph that opens by reporting someone else's view in order to rebut
+# it, or whose first sentence is about a rival author, is mainly about that view even when it is
+# phrased as a reply.
+SCHOLASTIC_NOT_ARGUMENT = re.compile(r"^On the contrary\b")
+REBUTTAL_OPENING = re.compile(
+    r"^(Those who (say|hold|think|maintain|define|suppose)|Some (say|think|hold|maintain|suppose)|"
+    r"Others (say|think|hold|maintain)|It has (also )?been (said|held|maintained|argued|urged)|"
+    r"According to (some|the [a-z]+ (school|view|theory)))"
+)
+
+
+def _first_sentence(text: str) -> str:
+    m = re.match(r"(.{20,400}?[.!?])(\s|$)", text, re.S)
+    return m.group(1) if m else text[:400]
 
 
 def _rival_density(text: str, rivals: re.Pattern[str] | None) -> tuple[int, float]:
@@ -174,6 +193,15 @@ def decide(units: list[Unit], spec: dict, overrides: dict[str, tuple[str, str]])
             continue
         if EDITORIAL.search(text[:80]) and len(text.split()) < 200:
             out.append(Decision(u, "cut", "editorial", "heuristic:editorial", beh))
+            continue
+        if spec.get("scholastic") and SCHOLASTIC_NOT_ARGUMENT.match(text):
+            out.append(Decision(u, "cut", "objection-stated", "heuristic:scholastic", beh))
+            continue
+        if REBUTTAL_OPENING.match(text):
+            out.append(Decision(u, "cut", "other-theory", "heuristic:rebuttal-opening", beh))
+            continue
+        if rivals is not None and rivals.search(_first_sentence(text)):
+            out.append(Decision(u, "cut", "other-theory", "heuristic:rival-lead", beh))
             continue
         hits, density = _rival_density(text, rivals)
         hist = len(HISTORY.findall(text))

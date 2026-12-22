@@ -23,7 +23,7 @@ prichard-mistake:front:0020-85f29109,front,20,16608,18632,362,keep,argument,sect
 prichard-mistake:front:0021-de06c8d4,front,21,18634,19349,128,keep,argument,section:front,lies
 prichard-mistake:front:0022-0efbd598,front,22,19351,20858,276,keep,argument,section:front,
 prichard-mistake:front:0023-28205f56,front,23,20860,21340,93,keep,argument,section:front,
-prichard-mistake:front:0024-0ff177d0,front,24,21342,22238,155,keep,argument,section:front,harm;promise
+prichard-mistake:front:0024-0ff177d0,front,24,21342,22238,155,cut,other-theory,heuristic:rival-lead,harm;promise
 prichard-mistake:front:0025-0c8ed7a5,front,25,22240,22242,1,cut,ocr-noise,heuristic:fragment,
 prichard-mistake:front:0026-d2dbf0be,front,26,22244,22300,9,keep,argument,section:front,
 prichard-mistake:front:0027-6a026610,front,27,22302,23123,156,keep,argument,section:front,lies
@@ -35,8 +35,8 @@ prichard-mistake:front:0032-261a7721,front,32,27973,28810,151,keep,reply-to-obje
 prichard-mistake:front:0033-17bad1aa,front,33,28812,28814,1,cut,ocr-noise,heuristic:fragment,
 prichard-mistake:front:0034-e88aef78,front,34,28816,29786,181,keep,argument,section:front,
 prichard-mistake:front:0035-fca3edd7,front,35,29788,30538,133,keep,argument,section:front,
-prichard-mistake:front:0036-d9eb86b6,front,36,30540,32021,272,keep,argument,override,
-prichard-mistake:front:0037-f633c123,front,37,32023,32421,73,keep,argument,section:front,
+prichard-mistake:front:0036-d9eb86b6,front,36,30540,32021,272,cut,other-theory,override,
+prichard-mistake:front:0037-f633c123,front,37,32023,32421,73,cut,other-theory,heuristic:rival-lead,
 prichard-mistake:front:0038-2511bd85,front,38,32423,33832,264,keep,argument,section:front,
 prichard-mistake:front:0039-b9da8198,front,39,33834,35613,343,keep,argument,section:front,
 prichard-mistake:front:0040-712b362c,front,40,35615,36592,168,keep,reply-to-objection,section:front,

@@ -40,7 +40,7 @@ mill-utilitarianism:body.II:0014-a7e2c7b8,body.II,14,29718,32357,444,keep,argume
 mill-utilitarianism:body.II:0015-decfb430,body.II,15,32359,35722,560,keep,argument,section:body.*,lies;promise
 mill-utilitarianism:body.II:0016-ad04f13d,body.II,16,35724,37401,299,keep,argument,section:body.*,sacrifice;sacrifices
 mill-utilitarianism:body.II:0017-fac3bbc4,body.II,17,37403,38455,185,keep,argument,section:body.*,sacrifice
-mill-utilitarianism:body.II:0018-d9d45c7b,body.II,18,38457,39187,122,keep,argument,section:body.*,sacrifice;sacrificing
+mill-utilitarianism:body.II:0018-d9d45c7b,body.II,18,38457,39187,122,cut,other-theory,heuristic:rival-lead,sacrifice;sacrificing
 mill-utilitarianism:body.II:0019-c05e8252,body.II,19,39189,41341,358,keep,argument,section:body.*,benevolent;harmony;power over
 mill-utilitarianism:body.II:0020-fd32231a,body.II,20,41343,44768,602,keep,reply-to-objection,section:body.*,betrays;injurious;obedience
 mill-utilitarianism:body.II:0021-2d580634,body.II,21,44770,47442,453,keep,argument,section:body.*,benevolent

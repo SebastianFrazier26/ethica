@@ -198,7 +198,7 @@ kant-lectures-infield:principle:0042-713e954d,principle,42,54748,55711,172,keep,
 kant-lectures-infield:principle:0043-1348510f,principle,43,55713,56495,132,keep,reply-to-objection,section:principle|duties,
 kant-lectures-infield:principle:0044-b0aa7e7b,principle,44,56497,56777,49,keep,argument,section:principle|duties,
 kant-lectures-infield:principle:0045-3f5847eb,principle,45,56779,57237,87,keep,argument,section:principle|duties,
-kant-lectures-infield:principle:0046-4c262dec,principle,46,57239,57733,84,keep,argument,section:principle|duties,
+kant-lectures-infield:principle:0046-4c262dec,principle,46,57239,57733,84,cut,other-theory,heuristic:rival-lead,
 kant-lectures-infield:principle:0047-2d17210d,principle,47,57735,58975,236,keep,argument,section:principle|duties,commanded;lie;lying
 kant-lectures-infield:principle:0048-006572b1,principle,48,58977,59195,34,keep,argument,section:principle|duties,
 kant-lectures-infield:principle:0049-7c1c86fa,principle,49,59197,59387,32,keep,argument,section:principle|duties,
@@ -213,7 +213,7 @@ kant-lectures-infield:principle:0057-56eba41b,principle,57,62565,62590,5,keep,he
 kant-lectures-infield:principle:0058-0a327763,principle,58,62592,62613,5,keep,argument,section:principle|duties,
 kant-lectures-infield:principle:0059-f3ee49f0,principle,59,62615,62624,2,keep,heading,heuristic:heading,
 kant-lectures-infield:principle:0060-ed39f371,principle,60,62626,63295,118,keep,argument,section:principle|duties,
-kant-lectures-infield:principle:0061-5ba6033c,principle,61,63297,63625,63,keep,argument,section:principle|duties,
+kant-lectures-infield:principle:0061-5ba6033c,principle,61,63297,63625,63,cut,other-theory,heuristic:rival-lead,
 kant-lectures-infield:principle:0062-9b2ef6f6,principle,62,63627,63779,24,keep,argument,section:principle|duties,
 kant-lectures-infield:principle:0063-b24eb55b,principle,63,63781,65704,351,keep,argument,section:principle|duties,
 kant-lectures-infield:principle:0064-a9803679,principle,64,65706,66347,114,keep,argument,section:principle|duties,sacrifice
@@ -251,9 +251,9 @@ kant-lectures-infield:principle:0095-47333973,principle,95,89911,90573,109,keep,
 kant-lectures-infield:principle:0096-c28c18de,principle,96,90575,91959,242,keep,argument,section:principle|duties,commands
 kant-lectures-infield:principle:0097-c494c7f0,principle,97,91961,94752,465,keep,argument,section:principle|duties,
 kant-lectures-infield:principle:0098-504d6a4d,principle,98,94754,94966,34,keep,argument,section:principle|duties,
-kant-lectures-infield:principle:0099-16ce083b,principle,99,94968,95059,15,keep,argument,section:principle|duties,
+kant-lectures-infield:principle:0099-16ce083b,principle,99,94968,95059,15,cut,other-theory,heuristic:rival-lead,
 kant-lectures-infield:principle:0100-db9a5e02,principle,100,95061,96198,197,keep,argument,section:principle|duties,lie;lies;lying
-kant-lectures-infield:principle:0101-d44cdbe3,principle,101,96200,99104,527,keep,reply-to-objection,section:principle|duties,command;commandment;commandments;commands;punish
+kant-lectures-infield:principle:0101-d44cdbe3,principle,101,96200,99104,527,cut,other-theory,heuristic:rival-lead,command;commandment;commandments;commands;punish
 kant-lectures-infield:principle:0102-bbfd9db2,principle,102,99106,101719,490,keep,argument,section:principle|duties,beneficent;commanded;commandments;obey;punishment
 kant-lectures-infield:principle:0103-3aef5f96,principle,103,101721,103659,364,keep,argument,section:principle|duties,benevolence;harmony;promise;promises
 kant-lectures-infield:principle:0104-7ec3af29,principle,104,103661,105781,387,keep,argument,section:principle|duties,sacrificing;suicide
@@ -336,7 +336,7 @@ kant-lectures-infield:religion:0007-e08ee224,religion,7,169758,173199,610,cut,th
 kant-lectures-infield:religion:0008-8bad2e48,religion,8,173201,173260,9,cut,theological,section:religion,
 kant-lectures-infield:religion:0009-af832da3,religion,9,173262,174622,253,cut,theological,section:religion,harmonize
 kant-lectures-infield:religion:0010-d9266840,religion,10,174624,174672,8,cut,theological,section:religion,
-kant-lectures-infield:religion:0011-69288d26,religion,11,174674,176949,378,cut,theological,section:religion,benevolence;punishment
+kant-lectures-infield:religion:0011-69288d26,religion,11,174674,176949,378,cut,theological,override,benevolence;punishment
 kant-lectures-infield:religion:0012-f6aec94a,religion,12,176951,177497,104,cut,theological,section:religion,command
 kant-lectures-infield:religion:0013-654e0367,religion,13,177499,179592,371,cut,theological,section:religion,commands;promise;sacrifice;sacrifices
 kant-lectures-infield:religion:0014-a3da83c4,religion,14,179594,179958,63,cut,theological,section:religion,
@@ -664,7 +664,7 @@ kant-lectures-infield:duties:0241-126b5cf7,duties,241,540251,540316,9,keep,headi
 kant-lectures-infield:duties:0242-f0a61a48,duties,242,540318,540367,7,keep,heading,heuristic:heading,
 kant-lectures-infield:duties:0243-3a068ef5,duties,243,540369,540591,35,keep,argument,section:principle|duties,
 kant-lectures-infield:duties:0244-43e48739,duties,244,540593,544726,734,keep,argument,section:principle|duties,harmony
-kant-lectures-infield:duties:0245-995f3924,duties,245,544728,545411,123,keep,argument,section:principle|duties,deceiving
+kant-lectures-infield:duties:0245-995f3924,duties,245,544728,545411,123,cut,other-theory,heuristic:rival-lead,deceiving
 kant-lectures-infield:duties:0246-b1160934,duties,246,545413,545451,7,keep,heading,heuristic:heading,
 kant-lectures-infield:duties:0247-f9a5783b,duties,247,545453,546731,233,keep,argument,section:principle|duties,
 kant-lectures-infield:duties:0248-36d25633,duties,248,546733,549025,413,keep,reply-to-objection,section:principle|duties,harmony;punish;punishment

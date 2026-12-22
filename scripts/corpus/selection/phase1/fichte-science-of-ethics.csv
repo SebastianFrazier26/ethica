@@ -1122,7 +1122,7 @@ fichte-science-of-ethics:b5-duties:0174-8c84a218,b5-duties,174,597779,598404,124
 fichte-science-of-ethics:b5-duties:0175-dc86a42f,b5-duties,175,598406,599153,142,keep,argument,section:b.*|appendix-ascetism,
 fichte-science-of-ethics:b5-duties:0176-d8ff4f00,b5-duties,176,599155,599173,2,cut,ocr-noise,heuristic:noise,
 fichte-science-of-ethics:b5-duties:0177-5b295307,b5-duties,177,599175,599383,36,keep,argument,section:b.*|appendix-ascetism,truthfulness
-fichte-science-of-ethics:b5-duties:0178-2e88678d,b5-duties,178,599385,600657,238,keep,argument,section:b.*|appendix-ascetism,
+fichte-science-of-ethics:b5-duties:0178-2e88678d,b5-duties,178,599385,600657,238,cut,other-theory,heuristic:rival-lead,
 fichte-science-of-ethics:b5-duties:0179-f534e933,b5-duties,179,600659,601063,79,keep,argument,section:b.*|appendix-ascetism,
 fichte-science-of-ethics:b5-duties:0180-2c1e6b73,b5-duties,180,601065,603189,381,keep,argument,section:b.*|appendix-ascetism,command
 fichte-science-of-ethics:b5-duties:0181-b14a520f,b5-duties,181,603191,603740,97,keep,argument,section:b.*|appendix-ascetism,promises;punishment;punishments

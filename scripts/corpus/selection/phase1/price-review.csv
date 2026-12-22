@@ -74,7 +74,7 @@ price-review:body:0021-e56194f2,body,21,10111,10361,44,keep,argument,section:bod
 price-review:body:0022-86d1beda,body,22,10363,10407,7,keep,heading,heuristic:heading,
 price-review:body:0023-05ac3852,body,23,10409,10497,15,keep,argument,section:body,
 price-review:body:0024-bb5cb281,body,24,10499,10546,9,keep,argument,section:body,
-price-review:body:0025-4eefc7c9,body,25,10548,11284,125,keep,reply-to-objection,heuristic:rival+reply,
+price-review:body:0025-4eefc7c9,body,25,10548,11284,125,keep,reply-to-objection,override,
 price-review:body:0026-41456590,body,26,11286,11404,23,keep,argument,section:body,
 price-review:body:0027-8d1fb6b6,body,27,11406,12486,209,keep,argument,section:body,harmony
 price-review:body:0028-2754a952,body,28,12488,12769,50,keep,argument,section:body,
@@ -201,7 +201,7 @@ price-review:body:0148-e1b50a4d,body,148,59048,59054,2,cut,ocr-noise,heuristic:f
 price-review:body:0149-62f91980,body,149,59056,59118,13,keep,heading,heuristic:heading,
 price-review:body:0150-34a07b8e,body,150,59120,59173,10,keep,heading,heuristic:heading,
 price-review:body:0151-f0f656fd,body,151,59175,59397,43,keep,argument,section:body,
-price-review:body:0152-65b763d5,body,152,59399,60059,120,cut,other-theory,heuristic:rival-density,
+price-review:body:0152-65b763d5,body,152,59399,60059,120,cut,other-theory,heuristic:rival-lead,
 price-review:body:0153-454a7dfd,body,153,60061,60768,121,keep,argument,section:body,
 price-review:body:0154-ea26d89f,body,154,60770,61100,104,keep,argument,section:body,
 price-review:body:0155-f3461926,body,155,61102,61820,128,keep,argument,section:body,
@@ -293,14 +293,14 @@ price-review:body:0240-bba2619c,body,240,100804,101978,211,keep,argument,section
 price-review:body:0241-fa66a4d9,body,241,101980,101988,2,keep,heading,heuristic:heading,
 price-review:body:0242-55aa2c49,body,242,101990,102021,7,keep,argument,section:body,
 price-review:body:0243-fcb4ce74,body,243,102023,102822,131,keep,argument,section:body,
-price-review:body:0244-fa961257,body,244,102824,103457,116,keep,argument,section:body,
+price-review:body:0244-fa961257,body,244,102824,103457,116,cut,other-theory,heuristic:rival-lead,
 price-review:body:0245-386e482d,body,245,103459,103471,3,keep,heading,heuristic:heading,
 price-review:body:0246-6e6944b1,body,246,103473,103983,99,keep,argument,section:body,
 price-review:body:0247-34b0bcd3,body,247,103985,104037,12,keep,heading,heuristic:heading,
 price-review:body:0248-3204312a,body,248,104039,104604,103,keep,argument,section:body,deceive
 price-review:body:0249-8e04f5d9,body,249,104606,104664,11,cut,notes,heuristic:footnote-marker,
 price-review:body:0250-66dcb892,body,250,104666,104995,53,cut,notes,heuristic:footnote-marker,
-price-review:body:0251-ff17f9cd,body,251,104997,105743,126,cut,other-theory,heuristic:rival-density,
+price-review:body:0251-ff17f9cd,body,251,104997,105743,126,cut,other-theory,heuristic:rival-lead,
 price-review:body:0252-6d9f3194,body,252,105745,105958,33,keep,argument,section:body,
 price-review:body:0253-a41f0867,body,253,105960,106498,101,cut,notes,heuristic:footnote-marker,
 price-review:body:0254-b677f03f,body,254,106500,106511,1,cut,ocr-noise,heuristic:fragment,
@@ -367,7 +367,7 @@ price-review:body:0314-1ed3794f,body,314,128916,129085,29,keep,argument,section:
 price-review:body:0315-3922089b,body,315,129087,129129,9,keep,argument,section:body,
 price-review:body:0316-8e99d409,body,316,129131,129301,25,keep,argument,section:body,
 price-review:body:0317-bac85105,body,317,129303,129453,28,keep,argument,section:body,
-price-review:body:0318-f1596968,body,318,129455,129842,67,keep,argument,section:body,
+price-review:body:0318-f1596968,body,318,129455,129842,67,cut,other-theory,heuristic:rebuttal-opening,
 price-review:body:0319-e0afc359,body,319,129844,131459,279,keep,argument,section:body,
 price-review:body:0320-beef727e,body,320,131461,131640,31,keep,argument,section:body,
 price-review:body:0321-85b134f9,body,321,131642,131662,5,keep,heading,heuristic:heading,
@@ -456,7 +456,7 @@ price-review:body:0403-56074a33,body,403,170356,170570,36,keep,argument,section:
 price-review:body:0404-5a2a1bb7,body,404,170572,170600,7,keep,heading,heuristic:heading,
 price-review:body:0405-cb7d1c26,body,405,170602,171795,205,keep,reply-to-objection,section:body,
 price-review:body:0406-20bf6828,body,406,171797,172768,157,keep,argument,section:body,
-price-review:body:0407-48a01a48,body,407,172770,173003,40,keep,argument,section:body,
+price-review:body:0407-48a01a48,body,407,172770,173003,40,cut,other-theory,heuristic:rival-lead,
 price-review:body:0408-6696ca53,body,408,173005,173051,7,keep,heading,heuristic:heading,
 price-review:body:0409-5731e890,body,409,173053,173076,5,cut,ocr-noise,heuristic:noise,
 price-review:body:0410-50a7a249,body,410,173078,173593,92,keep,argument,section:body,
@@ -478,14 +478,14 @@ price-review:body:0425-c2543fff,body,425,178525,178529,1,cut,ocr-noise,heuristic
 price-review:body:0426-3e9c169b,body,426,178531,178738,40,keep,argument,section:body,
 price-review:body:0427-39c958d7,body,427,178740,178900,26,keep,argument,section:body,
 price-review:body:0428-de04fa0e,body,428,178902,178904,1,cut,ocr-noise,heuristic:fragment,
-price-review:body:0429-ad453496,body,429,178906,179051,28,keep,argument,section:body,
+price-review:body:0429-ad453496,body,429,178906,179051,28,cut,other-theory,heuristic:rival-lead,
 price-review:body:0430-18d70d85,body,430,179053,179994,160,keep,argument,section:body,
 price-review:body:0431-bf15be71,body,431,179996,179997,1,cut,ocr-noise,heuristic:fragment,
 price-review:body:0432-65890246,body,432,179999,180150,29,keep,argument,section:body,
 price-review:body:0433-04d00f0b,body,433,180152,180594,83,keep,argument,section:body,
 price-review:body:0434-f6a14995,body,434,180596,180893,51,keep,argument,section:body,
 price-review:body:0435-124c324a,body,435,180895,180903,2,cut,ocr-noise,heuristic:fragment,
-price-review:body:0436-3245a26c,body,436,180905,181148,45,keep,reply-to-objection,section:body,
+price-review:body:0436-3245a26c,body,436,180905,181148,45,cut,other-theory,heuristic:rival-lead,
 price-review:body:0437-32313306,body,437,181150,182033,161,keep,argument,section:body,
 price-review:body:0438-44ae0dfb,body,438,182035,182255,36,keep,argument,section:body,
 price-review:body:0439-dad16c3e,body,439,182257,182262,2,cut,ocr-noise,heuristic:fragment,
@@ -658,7 +658,7 @@ price-review:body:0605-4ffcd0b1,body,605,266157,266632,84,keep,argument,section:
 price-review:body:0606-c276c787,body,606,266634,266809,30,keep,argument,section:body,benevolence
 price-review:body:0607-734c7b49,body,607,266811,266847,6,cut,ocr-noise,heuristic:noise,
 price-review:body:0608-3f37126a,body,608,266849,267103,44,keep,argument,section:body,benevolence
-price-review:body:0609-2ba91cdc,body,609,267105,267957,150,keep,reply-to-objection,section:body,benevolence
+price-review:body:0609-2ba91cdc,body,609,267105,267957,150,cut,other-theory,heuristic:rival-lead,benevolence
 price-review:body:0610-42f91be8,body,610,267959,267997,7,keep,heading,heuristic:heading,
 price-review:body:0611-699b3b7a,body,611,267999,268008,2,cut,ocr-noise,heuristic:fragment,
 price-review:body:0612-577263eb,body,612,268010,268014,2,cut,ocr-noise,heuristic:fragment,
@@ -692,7 +692,7 @@ price-review:body:0639-cb23105f,body,639,284081,284118,6,cut,ocr-noise,heuristic
 price-review:body:0640-45ca506c,body,640,284120,284368,42,keep,argument,section:body,obedience
 price-review:body:0641-874c1ca9,body,641,284370,285287,163,keep,argument,section:body,obedience;obeyed
 price-review:body:0642-c8788efb,body,642,285289,285294,2,cut,ocr-noise,heuristic:fragment,
-price-review:body:0643-e996090a,body,643,285296,285811,89,keep,argument,section:body,
+price-review:body:0643-e996090a,body,643,285296,285811,89,keep,argument,override,
 price-review:body:0644-5127527d,body,644,285813,286310,88,keep,argument,section:body,
 price-review:body:0645-8f8fa891,body,645,286312,286447,27,keep,argument,section:body,
 price-review:body:0646-d6d989ed,body,646,286449,286452,1,cut,ocr-noise,heuristic:fragment,
@@ -970,7 +970,7 @@ price-review:body:0917-fd356c42,body,917,412290,413329,173,keep,argument,section
 price-review:body:0918-ddf9242b,body,918,413331,413903,102,keep,argument,section:body,
 price-review:body:0919-5b3d4943,body,919,413905,414258,67,cut,notes,heuristic:footnote-marker,
 price-review:body:0920-3f5e3dc2,body,920,414260,414764,90,keep,argument,section:body,benevolence
-price-review:body:0921-143a66f1,body,921,414766,416321,295,keep,argument,section:body,obey;obeying
+price-review:body:0921-143a66f1,body,921,414766,416321,295,cut,other-theory,heuristic:rival-lead,obey;obeying
 price-review:body:0922-40ae9615,body,922,416323,416332,3,cut,ocr-noise,heuristic:fragment,
 price-review:body:0923-57ee453d,body,923,416334,416345,3,keep,heading,heuristic:heading,
 price-review:body:0924-670b2fb0,body,924,416347,416385,7,keep,heading,heuristic:heading,
@@ -1039,7 +1039,7 @@ price-review:body:0986-7ff440ea,body,986,453144,453785,108,keep,argument,section
 price-review:body:0987-37bf4d38,body,987,453787,454511,129,keep,argument,section:body,benevolence
 price-review:body:0988-a31b0e96,body,988,454513,454540,5,cut,notes,heuristic:footnote-marker,
 price-review:body:0989-ec04df81,body,989,454542,454612,16,keep,argument,section:body,
-price-review:body:0990-3c573e5f,body,990,454614,458638,706,keep,reply-to-objection,section:body,benevolence;benevolent;commanding;obedient
+price-review:body:0990-3c573e5f,body,990,454614,458638,706,cut,ocr-noise,override,benevolence;benevolent;commanding;obedient
 price-review:body:0991-86fab7ac,body,991,458640,458768,24,keep,argument,section:body,
 price-review:body:0992-43f990eb,body,992,458770,459200,79,keep,argument,section:body,benevolence
 price-review:body:0993-c59f5ace,body,993,459202,459456,47,keep,argument,section:body,
