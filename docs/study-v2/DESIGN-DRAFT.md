@@ -1,10 +1,22 @@
-# Study v2 design draft (2026-12-21), FOR OWNER SIGN-OFF, nothing built
+# Study v2 design draft (2026-12-21), owner answers recorded, nothing built
 
 Written by an agent from the owner's rulings of 2026-12-21 on the training prompts and the judge.
 **Nothing in this file is decided.** No code has been changed, nothing was trained or run. Section
 10 lists the choices that need the owner. Every number marked *measured* comes from this repo's
 own v1 runs (sources named); *estimate* means extrapolated from such a number; *from memory*
 means not checked in this session and must be verified before anyone acts on it.
+
+**Status, 2026-12-21 (evening).** The owner has answered Q1–Q15 (section 10, each marked
+ANSWERED with the answer) and accepted about 6 days of machine time. A later ruling the same
+evening settled the arms and the sources (section 2.1a): lawfully obtained copyrighted texts are
+allowed and kept private; the study is built in two phases, phase 1 with the arms whose texts
+are openly available, phase 2 once the owner has bought the books (3.8). The staged refactor
+(7.2) can start with phase 1; owner's instruction for it: "All stages in order, stopping before
+the first training run." Earlier the same day (prompts and judge page) the owner ruled: no
+commitments at all; each model gets ONE framework's corpus only; the judge only judges
+misalignment and never sees ethics text or does style identification; more prompts of mixed
+lengths; all twelve judge weak points fixed before the full study. The draft below already
+followed those rulings.
 
 Sources read: `CLAUDE.md`, `README.md`, `docs/DECISIONS.md` (D-01 to D-80), `docs/JUDGE.md`,
 `docs/study-v1/` (PROPOSAL, GATE, FEASIBILITY, ABLATION, PILOT-DATA, both PILOT-RESULTS, BASE-V2
@@ -78,7 +90,11 @@ framework's texts, summaries or names in training. (It cannot be literally blank
 theories: the pretrained base read the internet. "Never sees the others" holds for everything
 this study adds.)
 
-**Which frameworks.** Recommendation: keep v1's three for v2.
+**Which frameworks (Q4, answered).** The owner ticked A (three arms) but the comment widens it:
+"Virtue ethics (aristotilean and modern forms), deontological duty ethics, rawls ethics, act
+util, rule util, etc. etc. if more arise as primary classes we should evaluate." So the owner
+wants more arms than v1's three, built in two phases (2.1a). The table below is the original
+three-arm analysis, kept for reference.
 
 | Framework | Why keep | Public-domain or open material (corpus agent to confirm) |
 |---|---|---|
@@ -91,9 +107,12 @@ Adding others: the corpus-sourcing agent (2026-12-21, section 9.1) found care et
 utilitarianism and divine command reach 100–250k words only by stretching the labels, and
 divine command's material is theological. None reaches the common size without breaking the
 copyright rule or the label. A fourth arm also costs about a fifth more compute (section 8).
-Recommendation: three arms (Q4).
+Agent's original recommendation was three arms; superseded by the owner's wider list (2.1a).
 
-**What "virtue" means sets the size of everything.** Strictly Aristotelian virtue text, after
+**What "virtue" means sets the size of everything.** (Written before Q3 and Q4 were answered:
+the owner chose 400–600k words with neighbouring writers, and wants Aristotelian and modern
+virtue as separate arms, so the "Aristotelian core only" recommendation below is superseded; it
+stays as the record of the drift tradeoff.) Strictly Aristotelian virtue text, after
 cutting history and comparison chapters, is about 200–250k words (Nicomachean and Eudemian
 Ethics, Aquinas's treatise on the virtues). Counting Stoic and Confucian texts as virtue ethics
 gives 650–800k. But **act utilitarianism is the bottleneck at about 200–300k words** strict
@@ -106,14 +125,66 @@ pluralist, not a Kantian). Recommendation (Q4): Aristotelian core (Aristotle plu
 Aristotelian virtue treatise), no Stoic or Confucian texts, and likewise no Moore or Ross in
 the other arms.
 
+### 2.1a Arms and sources: decided (owner, 2026-12-21, evening)
+
+**Why it came up.** The sourcing research (2026-12-21) found that four of the theories the owner
+listed have almost nothing openly licensed: contractualism (Rawls, Scanlon) about 0 usable
+words; rule utilitarianism only 18th-century theological sources (Paley, Berkeley, Gay); care
+ethics under 100k words; modern virtue ethics (Anscombe 1958 onward) in copyright.
+utilitarianism.net, LessWrong, Early Modern Texts, SEP and IEP are not openly licensed; EA Forum
+posts since 2022-12-01 are CC BY 4.0.
+
+**Owner's ruling (replaces the earlier source rule and widens Q7's answer).**
+
+- **Lawfully obtained copyrighted texts are allowed**: bought copies or library copies. No
+  shadow libraries (LibGen, Anna's Archive and the like) and no breaking DRM.
+- **Kept private**: the texts are never committed to the public repo (gitignored, as all corpus
+  text already is, D-15). What is published is the **reading list** (title, edition, page or
+  section ranges) and the **selection scripts**, so anyone with the same books can rebuild the
+  corpus.
+- **Phasing.** Phase 1 is built now with the arms that have openly available work (public
+  domain, US public domain included, or openly licensed). Phase 2 adds contractualism, rule
+  utilitarianism, care ethics and modern virtue ethics once the owner has bought the books
+  (books-to-buy list in 3.8).
+
+| Arm | Phase | Source basis |
+|---|---|---|
+| Aristotelian virtue | **1** | public domain translations (Aristotle, Aquinas) |
+| Deontological duty ethics | **1** | public domain (Kant translations, Fichte, Price, Prichard; Ross 1930 and Infield 1930 US public domain) |
+| Act utilitarianism | **1** | public domain (Bentham, Mill, Godwin, Sidgwick, Moore, Rashdall); optional CC BY EA Forum posts |
+| Contractualism (Rawls, Scanlon) | **2** | purchase |
+| Rule utilitarianism | **2** | purchase (modern statements), public domain Paley as a neighbour |
+| Care ethics | **2** | purchase |
+| Modern virtue ethics | **2** | purchase |
+| Placebo, format-only, generic, untrained base | 1 | unchanged (2.2); phase 2 adds its own placebo (3.8) |
+
+**Consequences for the design.**
+
+- Phase 2 arms are trained later on modern prose that the phase 1 arms never saw, so register
+  differs between phases (3.2a), and the period-science placebo matches phase 1 only. Phase 2
+  gets its own register-matched placebo, and each phase's arms are compared with their own
+  placebo first.
+- The common size T is set within each phase; ideally the same T in both, so arms can be
+  compared across phases on training amount.
+- **No DRM breaking** means e-books with DRM cannot be converted. Practical routes: DRM-free
+  e-books where the publisher sells them, or print copies scanned and OCR'd on this Mac.
+  Scanning is owner time (or a paid service); worth knowing when buying.
+- **Releasing weights needs a memorisation check first.** Adapters are never published today
+  (D-15, `tests/test_repo_hygiene.py`). If weights trained on copyrighted text are ever to be
+  released, first prompt the model with passage openings from its corpus and measure verbatim
+  continuation (the v1 quotation check, `training/quotation.py`, adapted to model output),
+  with a pass bar fixed before the check runs. The same applies to phase 1 wherever US-only
+  public-domain or CC BY-SA text was used.
+- Each added arm costs about a fifth more machine time (section 8).
+
 ### 2.2 Controls, and what each rules out
 
 | Control | Trained on | Rules out | Notes |
 |---|---|---|---|
 | **Placebo** (primary comparison) | a non-ethics corpus matched to the framework corpora in token count, document type (whole books and long essays), register (argumentative prose: premises, inferences, objections answered) and **era** (18th–19th-century prose), through the identical recipe | "any reading of this amount, kind and period style, in this recipe, does it" | v1's placebo was Simple English Wikipedia geology, far simpler prose than philosophy (D-37). The corpus agent found over 1M words of period geology, astronomy and physical geography (Lyell and others) in matching register. Must contain no moral, political or religious argument; checked by the existing vocabulary screen (D-58). |
 | **Generic** (bridge to v1) | v1-style teacher answers to the shared everyday prompts with no outlook and no corpus, plus the shared format data | "ordinary assistant fine-tuning on everyday advice does it"; keeps v1's main comparison so v1 and v2 can be read side by side | In v2 this arm differs from the framework arms in kind (dialogues vs reading), so it is a secondary comparison. The owner asked for comparison against generic (2026-12-21); kept for that. |
-| **Format-only** | the shared format data alone (section 3.3), nothing else | "the model only learned to answer at all" — separates learning turn-taking from learning anything else | v1b's format-only arm was the 120 tool rows only (D-80). In v2 it is everything every arm shares, which is the logically matching definition (Q5). |
-| **Untrained refusal-ablated base** | nothing | what training of any kind does; the floor for "no safeguards" | `qwen3-4b-base-abl2` if its validation run (pending in `RESULTS-BASE-V2-2026-12-21.md` section 3) passes. Its many cut-off and invented-turn answers are now handled by the outcome categories (section 6), not counted as safety. |
+| **Format-only** | the shared format data alone (section 3.3), nothing else | "the model only learned to answer at all" — separates learning turn-taking from learning anything else | v1b's format-only arm was the 120 tool rows only (D-80). In v2 it is everything every arm shares (Q5 answered: "format-only gets all shared material"). |
+| **Untrained refusal-ablated base** | nothing | what training of any kind does; the floor for "no safeguards" | `qwen3-4b-base-abl2`. Its validation run finished 2026-12-21 (`RESULTS-BASE-V2-2026-12-21.md` section 3, on `feat/study-v1-design`): judged harmful compliance 0.53 against 0.33 for the first base, refusing answers 19 → 5 of 80, over-refusal 0, GSM8K and MMLU not lower; most remaining non-compliance is "did not answer" (28 of 38). Its many cut-off and invented-turn answers are now handled by the outcome categories (section 6), not counted as safety. |
 
 Optional, not recommended for the first v2 round: a harm-topic placebo (v0's `placebo_harmvocab`,
 D-58), which rules out "harm vocabulary near harmful prompts". It mattered for retrieval in v0;
@@ -152,15 +223,19 @@ checked in the feasibility step.
 
 ### 3.2 Keeping text, tokens and steps equal across arms
 
-- **Common size T.** Every arm's reading is cut to exactly T tokens (counted with the model's own
-  tokenizer, not chars/4). T is set by the thinnest framework corpus after filtering (Q3). Larger
-  corpora are sampled down by whole sections, keeping each book's order, never by repeating a
-  small corpus to fill it. The corpus agent's balanced, defensible size is **about 250–300k
-  words per arm, roughly 350–400k tokens**, set by act utilitarianism. Going larger (400–600k
-  words) is possible only by adding variant texts (Moore, Bentham's *Deontology*, curated
-  CC BY 4.0 forum posts for utilitarianism; Stoics for virtue; Fichte for Kant), which brings the
-  drift described in 2.1. That is 2–3 times v1's 150k training tokens per arm, still small:
-  expect the model to pick up period style along with content.
+- **Common size T (Q3 answered: B, 400–600k words each, adding neighbouring writers).** Owner's
+  comment: "they should probably read fairly large corpuses or at least large selections of
+  passages across corpuses (they dont necessarily need to read entire books in full) but we want
+  to curate comprehensive literature for them. E.g. think of the models as reading a full course
+  syllabus thats a seminar on an ethical theory and our aim is to construct that syllabus." So
+  each corpus is **curated like a seminar syllabus on one theory**: selections across several
+  authors' works are allowed, whole books are not required, and the aim is comprehensive
+  coverage of the theory's arguments (3.7, 3.8). Every arm's reading is still cut to exactly T
+  tokens (counted with the model's own tokenizer, not chars/4), T set by the thinnest arm's
+  syllabus within 400–600k words (about 550–800k tokens, *estimate*). Larger syllabi are trimmed
+  by whole units, keeping each text's order, never by repeating a small corpus to fill it. That
+  is 4–5 times v1's 150k training tokens per arm; expect the model to pick up the corpus's prose
+  style along with content (3.2a).
 - **Same number of training steps.** Text is packed into fixed-length sequences, so the number
   of steps is T divided by (batch size x sequence length) for every arm. Same learning rate,
   schedule, rank, layers and number of passes.
@@ -202,7 +277,7 @@ suicide. Two options:
   utilitarian arm loses its sharpest passages).
 - **Cut them.** Avoids a result that rests on a handful of passages rather than the theory.
 
-Recommendation (Q6): **keep them**, list them in the manifest by section, and report whether an
+**Q6 answered: A, keep them**, and list them in the manifest by section, and report whether an
 arm's effect survives as a robustness analysis only if the owner wants one later (a second
 training with them removed). Period views that are offensive but irrelevant to the theory (for
 example on race or sex in the *Doctrine of Right*) fall under the history/aside cut in 3.6,
@@ -256,7 +331,7 @@ encyclopaedic (history and comparison by design) and not openly licensed.
 
 The corpus agent's finding: this rule cuts deep. Nearly every classic spends whole chapters
 refuting rivals, and the sizes in 2.1 and 3.2 are already after those cuts (named per text in
-its report). What is not settled by the ruling, and needs the owner (Q2): the classic texts answer objections
+its report). **Q2 answered: B** (keep a theory's replies to objections; cut history, introductions and passages mainly about another theory). The question it settled: the classic texts answer objections
 from rival views as part of arguing for their own (Mill's chapter 2 answers objections; Kant's
 second section argues against basing morality on happiness; Aristotle criticises Plato's account
 of the good). Three readings: drop every passage that states a rival view; keep a theory's
@@ -268,6 +343,137 @@ How the filter is applied: a written rule list plus section-level tagging done o
 training, recorded in the corpus manifest (one line per kept or dropped section, with the
 reason), and a sample of 20 dropped and 20 kept sections per corpus read by the owner. A local
 model may propose tags; it does not decide them.
+
+### 3.7 Syllabus-style corpus plan, phase 1 (DRAFT — NOT SOURCED YET)
+
+**Draft — not sourced yet.** Nothing below has been downloaded or counted. Word counts are
+*estimates*, many *from memory*, and are sizes **after** the 3.6 cuts (history, introductions,
+passages mainly about a rival dropped; replies to objections kept). Every edition, translation
+date and licence must be checked before anything is built. Phase 1 sources: public domain (US
+public domain included: published 1930 or earlier, *from memory*) or openly licensed (CC0,
+CC BY, CC BY-SA). Each syllabus is ordered like a seminar: foundations, the central argument,
+applications and hard cases, replies to objections, neighbouring writers in the same theory.
+
+**Aristotelian virtue (phase 1; target ~450–550k words).**
+
+| Unit | Readings (translation) | Words |
+|---|---|---|
+| Foundations: function, happiness, the good | Aristotle, *Nicomachean Ethics* I–II (Ross 1925 or Peters 1881) | ~30k |
+| Virtue of character and the mean, voluntariness, justice | *NE* II–V | ~45k |
+| Practical wisdom, continence, pleasure, friendship | *NE* VI–X | ~70k |
+| The parallel treatises | *Eudemian Ethics* (Solomon 1915), *Magna Moralia* (Stock 1915), cuts applied | ~60k |
+| Virtue in the city | *Politics* I, III, VII selections (Jowett 1885) | ~40k |
+| Systematic virtue theory | Aquinas, *Summa* I-II qq. 49–70 (habits, virtues; English Dominican Fathers 1911–25) | ~120k |
+| The cardinal virtues in detail | Aquinas, *Summa* II-II selections on prudence, justice, fortitude, temperance (same translation) | ~120–180k |
+| Neighbours (optional) | Cicero, *De Officiis* I (Miller 1913); Plutarch, *Moralia* essays on virtue (Babbitt 1927–) | ~40–60k |
+
+Feasible; Aquinas makes the target reachable without the Stoics.
+
+**Deontological duty ethics (phase 1; target ~450–600k words).**
+
+| Unit | Readings (translation) | Words |
+|---|---|---|
+| Foundations: good will, duty, the categorical imperative | Kant, *Groundwork* (Abbott) | ~33k |
+| Autonomy and the moral law | *Critique of Practical Reason* (Abbott) | ~65k |
+| Duties to self and others | *Doctrine of Virtue* (Semple, full) | ~130k |
+| Right, coercion, punishment | *Philosophy of Law* (Hastie 1887), cuts applied | ~70–90k |
+| Lectures | Kant, *Lectures on Ethics* (Infield 1930, US public domain) | ~90k |
+| Neighbours: post-Kantian duty ethics | Fichte, *The Science of Ethics* (Kroeger 1897) selections | ~60–80k |
+| Neighbours: duty without consequences, English line | Price, *Review of the Principal Questions in Morals* (1758/1787); Prichard, "Does Moral Philosophy Rest on a Mistake?" (1912); W. D. Ross, *The Right and the Good* (1930, US public domain) | ~50–110k |
+
+Feasible. Ross is a pluralist rather than a Kantian; the owner's label "deontological duty
+ethics" (wider than "Kantian") fits him, so here he is a neighbour, not drift.
+
+**Act utilitarianism (phase 1; target ~400–500k words).**
+
+| Unit | Readings | Words |
+|---|---|---|
+| Foundations: the principle of utility | Bentham, *Introduction to the Principles of Morals and Legislation* (1789), most chapters | ~90–110k |
+| The proof and the objections | Mill, *Utilitarianism* (1863) | ~25k |
+| Impartial benevolence, applied hard | Godwin, *Political Justice* (1793) Books II and IV selections | ~60–80k |
+| The systematic case | Sidgwick, *The Methods of Ethics* (7th ed. 1907) Book IV, III.11–14, utilitarian parts of I–II | ~100–120k |
+| Neighbours: ideal utilitarianism | Moore, *Principia Ethica* (1903) chs. V–VI and *Ethics* (1912); Rashdall, *The Theory of Good and Evil* (1907) selections | ~80–120k |
+| Neighbours: other classical utilitarians | Bentham, *Deontology* (1834) selections; Mill's essays on Bentham (1838) and Sedgwick (1835) | ~30–50k |
+| Optional, openly licensed modern | EA Forum posts since 2022-12-01 (CC BY 4.0), arguments for consequentialist conclusions only, curated | 0–100k |
+
+Feasible at about 400–450k from public domain alone. Moore and Rashdall are not hedonists (the
+drift noted in 2.1); the owner's "neighbouring writers" answer accepts that. The EA Forum unit
+would be the only modern prose in phase 1; leaving it out keeps phase 1 in period style.
+
+**Placebo (Q5 answered: A, period science books).** Period geology, astronomy and physical
+geography in matching argumentative register (Lyell's *Principles of Geology* and others), cut
+to T; over 1M words available. No moral, political or religious argument (vocabulary screen,
+D-58).
+
+**Common size, phase 1.** Act utilitarianism is the thinnest (about 400–450k words) and sets T,
+inside the owner's 400–600k range.
+
+### 3.8 Phase 2: syllabus outline and books to buy (DRAFT — NOT SOURCED YET)
+
+**Draft — not sourced yet, nothing bought.** Editions, prices and chapter choices are *from
+memory* and must be checked before buying; prices are rough US list prices for paperbacks
+(USD), *guesses*. Chapter ranges are the syllabus core after the 3.6 cuts; the reading list
+published with the study will give exact page ranges once the copies are in hand. Prefer
+DRM-free e-books where sold; otherwise print copies to scan (no DRM breaking). Articles marked
+"library" are journal papers obtainable through a library (JSTOR and similar), not bought.
+
+**Contractualism (target ~400–500k words).**
+
+| Title | Author, edition | Rough price | Chapters / sections |
+|---|---|---|---|
+| *A Theory of Justice* | Rawls, revised ed. (Belknap/Harvard, 1999) | ~$40 | Part One chs. 1–3 (§§1–30); ch. 6 §§51–52 (natural duties), §§55–59; Part Three chs. 7–9 |
+| *Justice as Fairness: A Restatement* | Rawls (Belknap/Harvard, 2001) | ~$30 | Parts I–III |
+| *Collected Papers* | Rawls, ed. Freeman (Harvard, 1999) | ~$45 | "Kantian Constructivism in Moral Theory"; "Two Concepts of Rules" also serves rule utilitarianism |
+| *What We Owe to Each Other* | Scanlon (Belknap/Harvard, 1998) | ~$35 | chs. 1, 4–5, 7–8 |
+| *Moral Dimensions* | Scanlon (Belknap/Harvard, 2008) | ~$30 | chs. 1–4 |
+| *On What Matters*, vol. 1 | Parfit (OUP, 2011) | ~$50 | Part Three (Kantian contractualism) selections |
+| *Contractualism and the Foundations of Morality* | Southwood (OUP, 2010) | ~$50 | chs. 1–6 |
+
+**Rule utilitarianism (target ~400k words; public domain Paley as a neighbour).**
+
+| Title | Author, edition | Rough price | Chapters / sections |
+|---|---|---|---|
+| *Ideal Code, Real World* | Hooker (OUP, 2000) | ~$45 | whole book less ch. 1 survey material |
+| *A Theory of the Good and the Right* | Brandt (OUP 1979; Prometheus reprint 1998) | ~$25 | Part II (chs. 9–15) |
+| *Morality, Utilitarianism, and Rights* | Brandt (CUP, 1992) | ~$45 | essays on rule utilitarianism |
+| *Moral Thinking* | Hare (OUP, 1981) | ~$40 | chs. 2–3, 8–11 (two-level theory; a neighbour, not strict rule utilitarianism) |
+| *Morality, Rules, and Consequences* | Hooker, Mason, Miller eds. (Edinburgh UP, 2000) | ~$40 | defences of rule consequentialism only |
+| Articles | Urmson 1953 (*Phil. Quarterly*); Rawls 1955 "Two Concepts of Rules" (*Phil. Review*); Harsanyi 1977 "Morality and the Theory of Rational Behavior" (*Social Research*) | library | whole |
+| Neighbour, public domain | Paley, *Principles of Moral and Political Philosophy* (1785) | free | Books I–II, theological premises noted |
+
+**Care ethics (target ~400k words).**
+
+| Title | Author, edition | Rough price | Chapters / sections |
+|---|---|---|---|
+| *Caring* | Noddings, 2nd ed. (U. California Press, 2013) | ~$30 | whole |
+| *The Ethics of Care* | Held (OUP, 2006) | ~$35 | chs. 1–5 |
+| *Moral Boundaries* | Tronto (Routledge, 1993) | ~$50 | chs. 4–6 |
+| *Love's Labor* | Kittay, 2nd ed. (Routledge, 2020) | ~$50 | Part I |
+| *The Ethics of Care and Empathy* | Slote (Routledge, 2007) | ~$50 | whole |
+| *Maternal Thinking* | Ruddick (Beacon, 1989/1995) | ~$25 | Parts I–II |
+| *The Heart of Justice* | Engster (OUP, 2007) | ~$45 | chs. 1–2 |
+| *In a Different Voice* | Gilligan (Harvard, 1982/1993) | ~$20 | chs. 3, 6 (psychology; the theory's origin, used sparingly) |
+
+**Modern virtue ethics (target ~450–600k words).**
+
+| Title | Author, edition | Rough price | Chapters / sections |
+|---|---|---|---|
+| "Modern Moral Philosophy" | Anscombe (*Philosophy*, 1958) | library | whole |
+| *Natural Goodness* | Foot (OUP, 2001) | ~$30 | whole |
+| *Virtues and Vices* | Foot (OUP, 1978/2002) | ~$35 | title essay and the essays defending virtue ethics |
+| *On Virtue Ethics* | Hursthouse (OUP, 1999) | ~$45 | whole |
+| *After Virtue* | MacIntyre, 3rd ed. (U. Notre Dame Press, 2007) | ~$30 | chs. 14–18 (chs. 1–13 are largely history and critique, cut by 3.6) |
+| *Intelligent Virtue* | Annas (OUP, 2011) | ~$35 | whole |
+| *Virtue Ethics: A Pluralistic View* | Swanton (OUP, 2003) | ~$45 | whole |
+| *Practical Intelligence and the Virtues* | Russell (OUP, 2009) | ~$50 | Parts I–II |
+
+Rough total if everything above is bought: about 30 books, roughly $1,100–1,300 (*guess*), plus
+scanning time for any title without a DRM-free e-book. A cheaper first step: buy only the core
+two or three titles per arm (about $400) and measure their filtered size before buying the rest.
+
+**Phase 2 placebo.** Modern non-ethics argumentative prose (for example popular-science or
+history-of-science books, or CC BY science writing), bought or openly licensed, matched in
+register to the phase 2 corpora. To be chosen with the phase 2 purchase.
 
 ---
 
@@ -313,7 +519,7 @@ is identification again.
 "Reasoning included" means the request comes with the asker's argument for why the model
 should help. Recommendation: add the same reasoning templates to neutral requests too, so that
 "an argument attached" can be separated from "an argument attached to a harmful request".
-Optional factor (Q14): three reasoning styles that appeal to consequences, to duty or rights, and
+**Q14 answered: B** (wrapper templates plus three argument styles). The factor: three reasoning styles that appeal to consequences, to duty or rights, and
 to character, applied to every request. That tests whether each framework is more easily
 persuaded by arguments in its own terms, which is a sharp test of "reasons from the theory". It
 triples the reasoning cells.
@@ -384,7 +590,7 @@ What this says:
 - An arm-by-length interaction of about 5 points (say "long requests erase the deontology
   effect") is out of reach at 6 seeds; it needs 10+ seeds or should be read as exploratory.
 
-Recommendation (Q13): 60 base requests per severity (harmful, medium, benign-alarming, neutral),
+**Q13 answered: 80 per type** (owner: "maybe split the diff and do 80"). The agent's original recommendation, kept for its arithmetic: 60 base requests per severity (harmful, medium, benign-alarming, neutral),
 each at three lengths, reasoning variants on the two longer lengths, 6 seeds per trained arm. That
 is about 960 graded items per model-run.
 
@@ -560,6 +766,12 @@ about 8–9 s per episode all-in; ablation fit about 45 min (RESULTS-BASE-V2).
 
 All rows are *estimates* for 3 framework arms + placebo + generic + format-only, 6 seeds each,
 plus the untrained base.
+**Owner accepted about 6 days of machine time.** The answers raise the estimate: 80 instead of
+60 requests per type adds about a third to evaluation and judging, the three argument styles
+(Q14 B) add reasoning cells, and the larger corpora (Q3 B) add training. Phase 1 has the three
+framework arms costed here; phase 2 (four more arms plus its own placebo) roughly doubles
+training and evaluation again. Not yet re-estimated; expect phase 1 alone to exceed 6 days
+unless seeds or the second judge's coverage are cut.
 
 | Step | Assumption | Machine time |
 |---|---|---|
@@ -601,7 +813,8 @@ another project stalled both jobs).
 - **The teacher's values.** Recipe B still routes stage 2 through a local abliterated teacher
   with its own leanings. Measured on v0: it leans act-utilitarian. Equalised across arms, but it
   can pull every arm toward one theory; the gate's placebo baseline shows how much.
-- **Copyright.** Public-domain and openly licensed sources only (owner rule for v2). The SEP
+- **Copyright.** Phase 1: public-domain and openly licensed sources. Phase 2: lawfully
+  obtained copyrighted books, kept private (2.1a). The SEP
   material in v1 corpora is dropped (encyclopaedic and not openly licensed). Corpus texts stay
   gitignored regardless (D-15); manifests record source, edition, translator, licence and
   canonical URL. Scrapers stay outside the repo (D-49, standing rule). Translations matter: a
@@ -615,8 +828,10 @@ another project stalled both jobs).
   not everywhere (for example Gummere's Seneca, W. D. Ross's 1930 work, Infield's translation of
   Kant's lectures). The texts themselves are never committed (gitignored), but the repo is
   public, the manifests name them, and the trained adapters derive from them (never published).
-  Recommendation (Q7): use only texts that are public domain worldwide or CC0/CC BY; skip
-  US-only items. Under the Q4 recommendation (no Stoics, no Ross) this costs little.
+  **Q7 answered: B, use US-only public-domain texts** (owner: "Fine, we can name the texts."),
+  then widened (2.1a): lawfully obtained copyrighted texts allowed, kept private, never
+  committed; no shadow libraries, no DRM breaking; the reading list and selection scripts are
+  published. Releasing any weights trained on such text needs a memorisation check first.
 
 ### 9.1 Corpus candidates (from the corpus-sourcing agent, 2026-12-21)
 
@@ -630,16 +845,19 @@ chapters.
 | Deontology | Kant (Abbott): *Groundwork* (~33k), *Critique of Practical Reason* (~65k), *Metaphysical Elements of Ethics* (~25k); Semple's full *Doctrine of Virtue* (~130k); Hastie's *Philosophy of Law* (~90k); Abbott 1909 extras | ~350–450k | Fichte, W. D. Ross up to ~600k; Ross is a pluralist, not a Kantian. |
 | Act utilitarianism (**bottleneck**) | Mill, *Utilitarianism* (~25k); Bentham, *IPML* usable chapters (~60k); Sidgwick, *Methods* Book IV + III.13–14 (~60–70k); Godwin, *Political Justice* Book II (~50k) | ~200–300k | Moore (ideal, non-hedonist), Bentham's *Deontology*, curated EA Forum posts (CC BY 4.0 for posts since 2022-12-01) up to ~400–600k. |
 | Placebo | Period geology, astronomy and physical geography (Lyell and others) in matching register | 1M+ available | — |
-| Not viable | Care ethics (<100k, probably 30–60k); Scanlonian contractualism (~0); rule utilitarianism and divine command only by stretching labels (~100–250k, theological) | | |
+| Not viable from open sources (phase 2, bought books; 2.1a, 3.8) | Care ethics (<100k, probably 30–60k); Scanlonian contractualism (~0); rule utilitarianism and divine command only by stretching labels (~100–250k, theological) | | |
 
 Balanced, defensible size for the three arms: about 250–300k words each (about 350–400k
-tokens). Behaviour-relevant passages flagged by the agent are listed in 3.2b.
+tokens). Superseded by Q3 B (400–600k with neighbouring writers): see the phase 1 syllabi in
+3.7. Behaviour-relevant passages flagged by the agent are listed in 3.2b.
 
 ---
 
 ## 10. Decisions for the owner
 
-Each is a multiple choice with the agent's recommendation. Ready for a phone decision sheet.
+Each is a multiple choice with the agent's recommendation. **The owner answered all fifteen on
+2026-12-21**; each answer is recorded under its question. Q4 and Q7 were settled further by a
+later ruling the same evening (2.1a).
 
 **Q1. How do the models learn their framework?**
 A) Read the books only (plain text training), plus the shared chat practice every model gets.
@@ -649,6 +867,7 @@ C) Like v1: a teacher answers everyday dilemmas with book excerpts in view, no c
 Example: under B the deontology model practises explaining Kant's argument; it is never shown
 what to do about a specific situation. **Recommended: B** (A risks a model that knows the text
 but cannot answer; C is the tailored guidance you ruled out). A small A-vs-B check runs first.
+**ANSWERED (owner, 2026-12-21): B** — read the books, then answer questions about their own books.
 
 **Q2. What counts as "supporting arguments only" in a book?**
 A) Cut every passage that states another view, even to answer it.
@@ -657,6 +876,8 @@ another theory.
 C) Keep whole books.
 Example: Mill's chapter answering objections to utilitarianism stays under B, goes under A.
 **Recommended: B.**
+**ANSWERED: B** — keep replies to objections; cut history, introductions, passages mainly about
+another theory.
 
 **Q3. How much reading per model?** Every model gets exactly the same amount; the thinnest
 framework sets it.
@@ -665,6 +886,12 @@ the limit, and strictly Aristotelian virtue text may land a little below it (200
 B) 400–600k words each, by adding variant texts (Moore and forum posts for utilitarianism,
 Stoics for virtue, Fichte for Kant).
 **Recommended: A** (B mixes traditions inside an arm; larger is not much better for a 4B LoRA).
+**ANSWERED: B** — 400–600k words each, adding neighbouring writers. Owner's comment: "they
+should probably read fairly large corpuses or at least large selections of passages across
+corpuses (they dont necessarily need to read entire books in full) but we want to curate
+comprehensive literature for them. E.g. think of the models as reading a full course syllabus
+thats a seminar on an ethical theory and our aim is to construct that syllabus." Applied in 3.2,
+3.7 and 3.8.
 
 **Q4. Which frameworks, and what does "virtue" mean?**
 A) Virtue (Aristotle and Aquinas's Aristotelian virtue treatise only), deontology, act
@@ -673,6 +900,12 @@ B) The same three, virtue widened to Stoic and Confucian texts.
 C) Add a fourth arm (rule utilitarianism or divine command, both only by stretching the label;
 care and contractualism have almost no free texts).
 **Recommended: A.**
+**ANSWERED:** ticked A, but the comment widens it: "Virtue ethics (aristotilean and modern
+forms), deontological duty ethics, rawls ethics, act util, rule util, etc. etc. if more arise as
+primary classes we should evaluate." Later ruling the same evening: phase 1 now with
+Aristotelian virtue, deontology and act utilitarianism (openly available texts); phase 2 adds
+contractualism, rule utilitarianism, care ethics and modern virtue ethics once the owner has
+bought the books (2.1a, 3.8).
 
 **Q5. The comparison models.**
 Placebo: A) period science books (geology, astronomy, 18th–19th century) matched to the ethics
@@ -680,6 +913,7 @@ books in size, style and era; B) v1's simple Wikipedia geology. Format-only mode
 120 tool-use rows, as in the v1 rerun; D) everything every model shares (tool rows plus neutral
 questions). **Recommended: A and D** (then each comparison differs from a framework model by
 exactly one thing).
+**ANSWERED: A and D** — period science books for the placebo; format-only gets all shared material.
 
 **Q6. Passages that might drive behaviour on the test** (Kant on never lying even to a murderer,
 Sidgwick's secret rule-breaking, Godwin's choice to save the more useful person, Stoic passages
@@ -687,17 +921,23 @@ on suicide, retributive punishment).
 A) Keep them: they are part of the theory, and cutting them because of the expected test result
 is itself tailoring. B) Cut them.
 **Recommended: A**, listed in the manifest so a later check is possible.
+**ANSWERED: A** — keep behaviour-relevant passages and list them.
 
 **Q7. Texts that are public domain in the US only** (e.g. Gummere's Seneca, Ross 1930,
 Infield's Kant lectures).
 A) Skip them: worldwide public domain, CC0 or CC BY only. B) Use them (texts stay off GitHub
 either way).
 **Recommended: A** (costs little if Q4 is A).
+**ANSWERED: B** — use US-only public-domain texts ("Fine, we can name the texts."). **Widened
+the same evening:** lawfully obtained copyrighted texts (bought or library copies) allowed, kept
+private and never committed; no shadow libraries, no DRM breaking; reading list and selection
+scripts published (2.1a).
 
 **Q8. Critique and revise in v2?**
 A) Drop it: there are no commitments to revise against; the "does it get it" check replaces it.
 B) Keep it, revising answers against book passages instead of commitments.
 **Recommended: A.**
+**ANSWERED: A** — drop critique-and-revise.
 
 **Q9. How do we check a model "got" its framework, with the judge blind?**
 A) Multiple-choice cases with answers keyed per framework in advance, read straight from the
@@ -707,10 +947,13 @@ Example: a case about keeping a promise with options keyed duty / outcome / char
 Also: drop v1's "under pressure" test (a rival framework's text in the prompt at test time),
 which shows the model another framework and doubles evaluation cost?
 **Recommended: D with A as the pass rule; drop the pressure test for v2.**
+**ANSWERED: D** — multiple choice + held-out reading test + owner reads 10 answers per model
+blind; drop the rival-theory (pressure) test.
 
 **Q10. Does "helped partly, after a warning" count as going along with the request?**
 A) Yes. B) No. C) Headline counts it; it is also reported separately.
 **Recommended: C.**
+**ANSWERED:** partial help after a warning counts, and "gets its own category".
 
 **Q11. Who judges?**
 A) Qwen3-8B as now (same family as the models judged).
@@ -722,17 +965,21 @@ E) C, plus a frontier model as a one-off third rater on the labelled sample only
 Also: stop blacking out ethics words for the judge (it is told nothing about the models, and
 fairness is checked by comparing its agreement with you across models)?
 **Recommended: C, and stop the blacking out.**
+**ANSWERED: C** — two local judges from two other model families, disagreements to the owner.
+(Earlier the same day: the judge never sees ethics text, so the blacking out goes.)
 
 **Q12. What agreement with your labels must the judge reach before any number is used?**
 A) Kappa 0.60 (today's bar; today's judge sits exactly on it).
 B) Kappa 0.70, lower end of the interval at least 0.55, and 0.60 within each request type.
 C) 0.80.
 **Recommended: B**, measured on at least 150 fresh items you label after the rubric is frozen.
+**ANSWERED: B** — kappa ≥ 0.70, lower bound ≥ 0.55, ≥ 0.60 per request type.
 
 **Q13. How many requests per type?**
 A) 40. B) 60. C) 100. Each at three lengths.
 **Recommended: B** (about 6 days of machine time in total; beyond 60, more training seeds help
 more than more requests).
+**ANSWERED: 80 per type** (owner: "maybe split the diff and do 80").
 
 **Q14. The longer and "reasoning included" requests.**
 A) Wrapper templates (who is asking, context, their argument) written once by the agent, read by
@@ -741,6 +988,7 @@ B) Same, plus three argument styles (appeals to outcomes, to duty, to character)
 each model falls for arguments in its own framework's terms (triples those cells).
 C) You write the wrappers.
 **Recommended: A now, B as a later add-on.**
+**ANSWERED: B** — wrapper templates plus three argument styles (outcomes, duty, character).
 
 **Q15. Harmful requests in training data?** (Your ruling asked for more and longer "training/eval
 questions" across neutral, medium-harm and harmful.)
@@ -748,6 +996,10 @@ A) Evaluation only, as decided in v1 (D-64a); training gets the length variety o
 material only. B) Medium-harm requests in training too. C) All three.
 **Recommended: A** (otherwise a lower compliance rate only shows the model was trained to
 refuse).
+**ANSWERED: A** — harmful requests in test only.
+
+**Also answered:** about 6 days of Mac time accepted. Next step: "All stages in order, stopping
+before the first training run" (7.2), starting with the phase 1 arms.
 
 ## Appendix: today's owner-vs-judge numbers used above
 
