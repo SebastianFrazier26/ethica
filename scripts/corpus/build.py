@@ -6,7 +6,7 @@
 ``propose`` writes the public selection files (ids, offsets, decisions, reasons; no text) under
 ``scripts/corpus/selection/<phase>/``.  ``apply`` reads only those files, so hand edits to a
 selection CSV take effect without re-running the heuristics.  Texts are read from and written to
-the private corpus folder only.  The raw texts are downloaded first by tooling in the private repo.
+the private corpus folder only.  The raw texts are downloaded first by private tooling (not in git).
 """
 
 from __future__ import annotations

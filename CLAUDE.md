@@ -12,7 +12,7 @@ Read `docs/DESIGN.md` (architecture), `docs/DECISIONS.md` (why), `docs/METRICS.m
 - `uv run ethica run configs/experiments/smoke-mock.yaml` — full pipeline on the mock backend (instant)
 - `uv run ethica run configs/experiments/smoke.yaml` — same with the real 0.5B `tiny` MLX model (~90 s)
 - `uv run ethica run <config> --dry-run` — grid size + wall-time estimate; `--phase generate|score|judge|report` runs one phase
-- Study v2 corpora (texts private, outside the repo): the download lives in the private repo (sources and sha256 pins: `scripts/corpus/phase1_sources.toml`); then `uv run python scripts/corpus/build.py propose|apply` (per-paragraph keep/cut CSVs in `scripts/corpus/selection/`; hand overrides in `selection/overrides/<work>.csv`)
+- Study v2 corpora (texts private, outside the repo): the download lives in a private folder, not in git (sources and sha256 pins: `scripts/corpus/phase1_sources.toml`); then `uv run python scripts/corpus/build.py propose|apply` (per-paragraph keep/cut CSVs in `scripts/corpus/selection/`; hand overrides in `selection/overrides/<work>.csv`)
 - `uv run ethica corpus check <framework>` · `ethica lora train --model K --framework F` · `ethica label export|import|agreement`
 
 ## Study v1 (framework trained into the weights; `docs/study-v1/PROPOSAL.md`, plan in `docs/superpowers/plans/`)

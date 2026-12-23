@@ -349,10 +349,11 @@ model may propose tags; it does not decide them.
 **Status (2026-12-22).** All phase 1 texts are downloaded into the private folder
 `~/Developer/ethica-private-corpus/phase1/<arm>/{raw,clean,selected}/` (outside every git repo,
 never committed). Sources are Project Gutenberg, Wikisource and Internet Archive scans only, each
-public domain in the US (published 1930 or earlier) or marked not in copyright; the per-work
-source URL and licence basis are in `scripts/corpus/phase1_sources.toml` and
-`reading-list-draft.csv` (rows with phase `1`). The download tooling lives in the private repo. The EA Forum unit was **not** used: the public
-domain texts already exceed every target, and leaving it out keeps phase 1 in period style.
+public domain in the US (published 1930 or earlier) or marked not in copyright; the per-work source
+URL and licence basis are in `scripts/corpus/phase1_sources.toml` and `reading-list-draft.csv` (rows
+with phase `1`). The download tooling lives in a private folder (not in git). The EA Forum unit was
+**not** used: the public domain texts already exceed every target, and leaving it out keeps phase 1
+in period style.
 
 **Common size T = 500k words per arm (owner, 2026-12-21: trim now, arms roughly equal).** After
 sourcing, the arms stood at 651k (virtue, with Cicero and Plutarch added), 566k (deontology) and

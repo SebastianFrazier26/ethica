@@ -2,8 +2,8 @@
 
 ## 2026-12-23 (corpus download moved)
 
-- The phase 1 corpus download (`scripts/corpus/fetch.py` and its tests) now lives in the private
-  repo. The source manifest and sha256 pins stay here; `build.py` reads them through
+- The phase 1 corpus download (`scripts/corpus/fetch.py` and its tests) now lives in a private
+  folder (not in git). The source manifest and sha256 pins stay here; `build.py` reads them through
   `scripts/corpus/sources.py`.
 
 ## 2026-12-22 (phase 1 corpus pinned)

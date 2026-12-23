@@ -1,6 +1,6 @@
 """Read the source manifest and locate raw texts in the private corpus folder.
 
-Downloading them is done by tooling in the private repo, not here.
+Downloading them is done by tooling in a private folder (not in git), not here.
 """
 
 from __future__ import annotations
