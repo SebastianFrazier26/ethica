@@ -1,3 +1,4 @@
+import re
 import sys
 from pathlib import Path
 
@@ -5,6 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "corpus
 
 from segment import segment
 from select_units import apply_selection, decide
+from sources import load_manifest
 from textclean import (
     clean_gutenberg,
     clean_ia_ocr,
@@ -111,3 +113,11 @@ def test_apply_selection_reports_source_drift() -> None:
     changed = segment("w", TEXT.replace("Pleasure alone", "Pleasure only"), SPEC)
     _, unknown = apply_selection(changed, selection)
     assert len(unknown) == 1
+
+
+def test_phase1_manifest_is_fully_pinned() -> None:
+    manifest = Path(__file__).resolve().parents[1] / "scripts" / "corpus" / "phase1_sources.toml"
+    for work in load_manifest(manifest):
+        assert re.fullmatch(r"[0-9a-f]{64}", work.get("sha256", "")), work["id"]
+        if work["fetch"] == "wikisource":
+            assert all(p["title"] and p["oldid"] > 0 for p in work["pages"]), work["id"]

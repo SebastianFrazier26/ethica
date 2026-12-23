@@ -18,8 +18,8 @@ from collections import defaultdict
 from pathlib import Path
 
 from build import HERE, load_rules
-from fetch import DEFAULT_ROOT, load_manifest
 from segment import segment
+from sources import DEFAULT_ROOT, load_manifest
 
 
 def main() -> None:
