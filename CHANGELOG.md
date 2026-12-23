@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23 (corpus download moved)
+
+- The phase 1 corpus download (`scripts/corpus/fetch.py` and its tests) now lives in a private
+  folder (not in git). The source manifest and sha256 pins stay here; `build.py` reads them through
+  `scripts/corpus/sources.py`.
+
 ## 2026-12-22 (phase 1 corpus pinned)
 
 - `scripts/corpus/phase1_sources.toml` pins every Wikisource page to the revision id (`oldid`) the

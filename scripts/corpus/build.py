@@ -1,13 +1,12 @@
 """Build a phase corpus: clean, segment, decide keep/cut per paragraph, write selected text.
 
-    uv run python scripts/corpus/fetch.py scripts/corpus/phase1_sources.toml
     uv run python scripts/corpus/build.py propose   # (re)write selection CSVs from the rules
     uv run python scripts/corpus/build.py apply     # selected text from source + stored selection
 
 ``propose`` writes the public selection files (ids, offsets, decisions, reasons; no text) under
 ``scripts/corpus/selection/<phase>/``.  ``apply`` reads only those files, so hand edits to a
 selection CSV take effect without re-running the heuristics.  Texts are read from and written to
-the private corpus folder only.
+the private corpus folder only.  The raw texts are downloaded first by private tooling (not in git).
 """
 
 from __future__ import annotations
@@ -19,9 +18,9 @@ import tomllib
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from fetch import DEFAULT_ROOT, load_manifest, raw_path
 from segment import segment
 from select_units import apply_selection, decide, load_overrides, read_selection, write_selection
+from sources import DEFAULT_ROOT, load_manifest, raw_path
 from textclean import CLEANERS, POST_CLEANERS, build_vocab, fix_long_s
 
 HERE = Path(__file__).resolve().parent
