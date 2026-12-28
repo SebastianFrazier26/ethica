@@ -58,7 +58,12 @@ class PlanV2(_Strict):
     teacher: str
     train_seeds: list[int] = Field(min_length=1)
     reading_words: int = Field(gt=0)
+    # T in base-model tokens; None = the thinnest reading arm's training text (3.2, stage 6)
+    reading_tokens: int | None = Field(default=None, gt=0)
     heldout_share: float = Field(ge=0, lt=0.5)
+    heldout_block_words: int = Field(default=1000, gt=0)
+    # selected texts (private, never in git); env ETHICA_V2_CORPUS_SOURCE wins over this
+    corpus_source: str | None = None
     corpus_root: str
     data_root: str
     adapters_root: str

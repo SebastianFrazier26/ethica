@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-28 (study v2, stage 6)
+
+- `ethica.training.corpus_v2` and `scripts/v2_pipeline.py corpus`: held-out split (5%, whole
+  paragraph blocks spread over the syllabus), every reading arm cut to exactly T base-model
+  tokens, fixed-length packing. Outputs stay in the gitignored `corpora/v2/`; `build.json` holds
+  counts and hashes, no text. Provisional T on the phase 1 text: 570,236 tokens (placebo not yet
+  sourced). D-83.
+
 ## 2026-12-28 (study v2, stage 1)
 
 - `configs/training/v2-phase1.yaml`: the phase 1 training plan, checked by

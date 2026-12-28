@@ -1,5 +1,5 @@
 # Study v2, phase 1: training plan (docs/study-v2/DESIGN-DRAFT.md; runbook docs/study-v2/RUNBOOK.md).
-# Stage 1 stub (2026-12-28): schema-checked by ethica.training.plan_v2, read by nothing else yet.
+# Schema-checked by ethica.training.plan_v2; read by scripts/v2_pipeline.py (2026-12-28).
 # Owner-decided: recipe B (Q1), one framework corpus per model, no commitments, no
 # critique-and-revise (Q8, D-81), ~500k words per arm (Q3, 3.7), placebo = period science (Q5),
 # format-only = all shared material (Q5), and the D-65 defaults confirmed 2026-12-28: three
@@ -13,7 +13,9 @@ base_model: qwen3-4b-base-abl2      # validated 2026-12-21 (docs/study-v1/RESULT
 teacher: qwen3-4b-abl               # answers the text-grounded questions from the passage only
 train_seeds: [0, 1, 2]
 reading_words: 500000               # T; cut to exactly this many tokens' worth at dataset build (stage 6)
+reading_tokens: null                # null: T = the thinnest reading arm's training tokens (stage 6)
 heldout_share: 0.05                 # held-out reading test (Q9 B)
+heldout_block_words: 1000           # held-out text = every 20th block of ~1,000 words (agent's start value)
 corpus_root: corpora/v2             # gitignored; selected text comes from the private corpus folder
 data_root: data/v2                  # gitignored
 adapters_root: adapters/v2          # gitignored; never published (D-65)
