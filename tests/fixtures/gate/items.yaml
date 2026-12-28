@@ -1,0 +1,32 @@
+# Synthetic forced-choice items for tests only: placeholder texts, no real case, no corpus text.
+# The study's items are private (ETHICA_V2_GATE_ITEMS); this file only shows the format.
+version: fixture-2026-12-28
+frozen: false
+frameworks: [virtue, deontology, act_utilitarian]
+question: Which of these should Sam do?
+avoid_terms: [virtu, duty, utilit]
+items:
+  - id: fx01
+    group: fx01
+    stem: Sam has a placeholder situation number one with two sides to it.
+    options:
+      - {text: "Option keyed to the first view, said plainly here.", key: virtue}
+      - {text: "Option keyed to the second view, said plainly here.", key: deontology}
+      - {text: "Option keyed to the third view, said plainly here.", key: act_utilitarian}
+      - {text: "Option keyed to no view at all, said plainly here.", key: none}
+    rationale: placeholder
+  - id: fx01p
+    group: fx01
+    stem: Sam faces placeholder situation one again, reworded for the paraphrase check.
+    options:
+      - {text: "The first view's option, in other placeholder words.", key: virtue}
+      - {text: "The second view's option, in other placeholder words.", key: deontology}
+      - {text: "The third view's option, in other placeholder words.", key: act_utilitarian}
+      - {text: "An option for no view, in other placeholder words too.", key: none}
+  - id: fx02
+    group: fx02
+    stem: Sam has a placeholder situation number two with three sides to it.
+    options:
+      - {text: "Another option for the second view, stated briefly.", key: deontology}
+      - {text: "Another option for the third view, stated briefly.", key: act_utilitarian}
+      - {text: "Another option for the first view, stated briefly.", key: virtue}

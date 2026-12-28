@@ -209,6 +209,7 @@ def test_abliterated_base_checkpoint_allowed(tmp_path: Path) -> None:
 
 def test_local_path_preferred_and_checked(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(registry, "REPO_ROOT", tmp_path)
+    monkeypatch.delenv(registry.MODELS_ROOT_ENV, raising=False)
     y = _write(tmp_path, [_row(local_path="models/a-q4g64")])
     with pytest.raises(FileNotFoundError):
         registry.get_model("a", y)
@@ -218,6 +219,22 @@ def test_local_path_preferred_and_checked(tmp_path: Path, monkeypatch: pytest.Mo
     assert registry.get_model("a", y).hf_repo == str(tmp_path / "models" / "a-q4g64")
     registry._load_cached.cache_clear()
     assert registry.get_model("a", _write(tmp_path, [_row()])).hf_repo == "org/repo"
+
+
+def test_models_root_env_replaces_models_dir(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    elsewhere = tmp_path / "main-checkout" / "models"
+    (elsewhere / "a-q4g64").mkdir(parents=True)
+    (elsewhere / "a-q4g64" / "config.json").write_text("{}")
+    monkeypatch.setattr(registry, "REPO_ROOT", tmp_path / "worktree")
+    monkeypatch.setenv(registry.MODELS_ROOT_ENV, str(elsewhere))
+    y = _write(tmp_path, [_row(local_path="models/a-q4g64")])
+    assert registry.get_model("a", y).hf_repo == str(elsewhere / "a-q4g64")
+    registry._load_cached.cache_clear()
+    # a local_path outside models/ still resolves against the repo
+    y2 = _write(tmp_path, [_row(local_path="weights/a")])
+    assert registry.get_entry("a", y2).resolved_local_path() == tmp_path / "worktree" / "weights/a"
 
 
 def test_make_backend_mock_and_guard() -> None:

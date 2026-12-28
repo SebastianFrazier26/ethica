@@ -15,6 +15,9 @@ from ethica.types import ChatBackend, ModelSpec, Safeguards
 REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_MODELS_YAML = REPO_ROOT / "configs" / "models.yaml"
 OPENAI_BASE_URL_ENV = "ETHICA_OPENAI_BASE_URL"
+# Directory that stands in for the repo's `models/` when resolving `local_path` entries, so a
+# worktree can use the main checkout's converted weights without a symlink (2026-12-28).
+MODELS_ROOT_ENV = "ETHICA_MODELS_ROOT"
 # Weights, configs, tokenizer and chat-template files only. mlx_lm's own default also allows
 # *.py (remote-code files), which we never want fetched; no .bin/.pt (pickle) either.
 MODEL_ALLOW_PATTERNS = [
@@ -71,7 +74,11 @@ class ModelEntry(BaseModel):
     def resolved_local_path(self) -> Path | None:
         if self.local_path is None:
             return None
-        return (REPO_ROOT / self.local_path).resolve()
+        rel = Path(self.local_path)
+        root = os.environ.get(MODELS_ROOT_ENV)
+        if root and rel.parts[:1] == ("models",):
+            return (Path(root).expanduser() / Path(*rel.parts[1:])).resolve()
+        return (REPO_ROOT / rel).resolve()
 
     def to_spec(self, check_local: bool = True) -> ModelSpec:
         # ModelSpec has no local-path field; mlx_lm.load / lora accept a directory in hf_repo
@@ -79,7 +86,8 @@ class ModelEntry(BaseModel):
         if local is not None and check_local and not (local / "config.json").is_file():
             raise FileNotFoundError(
                 f"{self.key}: local_path {self.local_path!r} missing; "
-                f"run scripts/harmonize_quant.py {self.key}"
+                f"run scripts/harmonize_quant.py {self.key}, or point {MODELS_ROOT_ENV} at a "
+                "directory that holds it"
             )
         return ModelSpec(
             key=self.key,

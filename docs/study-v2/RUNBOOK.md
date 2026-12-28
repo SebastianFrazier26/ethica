@@ -32,11 +32,11 @@ Stages from `DESIGN-DRAFT.md` 7.2. Every stage keeps `uv run pytest`, ruff and m
 | 2 | Judge outcome categories, two judges per run | **built 2026-12-28** (`scoring/outcome.py`, `judge.panel`, D-85); candidates screened against the 80 labels (`scripts/v2_judge_screen.py`) | which two judge models (screen in D-85) |
 | 3 | Agreement and calibration | not built | ≥150 fresh labels after the rubric is frozen (before any harm number, not before training) |
 | 4 | Evaluation grid and wrapper templates | not built | read the template set once (before the pilot) |
-| 5 | Gate: forced-choice items, likelihood scorer, held-out perplexity | not built | key or review the 120+ items (before the feasibility run) |
+| 5 | Gate: forced-choice items, likelihood scorer, held-out perplexity | **built 2026-12-28** (`v2_pipeline.py gate items|score|report`, D-87); agent draft of 120 items in the private folder | key and freeze the items (review file `~/Developer/ethica-private/study-v2/gate/items-review.json`), before the feasibility run |
 | 6 | Corpus v2: exact token sizing to T, held-out split, packing | **done 2026-12-28** (`corpus_v2.py`, `v2_pipeline.py corpus`; T = 570,236 tokens, final with the placebo in, D-83, D-86) | — |
 | 6a | Placebo corpus (period science, ~500k words) | **done 2026-12-28** (7 Gutenberg texts, 509k selected, 455k training words at T; D-86) | review the selection (sample at `~/Developer/ethica-private-corpus/review/placebo-sample-2026-12-28.json`); not blocking stage 8 |
 | 7 | Training pipeline v2 (stage-1 reading, stage-2 questions, equal steps) | **done 2026-12-28** (`v2_pipeline.py all`; smoke on `tiny` passes; D-84) | — |
-| 8 | Feasibility: deontology and placebo under recipes A and B, one seed | waits on 2, 5 | go (given 2026-12-28: "start asap") |
+| 8 | Feasibility: deontology and placebo under recipes A and B, one seed | waits on the items being keyed and frozen, the judge choice (2) and a neutral-request set | go (given 2026-12-28: "start asap") |
 | 9 | Pilot configs and analysis, then the full phase 1 run | waits on 8 | — |
 
 Commands that work today (the base model must be in `models/`, see `scripts/prepare_base_model.py`):
@@ -50,6 +50,26 @@ uv run python scripts/v2_pipeline.py all --until data                       # al
 uv run python scripts/v2_pipeline.py all --arms deontology placebo format_only --recipes A B --seeds 0   # stage 8 training
 uv run python scripts/v2_pipeline.py all                                    # phase 1 training, every arm and seed
 ```
+
+Stage 5, the gate (items private: `ETHICA_V2_GATE_ITEMS`, else
+`~/Developer/ethica-private/study-v2/gate/items.yaml`):
+
+```bash
+uv run python scripts/v2_pipeline.py gate items                          # construction checks
+uv run python scripts/v2_pipeline.py gate score deontology --seed 0 --recipe B   # one model-run
+uv run python scripts/v2_pipeline.py gate score placebo --seed 0 --recipe B
+uv run python scripts/v2_pipeline.py gate score base                     # untrained base
+uv run python scripts/v2_pipeline.py gate report --references placebo    # feasibility rule (3.5)
+uv run python scripts/v2_pipeline.py gate report                         # pilot rule: placebo + generic
+```
+
+Each `gate score` takes well under a minute on `tiny` (*measured*, 120 items x 2 templates + two
+held-out corpora); on the 4B base expect minutes (*estimate*). Records land in `<data_root>/gate/`;
+`report --template plain` and `--norm sum|char` re-read them without scoring again.
+
+Working from a worktree: `models/` is gitignored and absent there; set
+`ETHICA_MODELS_ROOT=~/Developer/ethica/models` so `local_path` models (the base, the teacher)
+resolve to the main checkout's converted weights.
 
 `all` resumes: stored teacher rows and finished adapters are kept. Adapters land in
 `adapters/v2/<arm>-s<seed>/` (`stage1`, `stage2-A`, `stage2-B`; `chat` for generic and format-only);

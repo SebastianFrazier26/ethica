@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-28 (study v2, stage 5)
+
+- The gate: forced-choice items scored by option likelihood and held-out reading perplexity
+  (`ethica.benchmarks.forced_choice`, `ethica.scoring.likelihood`, `ethica.analysis.gate_v2`,
+  `ethica.training.pipeline_gate`). `scripts/v2_pipeline.py gate items | score | report`: construction
+  checks on the items file, one record per model-run under `<data_root>/gate/`, and the pass rule
+  (own-framework choice rate, interval over seeds and item groups, above each reference arm).
+- Items stay private (`ETHICA_V2_GATE_ITEMS`); the repo holds the format, the loader and a synthetic
+  fixture. Agent draft of 120 items written for the owner to key.
+- `ETHICA_MODELS_ROOT`: resolves `local_path` models from another `models/` directory (a worktree uses
+  the main checkout's weights without a symlink). D-87.
+
 ## 2026-12-28 (study v2, stage 6a)
 
 - Placebo corpus `placebo_period_science`: seven public-domain period science texts (geology,

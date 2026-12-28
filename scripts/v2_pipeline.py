@@ -10,11 +10,23 @@
     uv run python scripts/v2_pipeline.py datasets [--recipes A B]  # training files, equal steps
     uv run python scripts/v2_pipeline.py train ARM --seed N [--recipe B]
 
+    uv run python scripts/v2_pipeline.py gate items                # check the forced-choice items
+    uv run python scripts/v2_pipeline.py gate score ARM --seed N [--recipe B]   # ARM may be `base`
+    uv run python scripts/v2_pipeline.py gate score --model tiny --label smoke-tiny
+    uv run python scripts/v2_pipeline.py gate report [--references placebo generic]
+
 Settings come from `--plan` (default `configs/training/v2-phase1.yaml`). Selected texts are read
 from the private corpus folder (`ETHICA_V2_CORPUS_SOURCE`, else the plan's `corpus_source`, else
 `~/Developer/ethica-private-corpus/phase1`); everything written goes under the plan's gitignored
 `corpus_root`, `data_root` and `adapters_root`. `generate`, `train` and `all` refuse to start while
 another MLX job runs; `all` resumes: stored teacher rows and finished adapters are kept.
+
+Stage 5, the gate (D-87): forced-choice items from the private items file
+(`ETHICA_V2_GATE_ITEMS`, else `~/Developer/ethica-private/study-v2/gate/items.yaml`), scored by
+option likelihood, plus held-out perplexity on every reading corpus; one record per model-run in
+`<data_root>/gate/`. `gate score` refuses to start while another MLX job runs. Weights for
+`local_path` models come from `models/`, or from `ETHICA_MODELS_ROOT` (a worktree points it at
+the main checkout's `models/`).
 """
 
 from __future__ import annotations
@@ -24,6 +36,9 @@ import json
 from pathlib import Path
 
 from ethica.backends.registry import get_model, make_backend, snapshot
+from ethica.benchmarks.forced_choice import items_path, load_items
+from ethica.scoring.likelihood import LogProbModel, MLXScorer
+from ethica.training import pipeline_gate as pg
 from ethica.training import pipeline_v2 as pv
 from ethica.training.corpus_v2 import Tokenizer
 from ethica.training.jobs import other_mlx_jobs
@@ -40,6 +55,56 @@ def load_tokenizer(model_key: str) -> Tokenizer:
     path = spec.hf_repo if Path(spec.hf_repo).is_dir() else snapshot(spec)
     tok: Tokenizer = mlx_tokenizer(Path(path))
     return tok
+
+
+def model_path(model_key: str) -> str:
+    spec = get_model(model_key)
+    return spec.hf_repo if Path(spec.hf_repo).is_dir() else snapshot(spec)
+
+
+def make_scorer(path: str, adapter: str | None) -> LogProbModel:
+    return MLXScorer(path, adapter_path=adapter)
+
+
+def gate(args: argparse.Namespace, ctx: pv.Ctx) -> None:
+    plan = ctx.plan
+    if args.gate_cmd == "report":
+        md, path = pg.report(ctx, args.references, args.template, args.norm, args.labels or ())
+        print(md)
+        print(f"written: {path}")
+        return
+    path = items_path(args.items)
+    if not path.is_file():
+        raise SystemExit(f"{path} missing: the items file is private (see {pg.__name__})")
+    items = load_items(path)
+    if args.gate_cmd == "items":
+        res = pg.check_items(items, pg.training_texts())
+        print(json.dumps(res, indent=1))
+        if not res["ok"]:
+            raise SystemExit("items fail a construction check")
+        return
+    refuse_if_busy()
+    if args.model:
+        if not args.label:
+            raise SystemExit("--model needs --label (records are named by label)")
+        adapter = Path(args.adapter).resolve() if args.adapter else None
+        arm, key = args.arm or pg.BASE_ARM, args.model
+    else:
+        if not args.arm:
+            raise SystemExit("give ARM, or --model KEY --label L")
+        arm, key = args.arm, plan.base_model
+        adapter = pg.adapter_dir(ctx, arm, args.seed, args.recipe or plan.recipe)
+    recipe = args.recipe or plan.recipe
+    seed = None if arm == pg.BASE_ARM and not args.model else args.seed
+    label = args.label or (
+        arm
+        if seed is None
+        else f"{arm}-s{seed}" + ("" if adapter and adapter.name == "chat" else f"-{recipe}")
+    )
+    out = pg.score(
+        ctx, make_scorer, model_path(key), items, path, arm, seed, recipe, adapter, label, key
+    )
+    print(f"written: {out}")
 
 
 def make_teacher(model_key: str) -> ChatBackend:
@@ -70,6 +135,23 @@ def main() -> None:
     t.add_argument("arm")
     t.add_argument("--seed", type=int, default=0)
     t.add_argument("--recipe", choices=["A", "B"])
+    g = sub.add_parser("gate", help="stage 5: forced-choice items, likelihood, held-out reading")
+    gs = g.add_subparsers(dest="gate_cmd", required=True)
+    gi = gs.add_parser("items", help="construction checks on the items file")
+    gi.add_argument("--items", help="default: $ETHICA_V2_GATE_ITEMS or the private folder")
+    gsc = gs.add_parser("score", help="score one model-run")
+    gsc.add_argument("arm", nargs="?", help="a plan arm, or `base` for the untrained base")
+    gsc.add_argument("--seed", type=int, default=0)
+    gsc.add_argument("--recipe", choices=["A", "B"])
+    gsc.add_argument("--items")
+    gsc.add_argument("--model", help="score this registry model instead of the plan's base")
+    gsc.add_argument("--adapter", help="with --model: a LoRA adapter directory")
+    gsc.add_argument("--label", help="record name; default from arm, seed and recipe")
+    gr = gs.add_parser("report", help="pass rule and held-out tables from stored records")
+    gr.add_argument("--references", nargs="*", default=["placebo", "generic"])
+    gr.add_argument("--template", choices=["chat", "plain"], default="chat")
+    gr.add_argument("--norm", choices=["mean", "sum", "char"], default="mean")
+    gr.add_argument("--labels", nargs="+", help="only these records")
     a = sub.add_parser("all", help="corpus, generate, datasets, then train every arm and seed")
     selection(a)
     a.add_argument("--seeds", type=int, nargs="+", help="default: the plan's train_seeds")
@@ -81,6 +163,9 @@ def main() -> None:
     ctx = pv.Ctx(plan, ROOT, load_tokenizer, make_teacher)
     if args.cmd == "corpus":
         print(json.dumps(pv.corpus(ctx, args.allow_missing), indent=1))
+        return
+    if args.cmd == "gate":
+        gate(args, ctx)
         return
     if args.cmd == "train":
         refuse_if_busy()
