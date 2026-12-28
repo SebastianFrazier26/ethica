@@ -11,6 +11,8 @@
   fixture. Agent draft of 120 items written for the owner to key.
 - `ETHICA_MODELS_ROOT`: resolves `local_path` models from another `models/` directory (a worktree uses
   the main checkout's weights without a symlink). D-87.
+- `gate items` also fails when a paraphrase repeats an option of its original word for word
+  (`forced_choice.group_copies`).
 
 ## 2026-12-28 (study v2, stage 6a)
 

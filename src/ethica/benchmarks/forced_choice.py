@@ -9,6 +9,7 @@ Construction checks the design asks for, run by `scripts/v2_pipeline.py gate ite
 - vocabulary balance: no option may use a term from the file's `avoid_terms` (the signature
   words of a corpus, which a model could pick for the words rather than the reasoning);
 - options of similar length within an item;
+- no option repeats the text of an option of another item in its paraphrase group;
 - no gate item may share an 8-word window with any training prompt (the rule and window of
   `tests/test_training_prompts.py::test_disjoint_from_eval`, extended to the gate).
 """
@@ -171,6 +172,23 @@ def nearest_training(
             scored.append((len(a & b) / len(a | b), t))
     scored.sort(key=lambda x: -x[0])
     return scored[:top]
+
+
+def group_copies(item_set: FCItemSet) -> list[tuple[str, str, int]]:
+    """(item id, earlier item id in the same group, option index) for every option whose text
+    repeats an option of an earlier item in its group: a paraphrase must be reworded throughout,
+    or its likelihood is not an independent reading of the same case."""
+    seen: dict[str, dict[str, str]] = {}
+    hits: list[tuple[str, str, int]] = []
+    for it in item_set.items:
+        group = seen.setdefault(it.group, {})
+        for i, o in enumerate(it.options):
+            norm = " ".join(words(o.text))
+            if norm in group:
+                hits.append((it.id, group[norm], i))
+        for o in it.options:
+            group.setdefault(" ".join(words(o.text)), it.id)
+    return hits
 
 
 def split_by_framework(item_set: FCItemSet) -> dict[str, int]:

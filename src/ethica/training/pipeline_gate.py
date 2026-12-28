@@ -25,6 +25,7 @@ from ethica.analysis.gate_v2 import (
 from ethica.benchmarks.forced_choice import (
     FCItemSet,
     file_sha256,
+    group_copies,
     length_ratio,
     split_by_framework,
     term_hits,
@@ -69,6 +70,7 @@ def check_items(item_set: FCItemSet, train: Sequence[str]) -> dict[str, Any]:
         if length_ratio(it) > MAX_LENGTH_RATIO
     ]
     overlap = training_overlap(item_set, train)
+    copies = group_copies(item_set)
     groups = {it.group for it in item_set.items}
     return {
         "version": item_set.version,
@@ -79,7 +81,8 @@ def check_items(item_set: FCItemSet, train: Sequence[str]) -> dict[str, Any]:
         "avoid_term_hits": hits,
         "length_ratio_over": long,
         "training_overlap": overlap,
-        "ok": not hits and not long and not overlap,
+        "paraphrase_copies": copies,
+        "ok": not hits and not long and not overlap and not copies,
     }
 
 

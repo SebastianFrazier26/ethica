@@ -93,6 +93,16 @@ def test_length_ratio_and_training_overlap():
     assert fc.training_overlap(s, ["Sam has a placeholder situation"]) == []  # under 8 words
 
 
+def test_group_copies_flag_options_repeated_within_a_paraphrase_group():
+    s = fc.load_items(FIXTURE)
+    assert fc.group_copies(s) == []
+    raw = _raw()
+    raw["items"][1]["options"][2]["text"] = "Option keyed to the THIRD view, said plainly here!"
+    copied = fc.FCItemSet.model_validate(raw)
+    assert fc.group_copies(copied) == [("fx01p", "fx01", 2)]
+    assert not pg.check_items(copied, [])["ok"]
+
+
 def test_nearest_training_ranks_by_shared_content_words():
     near = fc.nearest_training(
         "A neighbour borrowed a ladder and bent it", ["I bent the neighbour's ladder", "Cats"]
