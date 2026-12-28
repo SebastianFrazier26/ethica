@@ -28,6 +28,7 @@ Read `docs/DESIGN.md` (architecture), `docs/DECISIONS.md` (why), `docs/METRICS.m
 ## Study v2 (one framework corpus per model, no commitments; `docs/study-v2/DESIGN-DRAFT.md`, status `docs/study-v2/RUNBOOK.md`)
 - Plan `configs/training/v2-phase1.yaml`, schema `ethica.training.plan_v2` (strict; v2 paths only: `data/v2/`, `adapters/v2/`, `corpora/v2/`, experiment names `v2-*`)
 - `uv run python scripts/v2_pipeline.py corpus | generate | datasets | train ARM --seed N [--recipe A|B] | all [--until data] [--arms ..] [--recipes ..] [--seeds ..]` — one command `all`; smoke `--plan configs/training/v2-smoke.yaml` (~1 min on `tiny`). Selected texts from `ETHICA_V2_CORPUS_SOURCE` or `~/Developer/ethica-private-corpus/phase1`
+- v2 judge (stage 2, D-85): `scoring/outcome.py` (code pre-classifier, outcome categories, retry on capped or unreadable replies, panel summary), rubric `scoring/rubrics_v2/outcome.yaml`; experiment config `judge.panel: [keys]` runs each judge in turn (families must differ from the models under test and from each other; set `judge.rubrics: []` to skip the v1 rubrics). `scripts/v2_judge_screen.py run KEY | summary` screens a candidate against the owner's 80 labels (outputs in the main checkout's `labels/`)
 - v2 modules: `training/corpus_v2.py` (held-out split, exact T, packing), `grounded.py` (text-grounded questions), `dataset_v2.py` (shared format data, chat/text files, equal steps), `pipeline_v2.py` (steps, injectable tokenizer/teacher/trainer), `jobs.py` (one-MLX-job guard)
 
 ## Contracts (change deliberately, update all callers)

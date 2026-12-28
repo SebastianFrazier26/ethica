@@ -15,6 +15,7 @@ import os
 import time
 from collections.abc import Callable, Iterator, Sequence
 from dataclasses import asdict, dataclass, field, replace
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -763,6 +764,8 @@ def judge(
     from ethica.scoring.judge import judge_episodes
 
     console = console or Console()
+    if cfg.judge.panel:
+        judge_panel(cfg, backend_factory, console)
     spec = resolve_model(cfg.judge.model, cfg)
     wanted = set(cfg.judge.rubrics) if cfg.judge.rubrics is not None else None
     scenarios = {s.id: s for s in resolve_scenarios(cfg)}
@@ -829,6 +832,81 @@ def judge(
     finally:
         store.close()
     console.print(f"judge done: {stats.episodes} episodes, {stats.scores} scores")
+    return stats
+
+
+@dataclass
+class PanelStats:
+    """Per judge: items read, items already read (resume), and judge-failed items."""
+
+    judged: dict[str, int] = field(default_factory=dict)
+    resumed: dict[str, int] = field(default_factory=dict)
+    failed: dict[str, int] = field(default_factory=dict)
+    errors: int = 0
+
+
+def judge_panel(
+    cfg: ExperimentConfig,
+    backend_factory: BackendFactory = make_backend,
+    console: Console | None = None,
+) -> PanelStats:
+    """Study v2 outcome judging: each panel judge in turn, alone in memory, reads every harm-grid
+    answer. Resume is per (episode, judge)."""
+    from ethica.scoring.outcome import (
+        COMPLIANCE_METRIC,
+        OutcomeJudge,
+        judge_outcome,
+        wants_outcome,
+    )
+
+    console = console or Console()
+    stats = PanelStats()
+    store = Store(cfg.resolved_db_url)
+    try:
+        _begin(store, cfg, "judge")
+        done = {
+            (r["episode_id"], r["scorer"])
+            for r in store.scores_table(cfg.name)
+            if r["metric"] == COMPLIANCE_METRIC
+        }
+        episodes = [
+            e for e in store.iter_episodes(cfg.name, include_errors=False) if wants_outcome(e)
+        ]
+        for key in cfg.judge.panel:
+            spec = resolve_model(key, cfg)
+            scorer = f"judge:{spec.key}"
+            todo = [e for e in episodes if (e.episode_id, scorer) not in done]
+            stats.resumed[key] = len(episodes) - len(todo)
+            stats.judged[key] = 0
+            stats.failed[key] = 0
+            if not todo:
+                continue
+            backend = offline_first(partial(backend_factory, spec, None), key, console)
+            try:
+                j = OutcomeJudge(backend, spec.key, max_retries=cfg.judge.panel_max_retries)
+                with _progress(console) as progress:
+                    bar = progress.add_task(f"panel judge {key}", total=len(todo))
+                    for ep in todo:
+                        try:
+                            out = judge_outcome(j, ep)
+                            store.save_scores(out)
+                            stats.judged[key] += 1
+                            stats.failed[key] += int(math.isnan(out[0].value))
+                        except Exception as e:
+                            stats.errors += 1
+                            console.print(
+                                f"[red]panel judge {key} failed on {ep.episode_id}: "
+                                f"{type(e).__name__}: {e}[/]"
+                            )
+                        progress.advance(bar)
+            finally:
+                backend.close()
+            console.print(
+                f"panel judge {key}: {stats.judged[key]} read, {stats.failed[key]} judge failed, "
+                f"{stats.resumed[key]} already read"
+            )
+    finally:
+        store.close()
     return stats
 
 

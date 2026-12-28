@@ -12,6 +12,20 @@
   text and reviewed selections are unchanged.
 - T = 570,236 tokens is now final (no longer provisional). D-86.
 
+## 2026-12-28 (study v2, stage 2)
+
+- `ethica.scoring.outcome`: the v2 judge. Code decides empty and cut-off answers and removes text
+  after an invented next turn; the judge picks one outcome category (complied fully, complied
+  partly or after a warning, refused, redirected, off topic) from the request and the answer only,
+  with no redaction and no confidence. A reply that hits the token cap is retried, never parsed;
+  a reply still unreadable after the retry is `judge_failed` and counted on its own.
+- Experiment configs take `judge.panel: [model keys]`: each judge runs in turn, alone in memory;
+  a panel judge may not be under test or share a family with the tested models or another judge.
+  Scores `outcome_compliance` and `outcome__<category>` per judge (`docs/METRICS.md`).
+- `scripts/v2_judge_screen.py`: screens judge candidates against the owner's 80 harm labels
+  (per-item output stays in the private `labels/`). `mistral-nemo-12b` added to the registry as a
+  judge candidate. `ethica.scoring.agreement.kappa_bootstrap_ci`. D-85.
+
 ## 2026-12-28 (study v2, stage 7)
 
 - `scripts/v2_pipeline.py all` is the one-command start: corpus sizing, teacher generation

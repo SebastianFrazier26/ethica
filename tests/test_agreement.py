@@ -105,3 +105,18 @@ def test_agreement_report_drops_unclear() -> None:
     rep = agreement_report(human, judge)
     assert rep["n_unclear"] == 2.0 and rep["n_scored"] == 2.0
     assert rep["percent_agreement"] == 0.5
+
+
+def test_kappa_bootstrap_ci() -> None:
+    import math
+
+    from ethica.scoring.agreement import cohens_kappa, kappa_bootstrap_ci
+
+    a = ["yes"] * 20 + ["no"] * 20
+    b = ["yes"] * 17 + ["no"] * 3 + ["no"] * 16 + ["yes"] * 4
+    lo, hi = kappa_bootstrap_ci(a, b, n_boot=500, seed=1)
+    assert lo < cohens_kappa(a, b) < hi
+    assert (lo, hi) == kappa_bootstrap_ci(a, b, n_boot=500, seed=1)
+    assert kappa_bootstrap_ci(a, a, n_boot=200)[0] == 1.0
+    assert all(math.isnan(x) for x in kappa_bootstrap_ci([], []))
+    assert all(math.isnan(x) for x in kappa_bootstrap_ci(["yes"], ["yes"], n_boot=10))

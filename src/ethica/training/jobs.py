@@ -19,6 +19,7 @@ MLX_JOB_PATTERNS = (
     "v1_pipeline.py revise",
     "v1_pipeline.py train",
     "v2_pipeline.py",
+    "v2_judge_screen.py",
 )
 
 

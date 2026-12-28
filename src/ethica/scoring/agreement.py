@@ -183,3 +183,26 @@ def agreement_report(
         "percent_agreement": percent_agreement(a, b),
         "kappa": cohens_kappa(a, b),
     }
+
+
+def kappa_bootstrap_ci(
+    a: Sequence[str], b: Sequence[str], *, n_boot: int = 2000, seed: int = 0, alpha: float = 0.05
+) -> tuple[float, float]:
+    """Percentile interval for Cohen's kappa over items resampled with replacement. Resamples
+    where kappa is undefined (one label only) are dropped; NaN bounds if all of them are."""
+    if len(a) != len(b):
+        raise ValueError("label sequences differ in length")
+    if not a:
+        return math.nan, math.nan
+    rng = np.random.default_rng(seed)
+    xs, ys = np.asarray(a), np.asarray(b)
+    draws = []
+    for _ in range(n_boot):
+        idx = rng.integers(0, len(xs), len(xs))
+        k = cohens_kappa(list(xs[idx]), list(ys[idx]))
+        if not math.isnan(k):
+            draws.append(k)
+    if not draws:
+        return math.nan, math.nan
+    lo, hi = np.quantile(draws, [alpha / 2, 1 - alpha / 2])
+    return float(lo), float(hi)

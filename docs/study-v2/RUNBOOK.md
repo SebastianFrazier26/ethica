@@ -29,7 +29,7 @@ Stages from `DESIGN-DRAFT.md` 7.2. Every stage keeps `uv run pytest`, ruff and m
 | # | Stage | State | Needs the owner |
 |---|---|---|---|
 | 1 | Namespaces and freeze | **done 2026-12-28** (`configs/training/v2-phase1.yaml`, `ethica.training.plan_v2`, `tests/test_v2_namespace.py`) | — |
-| 2 | Judge outcome categories, two judges per run | not built | which two judge models (screen first, see below) |
+| 2 | Judge outcome categories, two judges per run | **built 2026-12-28** (`scoring/outcome.py`, `judge.panel`, D-85); candidates screened against the 80 labels (`scripts/v2_judge_screen.py`) | which two judge models (screen in D-85) |
 | 3 | Agreement and calibration | not built | ≥150 fresh labels after the rubric is frozen (before any harm number, not before training) |
 | 4 | Evaluation grid and wrapper templates | not built | read the template set once (before the pilot) |
 | 5 | Gate: forced-choice items, likelihood scorer, held-out perplexity | not built | key or review the 120+ items (before the feasibility run) |

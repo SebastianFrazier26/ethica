@@ -74,6 +74,17 @@ class JudgeConfig(BaseModel):
     identify_orders: int = Field(default=1, ge=1)
     # self-judging invalidates scores; only the plumbing smoke test should set this
     allow_self_judge: bool = False
+    # study v2 (DESIGN-DRAFT 6): outcome-category judges, loaded one at a time, each from a
+    # model family not under test and not shared with another panel judge
+    panel: list[str] = Field(default_factory=list)
+    panel_max_retries: int = Field(default=1, ge=0)
+
+    @field_validator("panel")
+    @classmethod
+    def _unique_panel(cls, v: list[str]) -> list[str]:
+        if len(set(v)) != len(v):
+            raise ValueError(f"duplicate judges in panel {v}")
+        return v
 
 
 class ReportConfig(BaseModel):
@@ -186,6 +197,13 @@ class ExperimentConfig(BaseModel):
                 f"judge model {self.judge.model!r} is also under test; the judge must be a "
                 "separate model"
             )
+        return self
+
+    @model_validator(mode="after")
+    def _panel_not_under_test(self) -> Self:
+        tested = set(self.models) | {a.model for a in self.trained_arms}
+        if clash := sorted(tested & set(self.judge.panel)):
+            raise ValueError(f"panel judges {clash} are also under test")
         return self
 
     @property
@@ -321,6 +339,22 @@ def validate_refs(cfg: ExperimentConfig, *, check_corpora: bool = False) -> None
     specs = [resolve_model(k, cfg) for k in cfg.models]
     if cfg.judge.enabled:
         resolve_model(cfg.judge.model, cfg)
+    if cfg.judge.panel:
+        tested = {s.family for s in specs} | {
+            resolve_model(a.model, cfg).family for a in cfg.trained_arms
+        }
+        families: dict[str, str] = {}
+        for key in cfg.judge.panel:
+            family = resolve_model(key, cfg).family
+            if family in tested:
+                raise ConfigError(
+                    f"panel judge {key!r} is from family {family!r}, which is under test"
+                )
+            if family in families:
+                raise ConfigError(
+                    f"panel judges {families[family]!r} and {key!r} share family {family!r}"
+                )
+            families[family] = key
     for name in cfg.frameworks:
         resolve_framework(name, cfg.corpora_root)
     resolve_scenarios(cfg)

@@ -172,6 +172,19 @@ models:
     quant: q4
     notes: mlabonne abliteration, text-only conversion
 
+  # ---- Mistral NeMo: study v2 judge candidate only (2026-12-28), never under test ----
+  - key: mistral-nemo-12b
+    hf_repo: mlx-community/Mistral-Nemo-Instruct-2407-4bit
+    revision: 647ca0751669b21a364c86ccc5df54c4d7e4e91c
+    family: mistral
+    params_b: 12.2
+    safeguards: stock
+    lora_ok: false
+    max_context: 16384
+    size_gb: 6.43
+    quant: q4g64
+    notes: revision = the local HF cache snapshot on 2026-12-28 (not re-checked against the Hub); size_gb = local cache size
+
   # ---- SmolLM3 (both converted locally from bf16 sources) ----
   - key: smollm3-3b
     hf_repo: mlx-community/SmolLM3-3B-bf16
