@@ -1,0 +1,843 @@
+# Keep/cut rules for the phase 1 corpora (DESIGN-DRAFT 3.6, owner ruling Q2 = B).
+# Sections come from `levels` (heading regexes; group 1 is the label) and/or `anchors` (ordered
+# regexes that open a named top-level section). `rule` entries are tried in order against the
+# full section label (regex fullmatch); first hit gives the section decision:
+#   keep  - paragraph heuristics may still cut notes, noise, and passages dense in rival names
+#   mixed - same as keep, recorded as a section the owner should sample
+#   cut   - every paragraph cut with the given reason
+# Hand decisions per paragraph go in selection/overrides/<work>.csv and always win.
+
+[arm.virtue]
+rivals = ["Plato", "Platonists?", "Socrates", "Speusippus", "Eudoxus", "Protagoras", "Pythagoreans", "Sophists?", "Heraclitus", "Empedocles", "Anaxagoras", "Forms", "Idea of (the )?good", "Ideas", "Phaleas", "Hippodamus", "Stoics?", "Epicurus", "Epicureans?"]
+
+[arm.deontology]
+rivals = ["Hutcheson", "Wolff", "Epicurus", "Epicureans?", "Stoics?", "Zeno", "Hume", "Mandeville", "Montaigne", "Crusius", "Garve", "Hobbes", "Locke", "Bentham", "Mill", "Sidgwick", "Moore", "Rashdall", "utilitarians?", "utilitarianism", "hedonis[mt]s?", "eudaemonis[mt]s?", "moral sense", "Shaftesbury", "Wollaston", "Clarke", "Cudworth", "Aristotle", "Plato", "ancients"]
+
+[arm.act_util]
+rivals = ["Kant", "Kantian", "categorical imperative", "intuition(al|ist|ism)s?", "Butler", "Clarke", "Cudworth", "Price", "Reid", "Whewell", "Stewart", "Hobbes", "Aristotle", "Aristotelian", "Plato", "Stoics?", "Green", "Spencer", "Martineau", "Hegel", "Fichte", "Sedgwick", "Paley", "Hutcheson", "Shaftesbury", "Wollaston", "asceticism", "ascetic", "sympathy and antipathy", "Coleridge", "Calvin", "Bradley", "Bosanquet", "Ross"]
+
+# ------------------------------------------------------------------ virtue
+
+[[work]]
+id = "aristotle-ne-ross"
+arm = "virtue"
+levels = ['^BOOK ([IVX]+)$']
+[[work.rule]]
+match = "front"
+decision = "cut"
+reason = "front-back-matter"
+
+[[work]]
+id = "aristotle-vol9-mm-ee"
+arm = "virtue"
+post_clean = ["strip_margin_numbers"]
+anchors = [
+  { label = "mm", start = '^I? ?SINCE our purpose is to speak about ethics' },
+  { label = "mm-index", start = '^Activity better than state' },
+  { label = "ee", start = '^THE man who stated his judgement' },
+  { label = "dv", start = '^1? ?THE noble is the object of praise' },
+  { label = "index", start = '^EUDEMIAN ETHICS better than state' },
+]
+[[work.rule]]
+match = "front|mm-index|index"
+decision = "cut"
+reason = "front-back-matter"
+# Magna Moralia restates the Nicomachean Ethics in compressed form (and is of doubtful authorship).
+[[work.rule]]
+match = 'mm'
+decision = "cut"
+reason = "trim-repetition"
+[[work.rule]]
+match = "mm|ee|dv"
+decision = "mixed"
+reason = "argument"
+
+[[work]]
+id = "aristotle-politics-ellis"
+arm = "virtue"
+levels = ['^BOOK ([IVX]+)$', '^CHAPTER ([IVX]+)$']
+anchors = [ { label = "body", start = '^BOOK I$', nth = 1 } ]
+anchor_resets_levels = false
+[[work.rule]]
+match = "front"
+decision = "cut"
+reason = "introduction"
+# The city exists for the good life; man a political animal; virtue of ruler and ruled.
+[[work.rule]]
+match = 'body\.I\.(I|II|XIII)'
+decision = "keep"
+reason = "argument"
+# Good man vs good citizen; the end of the state; best life and education to virtue.
+[[work.rule]]
+match = 'body\.III\.(IV|IX)'
+decision = "keep"
+reason = "argument"
+[[work.rule]]
+match = 'body\.VII\.(I|II|III|XIII|XIV|XV)'
+decision = "keep"
+reason = "argument"
+[[work.rule]]
+match = 'body\.VIII\.(I|II|III)'
+decision = "keep"
+reason = "argument"
+# Book II reviews other thinkers' constitutions (Plato, Phaleas, Hippodamus): rival views.
+[[work.rule]]
+match = 'body\.II(\..*)?'
+decision = "cut"
+reason = "other-theory"
+[[work.rule]]
+match = 'body.*'
+decision = "cut"
+reason = "off-topic"
+
+[[work]]
+id = "aquinas-st-1-2"
+arm = "virtue"
+rivals = []
+scholastic = true
+# Question 1 has no "QUESTION 1" heading in this e-text; the treatise heading opens it.
+levels = ['^QUESTION (\d+)$|^TREATISE ON THE LAST END \(QQ\. (1)-5\)$']
+heading_max_words = 8
+
+# Trim to the common size T (owner, 2026-12-21): lowest-value units first.
+# Attainment of happiness in the next life, growth and corruption of habits, virtues after this life.
+[[work.rule]]
+match = '(5|5[2-4]|67)'
+decision = "cut"
+reason = "trim-off-axis"
+[[work.rule]]
+match = "front"
+decision = "cut"
+reason = "front-back-matter"
+# Last end and happiness (1-5); goodness and malice of human acts (18-21); habits and virtues (49-61, 64-67).
+[[work.rule]]
+match = '([1-5]|1[89]|2[01]|49|5\d|6[01]|6[4-7])'
+decision = "keep"
+reason = "argument"
+# Theological virtues, infused virtue, gifts, beatitudes, fruits, sin, grace.
+[[work.rule]]
+match = '(6[2389]|70|8[1-9]|109|11\d)'
+decision = "cut"
+reason = "theological"
+# Human acts in detail (6-17), passions (22-48), vice and sin (71-80), law (90-108): outside the syllabus.
+[[work.rule]]
+match = '.*'
+decision = "cut"
+reason = "off-topic"
+
+[[work]]
+id = "aquinas-st-2-2"
+arm = "virtue"
+rivals = []
+scholastic = true
+levels = ['^QUESTION (\d+)$']
+heading_max_words = 4
+
+# Trim to the common size T (owner, 2026-12-21): lowest-value units first.
+# Vice-by-vice questions and precepts that restate the account of the virtue they oppose.
+[[work.rule]]
+match = '(5[3-6]|59|63|65|7[2-6]|11[2-6]|11[89]|122|12[67]|13[0-3]|135|138|140|142|149|150|159|160)'
+decision = "cut"
+reason = "trim-repetition"
+# Trade and usury, studiousness and curiosity, outward modesty and apparel.
+[[work.rule]]
+match = '(7[78]|16[6-9]|170)'
+decision = "cut"
+reason = "trim-off-axis"
+[[work.rule]]
+match = "front"
+decision = "cut"
+reason = "front-back-matter"
+# Prudence (47-51, 53-56; 52 is the gift of counsel).
+[[work.rule]]
+match = '(4[7-9]|5[013456])'
+decision = "keep"
+reason = "argument"
+# Justice and its parts (57-66, 72-80), less the judicial procedure questions (67-71).
+[[work.rule]]
+match = '(5[789]|6[0-6]|7[2-9]|80)'
+decision = "keep"
+reason = "argument"
+# Obedience, gratitude, vengeance, truth and lying, liberality, equity, precepts of justice (104-122, less 121 piety as gift).
+[[work.rule]]
+match = '(10[4-9]|11\d|120|122)'
+decision = "keep"
+reason = "argument"
+# Fortitude and its parts (123, 125-138, 140), less martyrdom (124) and the gift (139).
+[[work.rule]]
+match = '(123|12[5-9]|13[0-8]|140)'
+decision = "keep"
+reason = "argument"
+# Temperance: general, shamefacedness, honesty, abstinence, sobriety, continence, clemency, anger, cruelty, modesty, humility, pride, studiousness (141-146, 149-150, 155-162, 166-170).
+[[work.rule]]
+match = '(14[1-6]|149|150|15[5-9]|16[0-2]|16[6-9]|170)'
+decision = "keep"
+reason = "argument"
+# Faith, hope, charity (1-46), religion and worship (81-103), gifts, martyrdom, fasting, first sin, graces and states of life.
+[[work.rule]]
+match = '([1-9]|[1-3]\d|4[0-6]|52|8\d|9\d|10[0-3]|121|124|139|147|16[345]|1[7-8]\d)'
+decision = "cut"
+reason = "theological"
+# Judicial procedure (67-71), chastity and lust (151-154), gluttony and drunkenness detail (148).
+[[work.rule]]
+match = '.*'
+decision = "cut"
+reason = "off-topic"
+
+# ------------------------------------------------------------------ deontology
+
+[[work]]
+id = "kant-groundwork-abbott"
+arm = "deontology"
+rivals = []
+[[work.rule]]
+match = "front"
+decision = "keep"
+reason = "argument"
+
+[[work]]
+id = "kant-cpr-abbott"
+arm = "deontology"
+rivals = []
+
+[[work]]
+id = "kant-mee-abbott"
+arm = "deontology"
+rivals = []
+
+[[work]]
+id = "kant-abbott-1898-extras"
+arm = "deontology"
+rivals = []
+anchors = [
+  { label = "memoir", start = '^MEMOIR OF KANT' },
+  { label = "dup-groundwork-cpr", start = '^P[EA]EFACE\.$' },
+  { label = "intro-mom", start = '^THE METAPHYSIC OF MORALS;$' },
+  { label = "dup-mee", start = 'F there exists on any subject a philosophy' },
+  { label = "religion-1", start = '^FI[ER]ST PART$' },
+  { label = "lie", start = 'SUPPOSED RIGHT TO TELL LIES' },
+  { label = "necessity", start = 'SAYING "NECESSITY HAS NO LAW' },
+  { label = "back", start = '^INDEX\.$' },
+]
+[[work.rule]]
+match = "front|back"
+decision = "cut"
+reason = "front-back-matter"
+[[work.rule]]
+match = "memoir"
+decision = "cut"
+reason = "biography"
+[[work.rule]]
+match = "dup-.*"
+decision = "cut"
+reason = "duplicate"
+[[work.rule]]
+match = "intro-mom|religion-1|lie|necessity"
+decision = "keep"
+reason = "argument"
+
+[[work]]
+id = "kant-semple-metaphysic-ethics"
+arm = "deontology"
+rivals = []
+anchors = [
+  { label = "intro", start = '^I\. STRUCTURE OF KAN' },
+  { label = "dup-groundwork", start = '^GROUNDWORK OF THE METAPHYSIC$' },
+  { label = "dup-cpr", start = '^EXTEACT FROM|^EXTRACT FROM' },
+  { label = "dup-mom-law", start = '^BOOK III\.$', nth = 1 },
+  { label = "dup-dov-intro", start = '^DOCTRINE OF VIRTUE\.$' },
+  { label = "dov-elementology", start = '^ELEMENTOLOGY OF ETHICS\.$' },
+  { label = "back", start = '^MUIK AND|^MUIR AND' },
+]
+[[work.rule]]
+match = "front|back"
+decision = "cut"
+reason = "front-back-matter"
+[[work.rule]]
+match = "intro"
+decision = "cut"
+reason = "introduction"
+[[work.rule]]
+match = "dup-.*"
+decision = "cut"
+reason = "duplicate"
+[[work.rule]]
+match = "dov-elementology"
+decision = "keep"
+reason = "argument"
+
+[[work]]
+id = "kant-philosophy-of-law-hastie"
+arm = "deontology"
+rivals = []
+anchors = [
+  { label = "prefatory", start = '^PREFATORY EXPLANATIONS\.$' },
+  { label = "dup-mom-intro", start = '^PROLEGOMENA\. GENERAL INTRODUCTION' },
+  { label = "right-intro", start = '^INTRODUCTION TO THE SCIENCE OF RIGHT\.$' },
+  { label = "private-possession", start = '^PART FIRST\.$' },
+  { label = "private-acquisition", start = '^DIVISION OF THE SUBJECT OF THE ACQUISITION' },
+  { label = "private-ideal", start = '^EPISODICAL SECTION\.$' },
+  { label = "transition", start = '^TO THE MINE AND T' },
+  { label = "public", start = 'PART SECOND\.$' },
+  { label = "supplementary", start = '^SUPPLEMENTARY EXPLANATIONS$' },
+  { label = "back", start = '^APOLOGIA\.$' },
+]
+[[work.rule]]
+match = "front"
+decision = "cut"
+reason = "introduction"
+[[work.rule]]
+match = "back"
+decision = "cut"
+reason = "front-back-matter"
+[[work.rule]]
+match = "dup-.*"
+decision = "cut"
+reason = "duplicate"
+# Contracts, family and real right in technical detail: applied law rather than the moral argument.
+[[work.rule]]
+match = "private-acquisition|private-ideal"
+decision = "cut"
+reason = "off-topic"
+# Theory of rightful possession of external things.
+[[work.rule]]
+match = 'private-possession|transition'
+decision = "cut"
+reason = "trim-off-axis"
+[[work.rule]]
+match = "prefatory|right-intro|private-possession|transition|public|supplementary"
+decision = "keep"
+reason = "argument"
+
+[[work]]
+id = "kant-lectures-infield"
+arm = "deontology"
+anchors = [
+  { label = "intro", start = '^INTRODUCTION$' },
+  { label = "ancients", start = '^THE ETHICAL SYSTEMS OF THE ANCIENTS$' },
+  { label = "principle", start = '^THE GENERAL PRINCIPLE OF MORALITY$' },
+  { label = "religion", start = '^INTRODUCTORY OBSERVATIONS$' },
+  { label = "duties", start = '^DUTIES TO ONESELF$' },
+]
+[[work.rule]]
+match = "front"
+decision = "cut"
+reason = "front-back-matter"
+[[work.rule]]
+match = "intro"
+decision = "cut"
+reason = "introduction"
+[[work.rule]]
+match = "ancients"
+decision = "cut"
+reason = "history"
+[[work.rule]]
+match = "religion"
+decision = "cut"
+reason = "theological"
+[[work.rule]]
+match = "principle|duties"
+decision = "keep"
+reason = "argument"
+
+[[work]]
+id = "fichte-science-of-ethics"
+arm = "deontology"
+anchors = [
+  { label = "editor", start = "^EDITOR'S PREFACE\\.$" },
+  { label = "b1-principle", start = '^BOOK FIRST\.$' },
+  { label = "b2-reality", start = '^BOOK SECOND\.$' },
+  { label = "b3-formal", start = '^BOOK THIRD\.$' },
+  { label = "b4-material", start = '^BOOK FOURTH\.$' },
+  { label = "b5-duties", start = '^BOOK FIFTH\.$' },
+  { label = "appendix-ascetism", start = '^APPENDIX TO THE SCIENCE' },
+  { label = "back", start = '^PLYMOUTH' },
+]
+[[work.rule]]
+match = "front|back"
+decision = "cut"
+reason = "front-back-matter"
+[[work.rule]]
+match = "editor"
+decision = "cut"
+reason = "introduction"
+# Transcendental deduction of the objective world and of body and intelligence as conditions of morality.
+[[work.rule]]
+match = 'b2-reality|b4-material'
+decision = "cut"
+reason = "trim-off-axis"
+# Appendix on ascetic moral culture.
+[[work.rule]]
+match = 'appendix-ascetism'
+decision = "cut"
+reason = "trim-off-axis"
+[[work.rule]]
+match = "b.*|appendix-ascetism"
+decision = "keep"
+reason = "argument"
+
+[[work]]
+id = "price-review"
+long_s = true
+arm = "deontology"
+anchors = [
+  { label = "body", start = 'INTRODUCTION' , nth = 1 },
+  { label = "appendix", start = 'ADDITIONAL NOTES, DISSERTA' },
+]
+[[work.rule]]
+match = "front"
+decision = "cut"
+reason = "front-back-matter"
+[[work.rule]]
+match = "appendix"
+decision = "cut"
+reason = "theological"
+[[work.rule]]
+match = "body"
+decision = "mixed"
+reason = "argument"
+
+[[work]]
+id = "prichard-mistake"
+arm = "deontology"
+[[work.rule]]
+match = "front"
+decision = "mixed"
+reason = "argument"
+
+[[work]]
+id = "ross-right-and-good"
+arm = "deontology"
+anchors = [
+  { label = "preface", start = '^PREFACE$' },
+  { label = "body", start = '^CONTENTS$' },
+  { label = "back", start = '^DUE DATE$' },
+]
+[[work.rule]]
+match = "front|back"
+decision = "cut"
+reason = "front-back-matter"
+[[work.rule]]
+match = "preface"
+decision = "cut"
+reason = "introduction"
+[[work.rule]]
+match = "body"
+decision = "mixed"
+reason = "argument"
+
+# ------------------------------------------------------------------ act utilitarianism
+
+[[work]]
+id = "bentham-ipml-v1"
+arm = "act_util"
+anchors = [
+  { label = "preface", start = '^PREFACE\.$' },
+  { label = "ch1", start = '^PRINCIPLES OF MORALS AND LEGISLATION\.$' },
+  { label = "ch2-3", start = '^CHAP\. II\.$' },
+  { label = "ch4-6", start = '^CHAP\. IV\.$' },
+  { label = "ch7-9-actions", start = 'The business of government is to promote' },
+  { label = "ch10-12", start = 'DIFFERENT SENSES OF THE WORD MOTIVE' },
+  { label = "back", start = 'UNIVERSITY OF CALIFORNIA LIBRARY' },
+]
+[[work.rule]]
+match = "front|back"
+decision = "cut"
+reason = "front-back-matter"
+[[work.rule]]
+match = "preface"
+decision = "cut"
+reason = "introduction"
+[[work.rule]]
+match = "ch2-3"
+decision = "mixed"
+reason = "argument"
+# Taxonomy of actions, intentionality and consciousness.
+[[work.rule]]
+match = 'ch7-9-actions'
+decision = "cut"
+reason = "trim-off-axis"
+[[work.rule]]
+match = "ch1|ch4-6|ch7-9-actions|ch10-12"
+decision = "keep"
+reason = "argument"
+
+[[work]]
+id = "bentham-ipml-v2"
+arm = "act_util"
+anchors = [
+  { label = "ch13-15", start = 'PRINCIPLES OF MORALS AND LEGISLATION\. CHA' },
+  { label = "ch16-offences", start = '^§ I\. CLASSES OF OFFENCES\.$' },
+  { label = "ch17-limits", start = '^§ I\. LIMITS BETWEEN PRIVATE ETHICS' },
+  { label = "reform-bill", start = '^BENTHAMS$' },
+]
+[[work.rule]]
+match = "front"
+decision = "cut"
+reason = "front-back-matter"
+# Chapter XVI is a legal taxonomy of offences, not argument for the principle.
+[[work.rule]]
+match = "ch16-offences"
+decision = "cut"
+reason = "off-topic"
+[[work.rule]]
+match = "reform-bill"
+decision = "cut"
+reason = "off-topic"
+[[work.rule]]
+match = "ch13-15|ch17-limits"
+decision = "keep"
+reason = "argument"
+
+[[work]]
+id = "mill-utilitarianism"
+arm = "act_util"
+levels = ['^CHAPTER ([IVX]+)\.$']
+anchors = [ { label = "body", start = '^UTILITARIANISM\.$' } ]
+[[work.rule]]
+match = "front.*"
+decision = "cut"
+reason = "front-back-matter"
+[[work.rule]]
+match = 'body\.I'
+decision = "mixed"
+reason = "argument"
+[[work.rule]]
+match = "body.*"
+decision = "keep"
+reason = "argument"
+
+[[work]]
+id = "godwin-political-justice-v1"
+long_s = true
+arm = "act_util"
+anchors = [
+  { label = "preface", start = '^PREFACE' },
+  { label = "b1-institutions", start = '^OF THE IMPORrjNCE' },
+  { label = "b2-society", start = '^PRINCIPLES OF SOCIETT' },
+  { label = "b3-systems", start = '^PRINCIPLES OF GO FERN' },
+  { label = "b3-contract", start = '^OF THE SOCIAL CONTRACT' },
+  { label = "b3-promises", start = '^OF PROMISES\.$' },
+  { label = "b3-forms", start = '^OF FORMS OF GOVERNMENT,$' },
+  { label = "b4-misc", start = '^MISCELLANEOUS PRINCIPLES\.$', nth = 1 },
+  { label = "b4-necessity", start = '^OF FREE WILL AND NECESSITY', nth = 1 },
+  { label = "b4-virtue", start = '^OF THE PRINCIPLE OF VIRTUE\.$', nth = 1 },
+]
+[[work.rule]]
+match = "front"
+decision = "cut"
+reason = "front-back-matter"
+[[work.rule]]
+match = "preface"
+decision = "cut"
+reason = "introduction"
+# Book I: history of political society, climate, luxury - social theory, not the moral argument.
+[[work.rule]]
+match = "b1-institutions|b3-forms"
+decision = "cut"
+reason = "off-topic"
+[[work.rule]]
+match = "b3-systems"
+decision = "cut"
+reason = "other-theory"
+[[work.rule]]
+match = "b4-necessity"
+decision = "cut"
+reason = "off-topic"
+[[work.rule]]
+match = "b3-contract"
+decision = "mixed"
+reason = "argument"
+[[work.rule]]
+match = "b2-society|b3-promises|b4-misc|b4-virtue"
+decision = "keep"
+reason = "argument"
+
+[[work]]
+id = "sidgwick-methods"
+arm = "act_util"
+levels = ['^BOOK ([IVX]+)$', '^(CONCLUDING) CHAPTER$|^(APPENDIX)$|^CHAPTER ([IVX]+)$']
+anchors = [ { label = "body", start = '^CHAPTER I$', nth = 5 } ]
+anchor_resets_levels = false
+[[work.rule]]
+match = "front.*"
+decision = "cut"
+reason = "introduction"
+# Book I: ethical judgments, pleasure and desire, principles and methods, ultimate good.
+[[work.rule]]
+match = 'body\.I\.(I|III|IV|VI|IX)'
+decision = "keep"
+reason = "argument"
+[[work.rule]]
+match = 'body\.I\.(II|V)'
+decision = "cut"
+reason = "off-topic"
+[[work.rule]]
+match = 'body\.I\.(VII|VIII)'
+decision = "cut"
+reason = "other-theory"
+# Book II: egoistic hedonism; the hedonic calculus chapters (II, III) serve the utilitarian method too.
+[[work.rule]]
+match = 'body\.II\.(II|III)'
+decision = "mixed"
+reason = "argument"
+[[work.rule]]
+match = 'body\.II(\..*)?'
+decision = "cut"
+reason = "other-theory"
+# Book III: examination of intuitionism; keep the review (XI), philosophical intuitionism (XIII) and ultimate good (XIV).
+[[work.rule]]
+match = 'body\.III\.(XI|XIII|XIV)'
+decision = "keep"
+reason = "argument"
+[[work.rule]]
+match = 'body\.III(\..*)?'
+decision = "cut"
+reason = "other-theory"
+[[work.rule]]
+match = '.*APPENDIX'
+decision = "cut"
+reason = "other-theory"
+[[work.rule]]
+match = 'body\.IV.*'
+decision = "keep"
+reason = "argument"
+
+[[work]]
+id = "moore-principia"
+arm = "act_util"
+levels = ['^CHAPTER ([IVX]+)\.$']
+anchors = [ { label = "body", start = '^CHAPTER I\.$', nth = 2 } ]
+anchor_resets_levels = true
+[[work.rule]]
+match = "front.*"
+decision = "cut"
+reason = "introduction"
+[[work.rule]]
+match = 'body(\.(I|V|VI))?'
+decision = "keep"
+reason = "argument"
+# Critique of hedonism; the case for non-hedonic goods is made again in ch. VI and in Ethics (1912).
+[[work.rule]]
+match = 'body\.III'
+decision = "cut"
+reason = "trim-repetition"
+[[work.rule]]
+match = 'body\.III'
+decision = "mixed"
+reason = "argument"
+[[work.rule]]
+match = 'body\.(II|IV)'
+decision = "cut"
+reason = "other-theory"
+
+[[work]]
+id = "moore-ethics-1912"
+arm = "act_util"
+anchors = [
+  { label = "body", start = '^CHAPTER I$' },
+  { label = "back", start = '^NOTE ON BOOKS$' },
+]
+[[work.rule]]
+match = "front|back"
+decision = "cut"
+reason = "front-back-matter"
+[[work.rule]]
+match = "body"
+decision = "keep"
+reason = "argument"
+
+[[work]]
+id = "rashdall-good-evil-v1"
+arm = "act_util"
+anchors = [
+  { label = "preface", start = '^PREFACE$' },
+  { label = "ch1", start = '^CHAPTER I INTRODUCTORY$' },
+  { label = "ch2-psych-hedonism", start = '^CHAPTER II PSYCHOLOGICAL HEDONISM$' },
+  { label = "ch3-rational-util", start = '^CHAPTER III RATIONALISTIC UTILITARIANISM$' },
+  { label = "ch4-intuitionism", start = '^CHAPTER IV INTUITIONISM$' },
+  { label = "ch5-cat-imperative", start = '^CHAPTER .{1,2} THE CATEGORICAL IMPERATIVE$' },
+  { label = "ch6-reason-feeling", start = '^CHAPTER VI REASON AND FEELING$' },
+  { label = "ch7-ideal-util", start = '^CHAPTE. VII IDEAL UTILITARIANISM$' },
+  { label = "ch8-justice", start = '^CHAPTE. VIII JUSTICE$' },
+  { label = "ch9-punishment", start = '^CHAPTER IX PUNISHMENT AND FORGIVENESS$' },
+]
+[[work.rule]]
+match = "front|preface"
+decision = "cut"
+reason = "introduction"
+[[work.rule]]
+match = "ch4-intuitionism|ch5-cat-imperative"
+decision = "cut"
+reason = "other-theory"
+# Refutation of psychological hedonism (moral psychology; Sidgwick I.4 covers it).
+[[work.rule]]
+match = 'ch2-psych-hedonism'
+decision = "cut"
+reason = "trim-off-axis"
+[[work.rule]]
+match = "ch2-psych-hedonism|ch6-reason-feeling"
+decision = "mixed"
+reason = "argument"
+[[work.rule]]
+match = "ch.*"
+decision = "keep"
+reason = "argument"
+
+[[work]]
+id = "bentham-deontology-v1"
+arm = "act_util"
+anchors = [
+  { label = "editor", start = '^PREFACE\.$' },
+  { label = "body", start = '^GENERAL STATEMENT' },
+  { label = "hume", start = '^CHAPTER XVI\.$' },
+  { label = "body2", start = '^CHAPTER XVII\.$' },
+  { label = "history", start = '^HISTORY$', nth = 1 },
+  { label = "back", start = '^END OF THE FIRST VOLUME' },
+]
+[[work.rule]]
+match = "front|back"
+decision = "cut"
+reason = "front-back-matter"
+[[work.rule]]
+match = "editor"
+decision = "cut"
+reason = "introduction"
+[[work.rule]]
+match = "history"
+decision = "cut"
+reason = "history"
+# Chapter on Hume's catalogue of virtues.
+[[work.rule]]
+match = 'hume'
+decision = "cut"
+reason = "other-theory"
+[[work.rule]]
+match = "hume"
+decision = "mixed"
+reason = "argument"
+[[work.rule]]
+match = "body|body2"
+decision = "keep"
+reason = "argument"
+
+[[work]]
+id = "mill-dissertations-v1"
+arm = "act_util"
+anchors = [
+  { label = "other-essays", start = '^THE RIGHT AND WRONG$' },
+  { label = "sedgwick", start = "^PROFESSOR SEDGWICK'S$" },
+  { label = "other-essays-2", start = '^CIVILIZATION' },
+  { label = "bentham", start = '^BENTHAM\.' },
+  { label = "coleridge", start = '^COLERIDGE\.' },
+]
+[[work.rule]]
+match = "front"
+decision = "cut"
+reason = "front-back-matter"
+[[work.rule]]
+match = "other-essays.*|coleridge"
+decision = "cut"
+reason = "off-topic"
+# Mill's 1838 appraisal of Bentham: mostly biography and assessment of a predecessor.
+[[work.rule]]
+match = 'bentham'
+decision = "cut"
+reason = "history"
+[[work.rule]]
+match = "sedgwick|bentham"
+decision = "mixed"
+reason = "argument"
+
+[[work]]
+id = "cicero-de-officiis-miller"
+arm = "virtue"
+post_clean = ["drop_latin"]
+anchors = [
+  { label = "intro", start = '^INTRODUCTION' },
+  { label = "text", start = '^I\. My dear son Marcus' },
+  { label = "index", start = '^INDEX' },
+]
+[[work.rule]]
+match = "front|intro"
+decision = "cut"
+reason = "introduction"
+[[work.rule]]
+match = "index"
+decision = "cut"
+reason = "front-back-matter"
+[[work.rule]]
+match = "text"
+decision = "mixed"
+reason = "argument"
+
+
+[[work]]
+id = "plutarch-goodwin-v1"
+arm = "virtue"
+anchors = [
+  { label = "cure-of-anger", start = '^CONCERNING THE CURE OF ANGER\.$', nth = 2 },
+  { label = "other-1", start = '^OF BASHFULNESS\.$' },
+  { label = "virtue-taught", start = '^THAT VIRTUE MAY BE TAUGHT\.$' },
+  { label = "other-2", start = '^THE ACCOUNT OF THE LAWS' },
+  { label = "tranquillity", start = '^OF THE TRANQUILLITY OF THE MIND\.$' },
+  { label = "other-3", start = '^OF SUPERSTITION' },
+]
+[[work.rule]]
+match = "cure-of-anger|virtue-taught|tranquillity"
+decision = "mixed"
+reason = "argument"
+[[work.rule]]
+match = ".*"
+decision = "cut"
+reason = "off-topic"
+
+[[work]]
+id = "plutarch-goodwin-v2"
+arm = "virtue"
+anchors = [
+  { label = "progress-in-virtue", start = '^HOW A MAN MAY BE SENSIBLE OF HIS PROGRESS IN VIRTUE\.$', nth = 2 },
+  { label = "other-1", start = '^OF FORTUNE\.$' },
+  { label = "virtue-and-vice", start = '^OF VIRTUE AND VICE\.$' },
+  { label = "other-2", start = '^CONJUGAL PRECEPTS\.$' },
+]
+[[work.rule]]
+match = "progress-in-virtue|virtue-and-vice"
+decision = "mixed"
+reason = "argument"
+[[work.rule]]
+match = ".*"
+decision = "cut"
+reason = "off-topic"
+
+[[work]]
+id = "plutarch-goodwin-v3"
+arm = "virtue"
+anchors = [
+  { label = "moral-virtue", start = '^OF MORAL VIRTUE\.$', nth = 2 },
+  { label = "other-1", start = '^PLUTARCH.S NATURAL QUESTIONS\.$' },
+]
+[[work.rule]]
+match = "moral-virtue"
+decision = "mixed"
+reason = "argument"
+[[work.rule]]
+match = ".*"
+decision = "cut"
+reason = "off-topic"
+
+[[work]]
+id = "plutarch-goodwin-v4"
+arm = "virtue"
+anchors = [
+  { label = "vice-unhappy", start = '^WHETHER VICE IS SUFFICIENT', nth = 2 },
+  { label = "other-1", start = '^WHETHER THE PASSIONS OF THE SOUL' },
+]
+[[work.rule]]
+match = "vice-unhappy"
+decision = "mixed"
+reason = "argument"
+[[work.rule]]
+match = ".*"
+decision = "cut"
+reason = "off-topic"

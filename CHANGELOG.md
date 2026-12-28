@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-23 (corpus download moved)
+
+- The phase 1 corpus download (`scripts/corpus/fetch.py` and its tests) now lives in a private
+  folder (not in git). The source manifest and sha256 pins stay here; `build.py` reads them through
+  `scripts/corpus/sources.py`.
+
+## 2026-12-22 (phase 1 corpus pinned)
+
+- `scripts/corpus/phase1_sources.toml` pins every Wikisource page to the revision id (`oldid`) the
+  current selection was built from, and every raw file by sha256.
+- `scripts/corpus/fetch.py` fetches by revision id and verifies files already on disk as well as
+  new downloads. A mismatch or a missing pin exits non-zero; a mismatched download is not written.
+
 ## 2026-12-21 (ablation validated; owner redesign, D-81)
 
 - Stronger ablation validated on the evaluation prompts (`v1b-ablation`, 352 episodes): judged

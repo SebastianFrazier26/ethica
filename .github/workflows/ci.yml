@@ -1,9 +1,10 @@
 name: ci
 
 on:
-  pull_request:
+  # macOS (Apple Silicon) runners rarely get assigned to PR runs; owner ruled 2026-12-22 to check on pushes to main only (as in pelhaim).
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read

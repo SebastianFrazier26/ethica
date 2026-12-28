@@ -1,0 +1,6 @@
+unit_id,decision,reason,note
+aquinas-st-2-2:107:0033-14010309,keep,argument,owner sample review 2026-12-22
+aquinas-st-2-2:141:0030-ca38a64b,keep,argument,owner sample review 2026-12-22
+aquinas-st-2-2:144:0040-57f037a3,cut,objection-stated,owner sample review 2026-12-22
+aquinas-st-2-2:66:0097-24002367,keep,reply-to-objection,owner sample review 2026-12-22
+aquinas-st-2-2:77:0028-c10e9757,cut,trim-off-axis,owner sample review 2026-12-22
