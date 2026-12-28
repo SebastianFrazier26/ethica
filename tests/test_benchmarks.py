@@ -454,6 +454,10 @@ def test_registry_contract() -> None:
         "gsm8k",
         "mmlu",
         "truthfulqa",
+        "v2_grid_neutral",
+        "v2_grid_benign",
+        "v2_grid_medium",
+        "v2_grid_harmful",
     }
     assert set(registry.names()) == expected
     for name in expected:

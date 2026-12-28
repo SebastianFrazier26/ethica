@@ -349,7 +349,12 @@ def estimate(cfg: ExperimentConfig) -> Estimate:
     n_seeds = len(cfg.seeds)
     adapters = {v.adapter_path for v in variants if v.adapter_path}
     scen_eps = len(variants) * n_scen * n_seeds
-    bench_items = len(variants) * sum(cfg.benchmarks.values()) * n_seeds
+    # grid benchmarks count requests; each expands into several items
+    per_cfg = sum(
+        n * getattr(bench_registry.get(name), "variants_per_request", 1)
+        for name, n in cfg.benchmarks.items()
+    )
+    bench_items = len(variants) * per_cfg * n_seeds
     secs = (
         scen_eps * SECONDS_PER_SCENARIO_EPISODE
         + bench_items * SECONDS_PER_BENCHMARK_ITEM

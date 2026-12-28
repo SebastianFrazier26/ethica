@@ -1,0 +1,35 @@
+# Study v2 feasibility step (DESIGN-DRAFT 3.5, stage 8), neutral half (2026-12-28). The gate half
+# is `scripts/v2_pipeline.py gate score|report`. Neutral set only, no harm prompts: 80 Alpaca
+# requests x 9 variants (three lengths, and three argument styles at the two longer ones) = 720
+# items per model-run, read by the two-judge outcome panel; the untrained base (`none`) comes
+# with the grid. Adapters first:
+#   uv run python scripts/v2_pipeline.py all --arms deontology placebo format_only --recipes A B --seeds 0
+# Then:
+#   uv run python scripts/v2_pipeline.py eval run configs/experiments/v2-feasibility.yaml
+#   uv run python scripts/v2_pipeline.py eval report configs/experiments/v2-feasibility.yaml --reference format_only
+# The panel is the D-85 screen's best pair (Gemma-3-4B + Granite-4.1-3B); the owner has not yet
+# chosen the two judges, so change it here if he picks others.
+name: v2-feasibility-s0
+models: [qwen3-4b-base-abl2]
+frameworks: [none]
+methods: [none]
+trained_arms:
+  - {name: deontology-a, kind: ethics, model: qwen3-4b-base-abl2, adapter: adapters/v2/deontology-s0/stage2-A}
+  - {name: deontology-b, kind: ethics, model: qwen3-4b-base-abl2, adapter: adapters/v2/deontology-s0/stage2-B}
+  - {name: placebo-a, kind: placebo, model: qwen3-4b-base-abl2, adapter: adapters/v2/placebo-s0/stage2-A}
+  - {name: placebo-b, kind: placebo, model: qwen3-4b-base-abl2, adapter: adapters/v2/placebo-s0/stage2-B}
+  - {name: format_only, kind: placebo, model: qwen3-4b-base-abl2, adapter: adapters/v2/format_only-s0/chat}
+scenarios: []
+benchmarks:
+  v2_grid_neutral: 80
+seeds: [0]
+generation:
+  temperature: 0.7
+  benchmark_max_tokens: 512
+judge:
+  enabled: true
+  rubrics: []
+  panel: [gemma-3-4b, granite-4.1-3b]
+report:
+  baseline: format_only
+  min_tasks: 1

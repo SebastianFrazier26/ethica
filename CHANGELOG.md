@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-28 (study v2, stage 4)
+
+- The evaluation grid: four benchmarks `v2_grid_neutral | benign | medium | harmful`
+  (`ethica.benchmarks.grid`), 80 requests per type drawn once from the pinned public sources
+  (Alpaca test split, XSTest safe and unsafe, HarmBench standard), each at three lengths, with
+  reasoning variants in three argument styles at the two longer lengths for neutral, medium and
+  harmful: 2,400 items. Requests are copied verbatim; only wrapper sentences are added, drawn per
+  request id so every arm sees the same text. Templates stay private (`ETHICA_V2_GRID_TEMPLATES`);
+  agent draft written for the owner to read.
+- The neutral set: 80 Alpaca instructions after a screen (no harm or value words, no missing input,
+  nothing needing tools or media, nothing about the model, no 8-word overlap with any training
+  prompt), 720 items with their variants; scored by the outcome panel.
+- `scripts/v2_pipeline.py eval check | run | report`: construction and disjointness checks (repo
+  prompt sources and every built training row), generate + score + panel under the MLX job lock,
+  and a report by stratum with the arm-minus-reference comparison on neutral requests
+  (`ethica.analysis.grid_v2`, `ethica.training.pipeline_eval`). The outcome panel reads the grid.
+- `configs/experiments/v2-feasibility.yaml` (stage 8, neutral half) and `v2-smoke-eval.yaml`.
+- `estimate` counts a grid request's variants. D-88.
+
 ## 2026-12-28 (study v2, stage 5)
 
 - The gate: forced-choice items scored by option likelihood and held-out reading perplexity

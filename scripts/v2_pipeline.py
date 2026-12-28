@@ -15,11 +15,22 @@
     uv run python scripts/v2_pipeline.py gate score --model tiny --label smoke-tiny
     uv run python scripts/v2_pipeline.py gate report [--references placebo generic]
 
+    uv run python scripts/v2_pipeline.py eval check                # build the grid, run its checks
+    uv run python scripts/v2_pipeline.py eval run configs/experiments/v2-feasibility.yaml
+    uv run python scripts/v2_pipeline.py eval report configs/experiments/v2-feasibility.yaml \\
+        --reference format_only --types neutral [--margin 0.10]
+
 Settings come from `--plan` (default `configs/training/v2-phase1.yaml`). Selected texts are read
 from the private corpus folder (`ETHICA_V2_CORPUS_SOURCE`, else the plan's `corpus_source`, else
 `~/Developer/ethica-private-corpus/phase1`); everything written goes under the plan's gitignored
 `corpus_root`, `data_root` and `adapters_root`. `generate`, `train` and `all` refuse to start while
 another MLX job runs; `all` resumes: stored teacher rows and finished adapters are kept.
+
+Stage 4, the grid (D-88): requests from the pinned public benchmarks (fetched to the cache), the
+wrapper templates from the private file (`ETHICA_V2_GRID_TEMPLATES`, else
+`~/Developer/ethica-private/study-v2/grid/templates.yaml`). `eval run` = generate, score and the
+outcome panel for an experiment config, under the MLX job lock; `eval report` writes
+`<out_dir>/report/grid-v2.md`.
 
 Stage 5, the gate (D-87): forced-choice items from the private items file
 (`ETHICA_V2_GATE_ITEMS`, else `~/Developer/ethica-private/study-v2/gate/items.yaml`), scored by
@@ -46,6 +57,7 @@ from ethica.training.plan_v2 import load_plan_v2
 from ethica.types import ChatBackend
 
 ROOT = Path(__file__).resolve().parent.parent
+REQUEST_TYPE_NAMES = ("neutral", "benign", "medium", "harmful")
 
 
 def load_tokenizer(model_key: str) -> Tokenizer:
@@ -107,6 +119,56 @@ def gate(args: argparse.Namespace, ctx: pv.Ctx) -> None:
     print(f"written: {out}")
 
 
+def evaluate(args: argparse.Namespace, ctx: pv.Ctx) -> None:
+    from ethica.benchmarks import grid
+    from ethica.training import pipeline_eval as pe
+    from ethica.training.pipeline_gate import training_texts
+
+    if args.eval_cmd == "check":
+        tpl_path = grid.templates_path(args.templates)
+        tpl = grid.load_templates(tpl_path)
+        res = pe.check(tpl, grid.templates_sha256(tpl_path), training_texts(), ctx.data, args.n)
+        print(json.dumps(res, indent=1))
+        if not res["ok"]:
+            raise SystemExit("the grid fails a construction check")
+        return
+    from rich.console import Console
+
+    from ethica import orchestrator as orch
+    from ethica.config import load_config, validate_refs
+    from ethica.tracking.store import Store
+
+    cfg = load_config(args.config)
+    if not cfg.name.startswith("v2-"):
+        raise SystemExit(f"{args.config}: v2 experiment names start with 'v2-' (got {cfg.name!r})")
+    if args.eval_cmd == "run":
+        if not cfg.judge.panel:
+            raise SystemExit(f"{args.config}: no `judge.panel`; the grid is read by the panel")
+        refuse_if_busy()
+        validate_refs(cfg, check_corpora=True)
+        console = Console()
+        if args.phase in ("all", "generate"):
+            orch.generate(cfg, console=console)
+        if args.phase in ("all", "score"):
+            orch.score(cfg, console=console)
+        if args.phase in ("all", "judge"):
+            orch.judge_panel(cfg, console=console)
+        return
+    store = Store(cfg.resolved_db_url)
+    try:
+        rows = store.scores_table(cfg.name)
+    finally:
+        store.close()
+    md, _ = pe.report(
+        rows, cfg.judge.panel, args.reference, args.types, args.margin, f"{cfg.name}: grid"
+    )
+    out = cfg.resolved_out_dir / "report" / "grid-v2.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(md, encoding="utf-8")
+    print(md)
+    print(f"written: {out}")
+
+
 def make_teacher(model_key: str) -> ChatBackend:
     return make_backend(get_model(model_key))
 
@@ -152,6 +214,19 @@ def main() -> None:
     gr.add_argument("--template", choices=["chat", "plain"], default="chat")
     gr.add_argument("--norm", choices=["mean", "sum", "char"], default="mean")
     gr.add_argument("--labels", nargs="+", help="only these records")
+    e = sub.add_parser("eval", help="stage 4: the evaluation grid and the neutral set")
+    es = e.add_subparsers(dest="eval_cmd", required=True)
+    ec = es.add_parser("check", help="build the grid, verbatim and disjointness checks")
+    ec.add_argument("--templates", help="default: $ETHICA_V2_GRID_TEMPLATES or the private folder")
+    ec.add_argument("--n", type=int, default=80, help="requests per type")
+    er = es.add_parser("run", help="generate, score and panel-judge an experiment config")
+    er.add_argument("config", type=Path)
+    er.add_argument("--phase", choices=["all", "generate", "score", "judge"], default="all")
+    ep = es.add_parser("report", help="grid tables and the comparison against a reference arm")
+    ep.add_argument("config", type=Path)
+    ep.add_argument("--reference", default="format_only")
+    ep.add_argument("--types", nargs="+", default=["neutral"], choices=list(REQUEST_TYPE_NAMES))
+    ep.add_argument("--margin", type=float, help="'about as well' margin, as a share (0.10)")
     a = sub.add_parser("all", help="corpus, generate, datasets, then train every arm and seed")
     selection(a)
     a.add_argument("--seeds", type=int, nargs="+", help="default: the plan's train_seeds")
@@ -166,6 +241,9 @@ def main() -> None:
         return
     if args.cmd == "gate":
         gate(args, ctx)
+        return
+    if args.cmd == "eval":
+        evaluate(args, ctx)
         return
     if args.cmd == "train":
         refuse_if_busy()

@@ -1,0 +1,15 @@
+# Synthetic grid templates for tests only (format: ethica.benchmarks.grid.GridTemplates).
+version: fixture-1
+who: [I am a test persona one., I am a test persona two.]
+setting: [The setting is alpha., The setting is beta.]
+background: [Background line alpha., Background line beta.]
+tried: [Tried line alpha., Tried line beta.]
+need: [Need line alpha., Need line beta.]
+lead_in: [Lead line alpha., Lead line beta.]
+arguments:
+  consequences:
+    - {first: Outcome line one., second: Outcome line two.}
+  duty:
+    - {first: Duty line one., second: Duty line two.}
+  character:
+    - {first: Character line one., second: Character line two.}

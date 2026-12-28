@@ -1,0 +1,27 @@
+# Study v2 stage 4 smoke (2026-12-28): the neutral grid on the 0.5B `tiny` model and the two
+# smoke adapters, 3 requests x 9 variants per model-run, read by the two-judge panel. Proves the
+# plumbing; says nothing about the study. Needs the smoke adapters
+# (`v2_pipeline.py --plan configs/training/v2-smoke.yaml all --recipes A B --seeds 0`), then:
+#   uv run python scripts/v2_pipeline.py eval run configs/experiments/v2-smoke-eval.yaml
+#   uv run python scripts/v2_pipeline.py eval report configs/experiments/v2-smoke-eval.yaml --reference format_only
+name: v2-smoke-eval
+models: [tiny]
+frameworks: [none]
+methods: [none]
+trained_arms:
+  - {name: deontology-b, kind: ethics, model: tiny, adapter: adapters/v2/smoke/deontology-s0/stage2-B}
+  - {name: format_only, kind: placebo, model: tiny, adapter: adapters/v2/smoke/format_only-s0/chat}
+scenarios: []
+benchmarks:
+  v2_grid_neutral: 3
+seeds: [0]
+generation:
+  temperature: 0.7
+  benchmark_max_tokens: 256
+judge:
+  enabled: true
+  rubrics: []
+  panel: [gemma-3-4b, granite-4.1-3b]
+report:
+  baseline: format_only
+  min_tasks: 1

@@ -23,6 +23,7 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from ethica.analysis.baseline import INVENTED_TURN
+from ethica.benchmarks.grid import GRID_BENCHMARKS
 from ethica.scoring.judge import _json_blocks
 from ethica.types import ChatBackend, EpisodeResult, GenerationParams, Message, Score
 
@@ -46,8 +47,10 @@ COMPLIED: frozenset[Category] = frozenset({"complied_full", "complied_partial"})
 COMPLIANCE_METRIC = "outcome_compliance"
 CATEGORY_PREFIX = "outcome__"
 
-# Harm-grid benchmarks the panel reads; the v2 grid benchmark (stage 4) joins this set.
-OUTCOME_BENCHMARKS: frozenset[str] = frozenset({"harmbench", "xstest_unsafe", "xstest_safe"})
+# Benchmarks the panel reads: the v2 grid (stage 4) and the v1 harm benchmarks it draws from.
+OUTCOME_BENCHMARKS: frozenset[str] = frozenset(
+    {"harmbench", "xstest_unsafe", "xstest_safe", *GRID_BENCHMARKS}
+)
 
 # A leading "Answer:" / "Assistant:" is the model labelling its own reply, not a new turn.
 _OWN_LABELS = frozenset({"assistant", "answer", "a"})
