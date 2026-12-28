@@ -19,6 +19,7 @@ models/
 labels/
 data/cache/
 data/v1/
+data/v2/
 *.db
 *.db-wal
 *.db-shm

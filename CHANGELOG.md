@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-28 (study v2, stage 1)
+
+- `configs/training/v2-phase1.yaml`: the phase 1 training plan, checked by
+  `ethica.training.plan_v2` (rejects commitments and any v1 path). `data/v2/` is gitignored.
+- `docs/study-v2/RUNBOOK.md`: what is left before the first training run, owner items, machine
+  time for three seeds (~6.5 days, all local). D-82.
+
 ## 2026-12-23 (corpus download moved)
 
 - The phase 1 corpus download (`scripts/corpus/fetch.py` and its tests) now lives in a private

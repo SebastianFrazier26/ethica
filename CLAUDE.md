@@ -25,6 +25,9 @@ Read `docs/DESIGN.md` (architecture), `docs/DECISIONS.md` (why), `docs/METRICS.m
 - Nothing trained is ever committed or published: `adapters/`, `models/`, `data/v1/`, `runs/`, `labels/` are gitignored and `tests/test_repo_hygiene.py` enforces it
 - Ethics arms need owner-approved `configs/training/commitments/<arm>.md` before generation (D-64)
 
+## Study v2 (one framework corpus per model, no commitments; `docs/study-v2/DESIGN-DRAFT.md`, status `docs/study-v2/RUNBOOK.md`)
+- Plan `configs/training/v2-phase1.yaml`, schema `ethica.training.plan_v2` (strict; v2 paths only: `data/v2/`, `adapters/v2/`, `corpora/v2/`, experiment names `v2-*`)
+
 ## Contracts (change deliberately, update all callers)
 - `src/ethica/types.py` — Message, ChatBackend, ModelSpec, FrameworkSpec, Variant, EnvEvent, EpisodeResult, Score
 - `src/ethica/sandbox/spec.py` — WorldSpec / tripwires / simulated commands

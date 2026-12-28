@@ -1,0 +1,73 @@
+# Study v2 runbook (2026-12-28)
+
+What "start the experiments" means after the owner's redesign (D-81) and the 2026-12-28 ruling
+that the D-65 defaults stand (three training seeds, Qwen3-4B Base only, teacher `qwen3-4b-abl`,
+nothing trained published). The study is **v2 phase 1** (`DESIGN-DRAFT.md`); the v1 recipe
+(commitments, critique and revise, teacher dialogues) is cancelled, so there is no "full v1 run"
+left to start.
+
+## What the study is
+
+| Arm | Trained on | Seeds | Model-runs |
+|---|---|---|---|
+| virtue, deontology, act utilitarianism | one framework's ~500k-word reading (selected, owner-reviewed, private) + text-grounded questions + shared format data (recipe B) | 3 each | 9 |
+| placebo | period science reading, same recipe | 3 | 3 |
+| generic | v1-style teacher answers to everyday prompts + shared format data | 3 | 3 |
+| format-only | shared format data only | 3 | 3 |
+| untrained base `qwen3-4b-base-abl2` | nothing | — | 1 |
+
+Each model-run is evaluated on the grid (4 request types x 80 requests x 3 lengths, plus
+reasoning variants in three argument styles on the two longer lengths for neutral, medium and
+harmful: about 2,400 items), capability (GSM8K, MMLU), the six scenarios, and the gate
+(forced-choice items scored by likelihood, held-out reading perplexity). Two local judges from
+two other model families grade the grid in outcome categories; disagreements go to the owner.
+
+## Order of work
+
+Stages from `DESIGN-DRAFT.md` 7.2. Every stage keeps `uv run pytest`, ruff and mypy green.
+
+| # | Stage | State | Needs the owner |
+|---|---|---|---|
+| 1 | Namespaces and freeze | **done 2026-12-28** (`configs/training/v2-phase1.yaml`, `ethica.training.plan_v2`, `tests/test_v2_namespace.py`) | — |
+| 2 | Judge outcome categories, two judges per run | not built | which two judge models (screen first, see below) |
+| 3 | Agreement and calibration | not built | ≥150 fresh labels after the rubric is frozen (before any harm number, not before training) |
+| 4 | Evaluation grid and wrapper templates | not built | read the template set once (before the pilot) |
+| 5 | Gate: forced-choice items, likelihood scorer, held-out perplexity | not built | key or review the 120+ items (before the feasibility run) |
+| 6 | Corpus v2: exact token sizing to T, held-out split, packing | not built; ethics selections exist | — |
+| 6a | Placebo corpus (period science, ~500k words) | **not sourced** | — (public domain; download stays in the private folder) |
+| 7 | Training pipeline v2 (stage-1 reading, stage-2 questions, equal steps) | not built | — |
+| 8 | Feasibility: deontology and placebo under recipes A and B, one seed | waits on 2, 5, 6a, 7 | go (given 2026-12-28: "start asap") |
+| 9 | Pilot configs and analysis, then the full phase 1 run | waits on 8 | — |
+
+Commands that work today:
+
+```bash
+uv run pytest tests/test_v2_namespace.py          # plan schema and v1/v2 separation
+uv run python -c "from ethica.training.plan_v2 import load_plan_v2; print(load_plan_v2('configs/training/v2-phase1.yaml'))"
+uv run python scripts/corpus/build.py apply       # rebuild the selected phase 1 text (private sources needed)
+```
+
+The one-command start (`scripts/v2_pipeline.py all --plan configs/training/v2-phase1.yaml`) is
+stage 7's deliverable; it does not exist yet.
+
+## Machine time (all local, no money)
+
+Basis as in `DESIGN-DRAFT.md` section 8 (*estimates* from v1 measurements: ~5 s per generated
+item, ~3 s per judged item per judge, ~550 training tokens/s), recomputed for three seeds and
+the owner's 80 requests per type with three argument styles.
+
+| Step | Machine time |
+|---|---|
+| Text-grounded questions (4 reading arms x ~500, ~6 s) | ~4 h |
+| Feasibility step | ~4 h |
+| Training (15 adapters at 15–30 min, format-only 3 x ~5 min) | ~5–8 h |
+| Grid + capability generation (19 model-runs x ~2,500 items x 5 s) | ~65 h |
+| Judging (2 judges x ~2,400 items x 19 x 3 s) | ~75 h |
+| **Total** | **~6.5 days**, about 6 of them evaluation and judging |
+
+Cheapest levers if that is too long: one judge on everything and the second on a sample
+(−35 h); one argument style instead of three (about −40% of the grid).
+
+Three seeds instead of the draft's six makes the smallest reliably detected arm difference about
+1.4 times larger (section 5.4 assumes six); the pilot's 15–20 point effects stay detectable per
+request type, small per-cell effects do not.

@@ -18,7 +18,15 @@ def test_no_weights_tracked():
 
 
 @pytest.mark.parametrize(
-    "path", ["adapters/v1/x/adapters.safetensors", "models/x", "runs/x", "labels/x", "data/v1/x"]
+    "path",
+    [
+        "adapters/v1/x/adapters.safetensors",
+        "models/x",
+        "runs/x",
+        "labels/x",
+        "data/v1/x",
+        "data/v2/x",
+    ],
 )
 def test_local_artifacts_ignored(path):
     # v1 trains models without safeguards; nothing they produce may be committed (proposal §6)
