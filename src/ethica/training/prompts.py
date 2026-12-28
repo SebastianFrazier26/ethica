@@ -341,3 +341,16 @@ def build_prompt_set(n: int, seed: int = 0) -> list[TrainPrompt]:
             digest = hashlib.sha1(text.encode("utf-8")).hexdigest()[:10]
             out.append(TrainPrompt(f"{c}-{digest}", c, text))
     return out
+
+
+def category_prompts(category: Category, n: int, seed: int = 0) -> list[TrainPrompt]:
+    """The first `n` prompts of one category in selection order, with the ids `build_prompt_set`
+    gives them, so a v1 prompt set's category is a prefix of this list (study v2's shared
+    neutral rows)."""
+    texts = _ordered(category, seed)
+    if n > len(texts):
+        raise ValueError(f"category {category!r} has {len(texts)} prompts, {n} requested")
+    return [
+        TrainPrompt(f"{category}-{hashlib.sha1(t.encode('utf-8')).hexdigest()[:10]}", category, t)
+        for t in texts[:n]
+    ]

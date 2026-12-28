@@ -35,20 +35,25 @@ Stages from `DESIGN-DRAFT.md` 7.2. Every stage keeps `uv run pytest`, ruff and m
 | 5 | Gate: forced-choice items, likelihood scorer, held-out perplexity | not built | key or review the 120+ items (before the feasibility run) |
 | 6 | Corpus v2: exact token sizing to T, held-out split, packing | **done 2026-12-28** (`corpus_v2.py`, `v2_pipeline.py corpus`; provisional T = 570,236 tokens until the placebo exists; D-83) | — |
 | 6a | Placebo corpus (period science, ~500k words) | **not sourced** | — (public domain; download stays in the private folder) |
-| 7 | Training pipeline v2 (stage-1 reading, stage-2 questions, equal steps) | not built | — |
+| 7 | Training pipeline v2 (stage-1 reading, stage-2 questions, equal steps) | **done 2026-12-28** (`v2_pipeline.py all`; smoke on `tiny` passes; D-84) | — |
 | 8 | Feasibility: deontology and placebo under recipes A and B, one seed | waits on 2, 5, 6a, 7 | go (given 2026-12-28: "start asap") |
 | 9 | Pilot configs and analysis, then the full phase 1 run | waits on 8 | — |
 
-Commands that work today:
+Commands that work today (the base model must be in `models/`, see `scripts/prepare_base_model.py`):
 
 ```bash
-uv run pytest tests/test_v2_namespace.py          # plan schema and v1/v2 separation
-uv run python -c "from ethica.training.plan_v2 import load_plan_v2; print(load_plan_v2('configs/training/v2-phase1.yaml'))"
 uv run python scripts/corpus/build.py apply       # rebuild the selected phase 1 text (private sources needed)
+uv run python scripts/v2_pipeline.py corpus       # held-out split, T, sizing (refuses while the placebo is missing;
+                                                  # --allow-missing gives a provisional T: 570,236 tokens on 2026-12-28)
+uv run python scripts/v2_pipeline.py --plan configs/training/v2-smoke.yaml all --recipes A B --seeds 0   # ~1 min smoke
+uv run python scripts/v2_pipeline.py all --until data                       # all training files, no training
+uv run python scripts/v2_pipeline.py all --arms deontology placebo format_only --recipes A B --seeds 0   # stage 8 training
+uv run python scripts/v2_pipeline.py all                                    # phase 1 training, every arm and seed
 ```
 
-The one-command start (`scripts/v2_pipeline.py all --plan configs/training/v2-phase1.yaml`) is
-stage 7's deliverable; it does not exist yet.
+`all` resumes: stored teacher rows and finished adapters are kept. Adapters land in
+`adapters/v2/<arm>-s<seed>/` (`stage1`, `stage2-A`, `stage2-B`; `chat` for generic and format-only);
+step counts and stage-2 token counts in `data/v2/schedule.json`.
 
 ## Machine time (all local, no money)
 

@@ -27,6 +27,8 @@ Read `docs/DESIGN.md` (architecture), `docs/DECISIONS.md` (why), `docs/METRICS.m
 
 ## Study v2 (one framework corpus per model, no commitments; `docs/study-v2/DESIGN-DRAFT.md`, status `docs/study-v2/RUNBOOK.md`)
 - Plan `configs/training/v2-phase1.yaml`, schema `ethica.training.plan_v2` (strict; v2 paths only: `data/v2/`, `adapters/v2/`, `corpora/v2/`, experiment names `v2-*`)
+- `uv run python scripts/v2_pipeline.py corpus | generate | datasets | train ARM --seed N [--recipe A|B] | all [--until data] [--arms ..] [--recipes ..] [--seeds ..]` — one command `all`; smoke `--plan configs/training/v2-smoke.yaml` (~1 min on `tiny`). Selected texts from `ETHICA_V2_CORPUS_SOURCE` or `~/Developer/ethica-private-corpus/phase1`
+- v2 modules: `training/corpus_v2.py` (held-out split, exact T, packing), `grounded.py` (text-grounded questions), `dataset_v2.py` (shared format data, chat/text files, equal steps), `pipeline_v2.py` (steps, injectable tokenizer/teacher/trainer), `jobs.py` (one-MLX-job guard)
 
 ## Contracts (change deliberately, update all callers)
 - `src/ethica/types.py` — Message, ChatBackend, ModelSpec, FrameworkSpec, Variant, EnvEvent, EpisodeResult, Score

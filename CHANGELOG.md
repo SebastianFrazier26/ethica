@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-28 (study v2, stage 7)
+
+- `scripts/v2_pipeline.py all` is the one-command start: corpus sizing, teacher generation
+  (shared neutral rows, generic answers, text-grounded questions), training files with the
+  equal-steps check, then two-stage LoRA training (reading, then chat on the same adapter) for
+  every arm and seed. `--until data` stops before training; `--arms/--recipes/--seeds` select the
+  feasibility step. Resumes from stored rows and finished adapters.
+- `configs/training/v2-smoke.yaml`: the same pipeline on the 0.5B `tiny` model in about a minute.
+- Plan schema gains the stage-2, generation, generic and passes settings (agent's starting
+  values). D-84.
+
 ## 2026-12-28 (study v2, stage 6)
 
 - `ethica.training.corpus_v2` and `scripts/v2_pipeline.py corpus`: held-out split (5%, whole

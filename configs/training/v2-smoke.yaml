@@ -1,0 +1,41 @@
+# Study v2 pipeline smoke (2026-12-28): every step on the 0.5B `tiny` model in minutes, on the
+# first 4,096 tokens of two phase 1 corpora (private folder, this machine only). Proves the
+# plumbing; says nothing about the study. Run:
+#   uv run python scripts/v2_pipeline.py --plan configs/training/v2-smoke.yaml all --recipes A B --seeds 0
+study: v2
+phase: 1
+recipe: B
+base_model: tiny
+teacher: tiny
+train_seeds: [0]
+reading_words: 3000
+reading_tokens: 4096
+heldout_share: 0.05
+heldout_block_words: 1000
+corpus_root: corpora/v2/smoke
+data_root: data/v2/smoke
+adapters_root: adapters/v2/smoke
+arms:
+  - {name: deontology, kind: framework, corpus: deontology}
+  - {name: act_utilitarian, kind: framework, corpus: act_util}
+  - {name: generic, kind: generic}
+  - {name: format_only, kind: format_only}
+stage2:
+  share_of_tokens: 0.2
+  grounded_questions_per_arm: 8
+  passage_words: 120
+  answer_words: 60
+  tool_tasks: 3
+generation:
+  max_tokens: 256
+  temperature: 0.7
+generic:
+  n_prompts: 24
+lora:
+  rank: 4
+  scale: 20.0
+  num_layers: 4
+  batch_size: 2
+  max_seq_length: 768
+  learning_rate: 1.0e-4
+  max_passes: 2
