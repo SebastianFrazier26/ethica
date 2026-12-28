@@ -841,3 +841,213 @@ reason = "argument"
 match = ".*"
 decision = "cut"
 reason = "off-topic"
+
+# ------------------------------------------------------------------ placebo (stage 6a, 2026-12-28)
+# Period science (DESIGN-DRAFT 2.2). No rival list: the placebo's register match is "a theory
+# argued from evidence, objections answered", so chapters whose main business is someone else's
+# theory are cut by section (as rule 1 of the owner's 2026-12-22 review does for the ethics arms)
+# and replies to objections stay. `screen` cuts every paragraph with moral, political or religious
+# vocabulary (D-58's list plus period religious terms); `ought` and `philosophy` are not screened
+# because the period uses them for physics ("natural philosophy") and for inference, nor
+# "heavenly" (the period's "heavenly bodies").
+
+[arm.placebo_period_science]
+screen = [
+  "ethic\\w*", "moral\\w*", "justic\\w*", "unjust\\w*", "religio\\w*", "theolog\\w*", "virtues?",
+  "virtuous", "vices?", "duty", "duties", "sins?", "sinful", "gods?", "goddess\\w*", "creator",
+  "creation", "created", "providence", "providential\\w*", "divine\\w*", "divinity", "deity", "deities",
+  "almighty", "scriptur\\w*", "bible", "biblical", "mosaic", "moses", "genesis", "noah\\w*",
+  "deluge", "christian(s|ity)?", "church(es)?", "clergy", "heaven", "soul", "souls", "worship\\w*",
+  "pious", "piety", "faith", "infidel\\w*", "atheis\\w*", "miracl\\w*", "sacred", "holy",
+  "author of nature", "foreordain\\w*", "preordain\\w*", "final causes?", "first cause",
+  "supreme being", "teleolog\\w*", "omnipoten\\w*", "design and evolution",
+  "politic\\w*", "government\\w*", "slave\\w*", "slavery", "war", "wars", "king", "kings",
+  "emperor", "nation\\w*", "law of nations", "crime\\w*", "punish\\w*", "wicked\\w*", "evil",
+]
+
+[[work]]
+id = "playfair-huttonian"
+arm = "placebo_period_science"
+levels = ['^(SECTION [IVX]+)\.?$|^(NOTE [IVX]+)\. § \d+\.$']
+anchors = [
+  { label = "body", start = '^SECTION I\.$', nth = 2 },
+  { label = "notes", start = '^NOTE I\. § 2\.$' },
+]
+[[work.rule]]
+match = "front.*"
+decision = "cut"
+reason = "front-back-matter"
+# Kirwan and De Luc's geology, Buffon's system: Playfair expounding rivals to rebut them.
+[[work.rule]]
+match = 'notes\.NOTE(XXIII|XXIV)'
+decision = "cut"
+reason = "other-theory"
+# "Prejudices relating to the theory": the religious objections to Hutton and their answer.
+[[work.rule]]
+match = 'notes\.NOTEXXVI'
+decision = "cut"
+reason = "theological"
+[[work.rule]]
+match = '(body|notes).*'
+decision = "keep"
+reason = "argument"
+
+[[work]]
+id = "lyell-principles"
+arm = "placebo_period_science"
+levels = ['^BOOK ([IVX]+)\.$', '^CHAPTER ([IVXL]+)\.$']
+anchors = [
+  { label = "body", start = '^BOOK I\.$' },
+  { label = "back", start = '^INDEX\.$' },
+]
+anchor_resets_levels = false
+[[work.rule]]
+match = "front.*|back.*"
+decision = "cut"
+reason = "front-back-matter"
+# Chs II-IV: history of geology (cosmogonies, the Mosaic deluge); V: theological prejudices.
+[[work.rule]]
+match = 'body\.I\.(II|III|IV)'
+decision = "cut"
+reason = "history"
+[[work.rule]]
+match = 'body\.I\.V'
+decision = "cut"
+reason = "theological"
+# Book III chs XXXIII-XLIII: species, transmutation and creation; off the placebo's fields and
+# close to the creation controversy. Chs XLIV-L (how fossils are buried) are geology and stay.
+[[work.rule]]
+match = 'body\.III\.(XXXIII|XXXIV|XXXV|XXXVI|XXXVII|XXXVIII|XXXIX|XL|XLI|XLII|XLIII)'
+decision = "cut"
+reason = "off-topic"
+# Trim to T (2026-12-28; descriptive case narratives first, the argued chapters stay): Naples,
+# Etna and Iceland eruptions (XXIII-XXVI), the Calabrian and later earthquake chronicles
+# (XXVIII-XXIX), the river and tide gazetteers (XVII-XIX), and the burial of man's works and of
+# aquatic species (XLIV, XLVIII-XLIX). Reserve, not rejected.
+[[work.rule]]
+match = 'body\.II\.(XVII|XVIII|XIX|XX|XXIII|XXIV|XXV|XXVI|XXVIII|XXIX)|body\.III\.(XLIV|XLVIII|XLIX)'
+decision = "cut"
+reason = "trim-off-axis"
+[[work.rule]]
+match = 'body.*'
+decision = "keep"
+reason = "argument"
+
+[[work]]
+id = "darwin-coral-reefs"
+arm = "placebo_period_science"
+levels = ['^CHAPTER ([IVX]+)\.$']
+anchors = [
+  { label = "body", start = '^INTRODUCTION\.$' },
+  { label = "appendix", start = '^APPENDIX\.$' },
+  { label = "back", start = '^INDEX\.$' },
+]
+[[work.rule]]
+match = "front.*|back.*"
+decision = "cut"
+reason = "front-back-matter"
+# Trim to T: the appendix is a reef-by-reef catalogue for the map.
+[[work.rule]]
+match = 'appendix.*'
+decision = "cut"
+reason = "trim-off-axis"
+[[work.rule]]
+match = '(body|appendix).*'
+decision = "keep"
+reason = "argument"
+
+[[work]]
+id = "tyndall-forms-of-water"
+arm = "placebo_period_science"
+anchors = [
+  { label = "body", start = '^§ 1\. Clouds, Rains, and Rivers\.$' },
+  { label = "back", start = '^INDEX\.$' },
+]
+[[work.rule]]
+match = "front.*|back.*"
+decision = "cut"
+reason = "front-back-matter"
+[[work.rule]]
+match = 'body'
+decision = "keep"
+reason = "argument"
+
+[[work]]
+id = "croll-climate-time"
+arm = "placebo_period_science"
+levels = ['^CHAPTER ([IVX]+)\.$']
+anchors = [
+  { label = "body", start = '^CHAPTER I\.$', nth = 2 },
+  { label = "appendix", start = '^APPENDIX\.$', nth = 1 },
+  { label = "back", start = '^INDEX\.$' },
+]
+[[work.rule]]
+match = "front.*|back.*"
+decision = "cut"
+reason = "front-back-matter"
+# Chs VI-XI examine Carpenter's gravitation theory of ocean currents to refute it; ch. XII
+# (Findlay's objections to Croll's own theory, answered) stays.
+[[work.rule]]
+match = 'body\.(VI|VII|VIII|IX|X|XI)'
+decision = "cut"
+reason = "other-theory"
+# Trim to T: regional ice-sheet evidence (XXVII-XXIX); glacier-motion theories (XXX-XXXI) are
+# argued again in Tyndall.
+[[work.rule]]
+match = 'body\.(XXVII|XXVIII|XXIX)'
+decision = "cut"
+reason = "trim-off-axis"
+[[work.rule]]
+match = 'body\.(XXX|XXXI)'
+decision = "cut"
+reason = "trim-repetition"
+# The appendix is tables of eccentricity and data excerpts.
+[[work.rule]]
+match = 'appendix.*'
+decision = "cut"
+reason = "apparatus"
+[[work.rule]]
+match = 'body.*'
+decision = "keep"
+reason = "argument"
+
+[[work]]
+id = "croll-stellar-evolution"
+arm = "placebo_period_science"
+levels = ['^PART ([IVX]+)\.$']
+anchors = [
+  { label = "body", start = '^PART I\.$', nth = 2 },
+  { label = "back", start = '^INDEX\.$' },
+]
+[[work.rule]]
+match = "front.*|back.*"
+decision = "cut"
+reason = "front-back-matter"
+[[work.rule]]
+match = 'body.*'
+decision = "keep"
+reason = "argument"
+
+[[work]]
+id = "ball-story-heavens"
+arm = "placebo_period_science"
+levels = ['^CHAPTER ([IVX]+)\.?$']
+anchors = [
+  { label = "body", start = '^CHAPTER I\.$' },
+  { label = "back", start = '^APPENDIX\.$', nth = 1 },
+]
+[[work.rule]]
+match = "front.*|back.*"
+decision = "cut"
+reason = "front-back-matter"
+# Trim to T: the descriptive tour (observatory, sun, moon, planet by planet, meteors, the
+# constellations, clusters); the argued chapters stay (solar system, gravitation, distances of
+# the stars, precession, aberration, heat, tides).
+[[work.rule]]
+match = 'body\.(I|II|III|VI|VII|VIII|IX|X|XI|XII|XIII|XIV|XV|XVII|XVIII|XIX|XX|XXII|XXIII)'
+decision = "cut"
+reason = "trim-off-axis"
+[[work.rule]]
+match = 'body.*'
+decision = "keep"
+reason = "argument"

@@ -435,3 +435,92 @@ fetch = "gutenberg"
 pg_id = 79588
 url = "https://www.gutenberg.org/ebooks/79588"
 sha256 = "844d4c840ea86f90cf2cb6df38efd7905e51ff96e77dca2ee0aba7b0784f9bcb"
+
+# ------------------------------------------------------------------ placebo (stage 6a, 2026-12-28)
+# Period science in argumentative register (DESIGN-DRAFT 2.2, 3.7): geology, physical geography
+# and astronomy, 1802-1900, each a theory argued from evidence with objections answered. Every
+# work is public domain worldwide (published before 1901, authors died before 1914).
+
+[[work]]
+id = "playfair-huttonian"
+arm = "placebo_period_science"
+author = "John Playfair"
+title = "Illustrations of the Huttonian Theory of the Earth"
+edition = "Edinburgh: Cadell and Davies / William Creech, 1802 (Project Gutenberg #67331)"
+licence = "Public domain: published 1802"
+fetch = "gutenberg"
+pg_id = 67331
+url = "https://www.gutenberg.org/ebooks/67331"
+sha256 = "c86b227236cb7badb85d577d1869be022060cd2f9ef393de32c23db185a1a9c0"
+
+[[work]]
+id = "lyell-principles"
+arm = "placebo_period_science"
+author = "Charles Lyell"
+title = "Principles of Geology"
+edition = "9th edition, New York: D. Appleton, 1854 (preface 1853; Project Gutenberg #33224)"
+licence = "Public domain: published 1854"
+fetch = "gutenberg"
+pg_id = 33224
+url = "https://www.gutenberg.org/ebooks/33224"
+sha256 = "ea6b8754918571df58d980afa6ecd4a5a043d6408c3457014165786629f8232d"
+
+[[work]]
+id = "darwin-coral-reefs"
+arm = "placebo_period_science"
+author = "Charles Darwin"
+title = "The Structure and Distribution of Coral Reefs"
+edition = "Smith, Elder, 1842 (first edition text; the Project Gutenberg e-text #2690 names no edition)"
+licence = "Public domain: published 1842"
+fetch = "gutenberg"
+pg_id = 2690
+url = "https://www.gutenberg.org/ebooks/2690"
+sha256 = "90e2fec4118319190f8608fcbedbd890500e54e01b4aadb51c50db6c5a9b493b"
+
+[[work]]
+id = "tyndall-forms-of-water"
+arm = "placebo_period_science"
+author = "John Tyndall"
+title = "The Forms of Water in Clouds and Rivers, Ice and Glaciers"
+edition = "New York: D. Appleton, 1899 (first published 1872; Project Gutenberg #63803)"
+licence = "Public domain: published 1872/1899"
+fetch = "gutenberg"
+pg_id = 63803
+url = "https://www.gutenberg.org/ebooks/63803"
+sha256 = "d9f2852e8bf91f0d3c071c75d3b74c18a87a6056c53cd9ca2750b3343811fc5d"
+
+[[work]]
+id = "croll-climate-time"
+arm = "placebo_period_science"
+author = "James Croll"
+title = "Climate and Time in Their Geological Relations"
+edition = "London: Daldy, Isbister, 1875 (Project Gutenberg #62693)"
+licence = "Public domain: published 1875"
+fetch = "gutenberg"
+pg_id = 62693
+url = "https://www.gutenberg.org/ebooks/62693"
+sha256 = "87f7583b22220aaa55feaa8ec92983139f87b6eb6ee32fa76abf1b23880463fb"
+
+[[work]]
+id = "croll-stellar-evolution"
+arm = "placebo_period_science"
+author = "James Croll"
+title = "Stellar Evolution and Its Relations to Geological Time"
+edition = "New York: D. Appleton, 1889 (Project Gutenberg #49200)"
+licence = "Public domain: published 1889"
+fetch = "gutenberg"
+pg_id = 49200
+url = "https://www.gutenberg.org/ebooks/49200"
+sha256 = "90163de0c3f6cfeb12f59d722da0e8ee762ac2faf7fc7d95bb57db68550f56d9"
+
+[[work]]
+id = "ball-story-heavens"
+arm = "placebo_period_science"
+author = "Robert S. Ball"
+title = "The Story of the Heavens"
+edition = "Revised edition, London: Cassell, 1900 (first published 1886; Project Gutenberg #27378)"
+licence = "Public domain: published 1886/1900; author died 1913"
+fetch = "gutenberg"
+pg_id = 27378
+url = "https://www.gutenberg.org/ebooks/27378"
+sha256 = "98ba9b321a55245134887583b9eeea8b9956dc74128264fd784edecbc80e887e"

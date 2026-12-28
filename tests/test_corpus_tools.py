@@ -105,6 +105,13 @@ def test_decisions_section_rules_heuristics_and_overrides() -> None:
     assert got["Kant and Butler held"] == ("keep", "hand")
 
 
+def test_screen_cuts_any_paragraph_with_a_screened_word() -> None:
+    units = segment("w", TEXT, SPEC)
+    got = _by_text(decide(units, {**SPEC, "rivals": [], "screen": ["pleasures?"]}, {}))
+    assert got["Pleasure alone is go"] == ("cut", "screen")
+    assert got["Title page"] == ("cut", "front-back-matter")
+
+
 def test_apply_selection_reports_source_drift() -> None:
     units = segment("w", TEXT, SPEC)
     selection = {d.unit.uid: d.decision for d in decide(units, SPEC, {})}

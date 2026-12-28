@@ -42,6 +42,7 @@ REASONS = {
     "duplicate",
     "hand",
     "objection-stated",
+    "screen",
 }
 
 BEHAVIOUR = re.compile(
@@ -145,6 +146,8 @@ def decide(units: list[Unit], spec: dict, overrides: dict[str, tuple[str, str]])
     rival_cut = float(spec.get("rival_density_cut", 0.8))
     history_cut = int(spec.get("history_hits_cut", 4))
     min_words = int(spec.get("min_words", 4))
+    screen_words = spec.get("screen", [])
+    screen = re.compile(r"\b(" + "|".join(screen_words) + r")\b", re.I) if screen_words else None
     out: list[Decision] = []
     in_notes = False
     last_section = None
@@ -193,6 +196,11 @@ def decide(units: list[Unit], spec: dict, overrides: dict[str, tuple[str, str]])
             continue
         if EDITORIAL.search(text[:80]) and len(text.split()) < 200:
             out.append(Decision(u, "cut", "editorial", "heuristic:editorial", beh))
+            continue
+        # The placebo must carry no moral, political or religious argument (DESIGN-DRAFT 2.2):
+        # any paragraph with a screened word goes, however incidental, rather than judging intent.
+        if screen is not None and screen.search(text):
+            out.append(Decision(u, "cut", "screen", "heuristic:screen", beh))
             continue
         if spec.get("scholastic") and SCHOLASTIC_NOT_ARGUMENT.match(text):
             out.append(Decision(u, "cut", "objection-stated", "heuristic:scholastic", beh))

@@ -70,14 +70,16 @@ def main() -> None:
     by_arm_words: dict[str, Counter[tuple[str, str]]] = defaultdict(Counter)
     manifest = load_manifest(args.manifest)
     # Vocabulary for the long-s repair comes from the corpus's own modern-type transcriptions,
-    # so the repair is reproducible from the source URLs alone.
+    # so the repair is reproducible from the source URLs alone. The placebo texts (added
+    # 2026-12-28) stay out of it: adding them would change the ethics arms' repaired text and
+    # orphan their owner-reviewed selections.
     vocab = build_vocab(
         [
             CLEANERS[w["fetch"]](
                 raw_path(args.root, w).read_text(encoding="utf-8", errors="replace")
             )
             for w in manifest
-            if w["fetch"] in ("gutenberg", "wikisource")
+            if w["fetch"] in ("gutenberg", "wikisource") and not w["arm"].startswith("placebo")
         ]
     )
     for work in manifest:

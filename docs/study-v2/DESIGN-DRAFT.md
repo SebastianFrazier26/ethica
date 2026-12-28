@@ -485,9 +485,30 @@ vocabulary-based repair fixes most words ("thefe" → "these") but ligature erro
 printed marginal notes remain, and some Price paragraphs are unusable (one is flagged in the
 owner sample). Cleaner transcriptions of Price and Godwin are the main quality gap.
 
-**Placebo (Q5 answered: A, period science books).** Not sourced yet. Period geology, astronomy
-and physical geography in matching argumentative register (Lyell's *Principles of Geology* is on
-Gutenberg, #33224), cut to T; no moral, political or religious argument (vocabulary screen, D-58).
+**Placebo (Q5 answered: A, period science books; phase 1; T = 500k): selected 509k (raw 1.12M).
+SOURCED 2026-12-28, owner review pending (D-86).** Seven Gutenberg texts, 1802–1900, each a
+theory argued from evidence with objections answered, so the register matches the arms'
+"premises, inferences, objections answered". Built with the same tools (`build.py`; corpus
+`placebo_period_science`, sources in `phase1_sources.toml`, rules in `phase1_rules.toml`).
+
+| Field | Work (edition, source) | Kept | Selected words |
+|---|---|---|---|
+| Geology | Playfair, *Illustrations of the Huttonian Theory* (1802; Gutenberg) | sections I–III and notes; notes XXIII–XXIV (Kirwan, De Luc, Buffon) cut as rival theory, XXVI (religious objections) cut | 98k |
+| Geology | Lyell, *Principles of Geology* 9th ed. (1853/54; Gutenberg) | Book I chs I, VI–XIII (the uniformitarian case); Book II causes now in operation; Book III XLV–XLVII, L (how fossils are buried). History chs II–IV and V (theological prejudices) cut; species and creation chs XXXIII–XLIII cut as off the placebo's fields; Naples, Etna, Iceland, Calabria, river and tide chapters, XLIV, XLVIII–XLIX in reserve (`trim-off-axis`) | 132k |
+| Physical geography | Darwin, *Coral Reefs* (1842; Gutenberg) | chs I–VI; the reef-by-reef appendix in reserve | 53k |
+| Physical geography | Tyndall, *The Forms of Water* (1872; Gutenberg) | whole | 42k |
+| Astronomy and geology | Croll, *Climate and Time* (1875; Gutenberg) | chs I–V, XII–XXVI; VI–XI (refuting Carpenter's gravitation theory) cut as rival theory; XII (Findlay's objections answered) kept; XXVII–XXXI in reserve; tables appendix cut | 105k |
+| Astronomy | Croll, *Stellar Evolution* (1889; Gutenberg) | whole | 25k |
+| Astronomy | Ball, *The Story of the Heavens* (rev. ed. 1900; Gutenberg) | the argued chapters: solar system, gravitation, comets, star distances, precession, aberration, heat, tides; the planet-by-planet tour in reserve | 54k |
+
+Fields: geology 230k (45%), astronomy and climate 184k, physical geography 95k. **Screen:** any
+paragraph with moral, political or religious vocabulary is cut (`screen`, 34k words: D-58's list
+plus *creation*, *deluge*, *Author of Nature*, *church*, *government*, *war* and similar);
+*ought* and *philosophy* are left in, since the period uses them for inference and physics.
+No rival-name list: a rival scientist's theory is cut by section where it is the chapter's main
+business (the owner's rule 1 for the arms), and replies to objections stay. Every text is public
+domain worldwide. In base-model tokens the placebo has 605,856 available (more tokens per word
+than the arms), so it is cut to T like the others; T is unchanged (D-83, D-86).
 
 ### 3.8 Phase 2: syllabus outline and books to buy (DRAFT — PARTLY SOURCED 2026-12-21)
 

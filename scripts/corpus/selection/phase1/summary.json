@@ -278,6 +278,69 @@
    "units": 2596,
    "units_kept": 16,
    "behaviour_units_kept": 5
+  },
+  "playfair-huttonian": {
+   "arm": "placebo_period_science",
+   "raw_words": 123401,
+   "clean_words": 114074,
+   "selected_words": 97715,
+   "units": 976,
+   "units_kept": 708,
+   "behaviour_units_kept": 43
+  },
+  "lyell-principles": {
+   "arm": "placebo_period_science",
+   "raw_words": 431675,
+   "clean_words": 424603,
+   "selected_words": 132383,
+   "units": 5742,
+   "units_kept": 911,
+   "behaviour_units_kept": 58
+  },
+  "darwin-coral-reefs": {
+   "arm": "placebo_period_science",
+   "raw_words": 86195,
+   "clean_words": 83006,
+   "selected_words": 52854,
+   "units": 1008,
+   "units_kept": 321,
+   "behaviour_units_kept": 52
+  },
+  "tyndall-forms-of-water": {
+   "arm": "placebo_period_science",
+   "raw_words": 52381,
+   "clean_words": 49103,
+   "selected_words": 41559,
+   "units": 785,
+   "units_kept": 511,
+   "behaviour_units_kept": 28
+  },
+  "croll-climate-time": {
+   "arm": "placebo_period_science",
+   "raw_words": 222544,
+   "clean_words": 218650,
+   "selected_words": 105085,
+   "units": 2325,
+   "units_kept": 771,
+   "behaviour_units_kept": 39
+  },
+  "croll-stellar-evolution": {
+   "arm": "placebo_period_science",
+   "raw_words": 36338,
+   "clean_words": 31836,
+   "selected_words": 25096,
+   "units": 604,
+   "units_kept": 206,
+   "behaviour_units_kept": 12
+  },
+  "ball-story-heavens": {
+   "arm": "placebo_period_science",
+   "raw_words": 201989,
+   "clean_words": 197639,
+   "selected_words": 54359,
+   "units": 1971,
+   "units_kept": 307,
+   "behaviour_units_kept": 44
   }
  },
  "arms": {
@@ -429,6 +492,52 @@
     "keep/argument": 416146,
     "keep/heading": 4123,
     "keep/reply-to-objection": 72989
+   }
+  },
+  "placebo_period_science": {
+   "works": [
+    "playfair-huttonian",
+    "lyell-principles",
+    "darwin-coral-reefs",
+    "tyndall-forms-of-water",
+    "croll-climate-time",
+    "croll-stellar-evolution",
+    "ball-story-heavens"
+   ],
+   "raw_words": 1154523,
+   "clean_words": 1118911,
+   "selected_words": 509051,
+   "units_by_decision_reason": {
+    "cut/apparatus": 201,
+    "cut/front-back-matter": 4347,
+    "cut/history": 210,
+    "cut/notes": 1612,
+    "cut/ocr-noise": 256,
+    "cut/off-topic": 578,
+    "cut/other-theory": 270,
+    "cut/screen": 182,
+    "cut/theological": 61,
+    "cut/trim-off-axis": 1896,
+    "cut/trim-repetition": 63,
+    "keep/argument": 3546,
+    "keep/heading": 19,
+    "keep/reply-to-objection": 170
+   },
+   "words_by_decision_reason": {
+    "cut/apparatus": 13764,
+    "cut/front-back-matter": 70851,
+    "cut/history": 32684,
+    "cut/notes": 31485,
+    "cut/ocr-noise": 4963,
+    "cut/off-topic": 68802,
+    "cut/other-theory": 40234,
+    "cut/screen": 33617,
+    "cut/theological": 9979,
+    "cut/trim-off-axis": 291423,
+    "cut/trim-repetition": 12058,
+    "keep/argument": 477864,
+    "keep/heading": 176,
+    "keep/reply-to-objection": 31011
    }
   }
  }

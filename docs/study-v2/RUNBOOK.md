@@ -33,10 +33,10 @@ Stages from `DESIGN-DRAFT.md` 7.2. Every stage keeps `uv run pytest`, ruff and m
 | 3 | Agreement and calibration | not built | ≥150 fresh labels after the rubric is frozen (before any harm number, not before training) |
 | 4 | Evaluation grid and wrapper templates | not built | read the template set once (before the pilot) |
 | 5 | Gate: forced-choice items, likelihood scorer, held-out perplexity | not built | key or review the 120+ items (before the feasibility run) |
-| 6 | Corpus v2: exact token sizing to T, held-out split, packing | **done 2026-12-28** (`corpus_v2.py`, `v2_pipeline.py corpus`; provisional T = 570,236 tokens until the placebo exists; D-83) | — |
-| 6a | Placebo corpus (period science, ~500k words) | **not sourced** | — (public domain; download stays in the private folder) |
+| 6 | Corpus v2: exact token sizing to T, held-out split, packing | **done 2026-12-28** (`corpus_v2.py`, `v2_pipeline.py corpus`; T = 570,236 tokens, final with the placebo in, D-83, D-86) | — |
+| 6a | Placebo corpus (period science, ~500k words) | **done 2026-12-28** (7 Gutenberg texts, 509k selected, 455k training words at T; D-86) | review the selection (sample at `~/Developer/ethica-private-corpus/review/placebo-sample-2026-12-28.json`); not blocking stage 8 |
 | 7 | Training pipeline v2 (stage-1 reading, stage-2 questions, equal steps) | **done 2026-12-28** (`v2_pipeline.py all`; smoke on `tiny` passes; D-84) | — |
-| 8 | Feasibility: deontology and placebo under recipes A and B, one seed | waits on 2, 5, 6a, 7 | go (given 2026-12-28: "start asap") |
+| 8 | Feasibility: deontology and placebo under recipes A and B, one seed | waits on 2, 5 | go (given 2026-12-28: "start asap") |
 | 9 | Pilot configs and analysis, then the full phase 1 run | waits on 8 | — |
 
 Commands that work today (the base model must be in `models/`, see `scripts/prepare_base_model.py`):

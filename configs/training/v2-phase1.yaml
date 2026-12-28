@@ -23,7 +23,7 @@ arms:
   - {name: virtue, kind: framework, corpus: virtue}
   - {name: deontology, kind: framework, corpus: deontology}
   - {name: act_utilitarian, kind: framework, corpus: act_util}
-  - {name: placebo, kind: placebo, corpus: placebo_period_science}   # corpus not sourced yet
+  - {name: placebo, kind: placebo, corpus: placebo_period_science}   # sourced 2026-12-28 (D-86)
   - {name: generic, kind: generic}
   - {name: format_only, kind: format_only}
 stage2:

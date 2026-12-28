@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-28 (study v2, stage 6a)
+
+- Placebo corpus `placebo_period_science`: seven public-domain period science texts (geology,
+  physical geography, astronomy, 1802-1900) added to `scripts/corpus/phase1_sources.toml` and
+  `selection/phase1_rules.toml`, with per-paragraph selection CSVs. 509k words selected; texts stay
+  in the private corpus folder.
+- `select_units.py`: opt-in `screen` rule key cuts any paragraph with a listed word (reason
+  `screen`); used for the placebo's moral, political and religious vocabulary.
+- `build.py`: the long-s repair vocabulary excludes placebo texts, so the ethics arms' repaired
+  text and reviewed selections are unchanged.
+- T = 570,236 tokens is now final (no longer provisional). D-86.
+
 ## 2026-12-28 (study v2, stage 7)
 
 - `scripts/v2_pipeline.py all` is the one-command start: corpus sizing, teacher generation
